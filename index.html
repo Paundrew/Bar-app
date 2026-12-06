@@ -258,7 +258,7 @@ const CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbyxebY7yMBVDY0gbbF0aH4ZvBBeNwTPr6kEmHYCxNv9CX6rqLZqDXIrOIjSl4EVB8nj/exec',
   PHOTO_DIR: 'photos/'   // папка с фото коктейлей рядом с index.html: photos/Coc005.png
 };
-const APP_VERSION = '1.2';
+const APP_VERSION = '1.3';
 
 /* ======================= ОСНОВА ======================= */
 const tg = window.Telegram && window.Telegram.WebApp;
@@ -303,6 +303,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const isAdmin = () => !!(S.boot && S.boot.isAdmin);
 const isGuest = () => !!(S.boot && S.boot.isGuest);
 const me = () => S.boot && S.boot.me;
+const isSenior = () => !!(S.boot && S.boot.me && S.boot.me.role === 'senior');
+/** Бар-менеджер и старший бармен подменами не пользуются; пожелания не нужны бар-менеджеру. */
+const usesSwaps = () => !isGuest() && !isAdmin() && !isSenior();
+const usesWishes = () => !isGuest() && !isAdmin();
+/** Только смены действующих сотрудников (уволенных в графике не показываем). */
+const visShifts = list => (list || []).filter(s => staffList().some(p => p.tg_id === s.tg_id));
 const staffList = () => (S.boot && S.boot.staff) || [];
 const staffById = id => staffList().find(s => s.tg_id === String(id)) || (S.staffAll || []).find(s => s.tg_id === String(id));
 const staffName = id => { const s = staffById(id); return s ? s.name : 'сотрудник'; };
@@ -364,6 +370,7 @@ async function api(action, payload) {
       r = await fetch(CONFIG.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, payload: payload || {}, initData: tg.initData }) });
     } catch (e) { throw new Error('Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.'); }
     const j = await r.json();
+    if (!j.ok && /^Неизвестное действие/.test(j.error || '')) throw new Error('Сервер не знает эту функцию — на нём старая версия скрипта. В Apps Script: «Начать развертывание» → «Управление развертываниями» → ✎ → Версия: «Новая версия» → «Развернуть».');
     if (!j.ok) throw new Error(j.error || 'Ошибка');
     return j.data;
   } finally { progress(false); }
@@ -441,7 +448,8 @@ const ROUTES = [
   [/^\/admin\/staff$/, viewStaff, 'admin'],
   [/^\/admin\/bars$/, viewBars, 'admin'],
   [/^\/admin\/blackouts$/, viewBlackouts, 'admin'],
-  [/^\/admin\/settings$/, viewSettings, 'admin']
+  [/^\/admin\/wishes$/, viewWishSettings, 'admin'],
+  [/^\/admin\/tk$/, viewTkSettings, 'admin']
 ];
 
 let renderSeq = 0;
@@ -453,7 +461,7 @@ async function render(opts) {
   const p = path();
   renderTabs(p);
   if (tg && tg.BackButton) { try { roots().includes(p) ? tg.BackButton.hide() : tg.BackButton.show(); } catch (e) {} }
-  if (!S.boot || S.boot.me.status !== 'active') { $app.innerHTML = viewPending(); return; }
+  if (!S.boot || S.boot.me.status !== 'active') { $app.innerHTML = S.boot && S.boot.me.status === 'blocked' ? viewBlocked() : viewPending(); return; }
   const route = ROUTES.find(r => r[0].test(p));
   const allowed = route && (route[2] === 'admin' ? isAdmin() : (!isGuest() || route[2] === 'guest'));
   if (!allowed) { if (p !== homePath()) go(homePath()); return; }
@@ -463,7 +471,7 @@ async function render(opts) {
     const html = await route[1].apply(null, m.slice(1));
     clearTimeout(slow);
     if (seq !== renderSeq) return;
-    if (html != null) $app.innerHTML = html;
+    if (html != null) $app.innerHTML = versionBanner() + html;
     window.scrollTo(0, opts.keepScroll ? y : 0);
     if (route[1].after) route[1].after();
   } catch (e) {
@@ -536,7 +544,19 @@ function attachDrag(panel) {
   });
 }
 
+/** Предупреждение бар-менеджеру: index.html новее, чем код на сервере. */
+function versionBanner() {
+  if (!isAdmin() || !S.boot || S.boot.version === APP_VERSION) return '';
+  return `<div class="note bad small" style="margin:10px 12px 0">⚠️ На сервере ${S.boot.version ? 'версия ' + esc(S.boot.version) : 'старая версия'}, а приложение — ${APP_VERSION}. Часть функций не сохранится. В Apps Script вставьте новый Code.gs, затем «Начать развертывание» → «Управление развертываниями» → ✎ → Версия: «Новая версия» → «Развернуть».</div>`;
+}
+
 /* ======================= ГЛАВНАЯ ======================= */
+function viewBlocked() {
+  return `<div class="screen" style="padding-top:60px;text-align:center">
+    <div style="font-size:48px">🔒</div><h1 style="font-size:22px">Доступ закрыт</h1>
+    <p class="sub">У вас больше нет доступа к приложению. Если это ошибка — напишите бар-менеджеру.</p>
+    <button class="btn block" data-act="reload">Проверить ещё раз</button></div>`;
+}
 function viewPending() {
   return `<div class="screen" style="padding-top:60px;text-align:center">
     <div style="font-size:48px">🍸</div><h1 style="font-size:22px">Заявка на доступ отправлена</h1>
@@ -563,12 +583,12 @@ async function viewHome() {
   h += `<div class="row" data-go="/my"><div class="main t" style="color:var(--link)">Все мои смены</div><span class="chev">›</span></div></div>`;
   const note = (wk.notes || []).find(n => n.date === t);
   if (wk.status === 'published' || note) {
-    const todays = wk.status === 'published' ? wk.shifts.filter(s => s.date === t) : [];
+    const todays = wk.status === 'published' ? visShifts(wk.shifts).filter(s => s.date === t) : [];
     h += `<div class="card"><h3>Сегодня</h3>${note ? `<div class="dnote">📌 ${esc(note.text)}</div>` : ''}`;
     if (wk.status === 'published') h += todays.length ? barsForDay(todays) : `<div class="sub">Сегодня никого нет в графике</div>`;
     h += `</div>`;
   }
-  h += `<div class="list"><div class="row" data-go="/wishes"><div class="main"><div class="t">Пожелания на неделю</div><div class="s">отметить дни, когда не сможете выйти</div></div><span class="chev">›</span></div>
+  h += `<div class="list">${usesWishes() ? '<div class="row" data-go="/wishes"><div class="main"><div class="t">Пожелания на неделю</div><div class="s">отметить дни, когда не сможете выйти</div></div><span class="chev">›</span></div>' : ''}
     <div class="row" data-go="/vac"><div class="main"><div class="t">Отпуск</div><div class="s">календарь и заявка</div></div><span class="chev">›</span></div>
     <div class="row" data-go="/tk"><div class="main"><div class="t">Технологические карты</div><div class="s">коктейли, ПФ, памятка</div></div><span class="chev">›</span></div>
     <div class="row" data-go="/me"><div class="main"><div class="t">Напоминания от бота</div><div class="s">${esc(prefsLabel())}</div></div><span class="chev">›</span></div></div></div>`;
@@ -579,7 +599,7 @@ function prefsLabel() {
   const on = pr.remind_hour !== null && pr.remind_hour !== undefined;
   const a = [];
   if (on) a.push('о сменах в ' + pad(pr.remind_hour) + ':00');
-  if (pr.remind_wish) a.push('о пожеланиях');
+  if (pr.remind_wish && usesWishes()) a.push('о пожеланиях');
   return a.length ? a.join(', ') : 'выключены — включите, если нужно';
 }
 
@@ -945,20 +965,20 @@ async function viewSchedule() {
     const st = { published: ['ok', 'Опубликован'], draft: ['warn', 'Черновик — сотрудники не видят'], none: ['bad', 'Ещё не составлен'] }[wk.status];
     h += `<div class="chips"><span class="chip ${st[0]}">${st[1]}</span><button class="btn small" data-act="openBuilder" style="margin-left:auto">Редактировать</button></div>`;
   }
-  h += `<div class="seg"><button class="${S.schedMode === 'people' ? 'on' : ''}" data-act="schedMode" data-m="people">По людям</button><button class="${S.schedMode === 'bars' ? 'on' : ''}" data-act="schedMode" data-m="bars">По барам</button></div>`;
+  h += `<div class="seg"><button class="${S.schedMode === 'people' ? 'on' : ''}" data-act="schedMode" data-m="people">По сотрудникам</button><button class="${S.schedMode === 'bars' ? 'on' : ''}" data-act="schedMode" data-m="bars">По барам</button></div>`;
   if (wk.status !== 'published' && !isAdmin()) {
-    h += `<div class="note info">График на эту неделю ещё не опубликован.${wk.wishesOpen && !isGuest() ? ' Пока можно отметить пожелания.' : ''}</div>`;
-    if (wk.wishesOpen && !isGuest()) h += `<button class="btn block" data-go="/wishes" style="margin-bottom:12px">Отметить пожелания</button>`;
+    h += `<div class="note info">График на эту неделю ещё не опубликован.${wk.wishesOpen && usesWishes() ? ' Пока можно отметить пожелания.' : ''}</div>`;
+    if (wk.wishesOpen && usesWishes()) h += `<button class="btn block" data-go="/wishes" style="margin-bottom:12px">Отметить пожелания</button>`;
   }
   if (S.schedMode === 'people') {
-    h += gridHtml({ week: S.week, shifts: wk.shifts, vacations: wk.vacations, wishes: wk.wishes, notes: wk.notes, editable: false });
+    h += gridHtml({ week: S.week, shifts: visShifts(wk.shifts), vacations: wk.vacations, wishes: wk.wishes, notes: wk.notes, editable: false });
     h += legendHtml('<span><i class="sw" style="background:var(--warn-bg)"></i>Отпуск</span><span><i class="sw" style="background:var(--today)"></i>Сегодня</span>');
     h += notesHtml(wk.notes, S.week);
     if (isAdmin()) h += `<div class="sub" style="margin:-4px 4px 12px">Нажмите на день в шапке, чтобы добавить заметку.</div>`;
   } else {
     for (let i = 0; i < 7; i++) {
       const d = addDays(S.week, i);
-      const sh = wk.shifts.filter(s => s.date === d);
+      const sh = visShifts(wk.shifts).filter(s => s.date === d);
       const vac = staffList().filter(p => vacOn(wk.vacations, p.tg_id, d)).map(p => p.name.split(' ')[0]);
       const n = (wk.notes || []).find(x => x.date === d);
       h += `<div class="card day${d === today() ? ' today' : ''}"><h4>${cap(WD_FULL[i])}, ${fmtLong(d)}${d === today() ? '<span class="chip info">Сегодня</span>' : ''}${isAdmin() ? `<span class="chip add" data-act="dayNote" data-d="${d}" style="margin-left:auto">${n ? '✎ заметка' : '+ заметка'}</span>` : ''}</h4>`;
@@ -968,13 +988,13 @@ async function viewSchedule() {
       h += `</div>`;
     }
   }
-  if (!isGuest()) h += `<div class="list"><div class="row" data-go="/my"><div class="main t">Мои смены и подмены</div><span class="chev">›</span></div><div class="row" data-go="/wishes"><div class="main t">Пожелания на неделю</div><span class="chev">›</span></div></div>`;
+  if (!isGuest()) h += `<div class="list"><div class="row" data-go="/my"><div class="main t">${usesSwaps() ? 'Мои смены и подмены' : 'Мои смены'}</div><span class="chev">›</span></div>${usesWishes() ? '<div class="row" data-go="/wishes"><div class="main t">Пожелания на неделю</div><span class="chev">›</span></div>' : ''}</div>`;
   return h + '</div>';
 }
 
 async function viewMy() {
   const w0 = monday(today()), w1 = addDays(w0, 7);
-  const [a, b, swaps] = await Promise.all([getWeek(w0), getWeek(w1), getData('my_swaps', {}, { ttl: 5000 })]);
+  const [a, b, swaps] = await Promise.all([getWeek(w0), getWeek(w1), usesSwaps() ? getData('my_swaps', {}, { ttl: 5000 }) : []]);
   let h = `<div class="screen">${hdr('Мои смены')}`;
   [[w0, a], [w1, b]].forEach(([w, wk]) => {
     const mine = wk.shifts.filter(s => s.tg_id === me().tg_id).sort((x, y) => x.date < y.date ? -1 : 1);
@@ -982,16 +1002,16 @@ async function viewMy() {
     h += `<div class="list"><h3>${weekLabel(w)}${wk.status === 'published' ? ' · ' + fmtH(total) + ' ч' : ''}</h3>`;
     if (wk.status !== 'published') h += `<div class="row static"><div class="main s">График ещё не опубликован</div></div>`;
     else if (!mine.length) h += `<div class="row static"><div class="main s">Смен нет</div></div>`;
-    mine.forEach(s => {
+    if (wk.status === 'published') mine.forEach(s => {
       const bar = barById(s.bar_id) || {};
       const sw = swaps.find(x => x.shift_id === s.id);
       const future = s.date >= today();
       h += `<div class="row static"><span class="dot" style="background:${esc(bar.color)}"></span><div class="main"><div class="t">${fmtDay(s.date)} · ${s.start}–${s.end}</div><div class="s">${esc(bar.name || '')}${sw ? ' · подмена запрошена' : ''}</div></div>
-        ${future ? (sw ? `<button class="btn small danger" data-act="swapCancel" data-id="${sw.id}">Отменить</button>` : `<button class="btn small" data-act="swapAsk" data-id="${s.id}">Подмена</button>`) : ''}</div>`;
+        ${future && usesSwaps() ? (sw ? `<button class="btn small danger" data-act="swapCancel" data-id="${sw.id}">Отменить</button>` : `<button class="btn small" data-act="swapAsk" data-id="${s.id}">Подмена</button>`) : ''}</div>`;
     });
     h += `</div>`;
   });
-  return h + '<div class="sub" style="text-align:center">Подмену согласует бар-менеджер. Бот пришлёт ответ.</div></div>';
+  return h + (usesSwaps() ? '<div class="sub" style="text-align:center">Подмену согласует бар-менеджер. Бот пришлёт ответ.</div>' : '') + '</div>';
 }
 
 function findShift(id) {
@@ -1002,6 +1022,7 @@ function findShift(id) {
 
 /* ======================= ПОЖЕЛАНИЯ ======================= */
 async function viewWishes() {
+  if (!usesWishes()) { go('/schedule'); return null; }
   if (!S.wishWeek) {
     S.wishWeek = addDays(monday(today()), 7);
     for (let k = 0; k < 3 && (await getWeek(S.wishWeek)).status === 'published'; k++) S.wishWeek = addDays(S.wishWeek, 7);
@@ -1059,7 +1080,7 @@ async function viewVac() {
     <div class="card"><div class="weeknav"><button data-act="vacMonth" data-n="-1">‹</button><div class="lbl" data-act="vacMonthToday">${MON_NOM[m - 1]} ${y}</div><button data-act="vacMonth" data-n="1">›</button></div>
     <div class="cal">${cal}</div>
     <div class="legend" style="margin:10px 0 0"><span><i class="sw" style="background:rgba(46,158,87,.35)"></i>1 чел.</span><span><i class="sw" style="background:rgba(255,170,0,.45)"></i>2</span><span><i class="sw" style="background:rgba(229,72,77,.45)"></i>3+</span><span><i class="sw" style="box-shadow:inset 0 0 0 2px #e88a8a"></i>Запретные</span><span><i class="sw" style="outline:2px solid var(--btn);outline-offset:-2px"></i>Мой отпуск</span><span><i class="sw" style="background-image:repeating-linear-gradient(135deg,rgba(240,140,0,.5) 0 3px,rgba(240,140,0,.12) 3px 6px);outline:2px solid #f08c00;outline-offset:-2px"></i>Моя заявка (ждёт)</span><span><i class="sw" style="background:var(--btn);border-radius:50%"></i>Сегодня</span></div></div>
-    <button class="btn primary block" data-act="vacForm">Подать заявку на отпуск</button><div style="height:12px"></div>`;
+    <button class="btn primary block" data-act="vacForm">${isAdmin() ? 'Добавить свой отпуск' : 'Подать заявку на отпуск'}</button><div style="height:12px"></div>`;
   if (isAdmin()) {
     const pend = data.vacations.filter(v => v.status === 'pending');
     h += `<div class="list">${pend.length ? `<div class="row" data-go="/admin/requests"><div class="main t">Заявки на рассмотрении</div><span class="badge">${pend.length}</span><span class="chev">›</span></div>` : ''}
@@ -1071,7 +1092,7 @@ async function viewVac() {
     h += `<div class="list"><h3>Мои заявки</h3>`;
     mineV.forEach(v => {
       const st = { pending: ['pend', '⏳ Ждёт решения'], approved: ['ok', 'Согласован'], declined: ['bad', 'Отказ'] }[v.status] || ['', v.status];
-      h += `<div class="row static"><div class="main"><div class="t">${rangeLabel(v.from, v.to)} · ${plural(daysBetween(v.from, v.to) + 1, 'день', 'дня', 'дней')}</div>${v.answer && v.status === 'declined' ? `<div class="s">${esc(v.answer)}</div>` : ''}${flagsHtml(v.flags, true)}</div><span class="chip ${st[0]}">${st[1]}</span>${v.status === 'pending' ? `<button class="btn small danger" data-act="vacCancel" data-id="${v.id}">✕</button>` : ''}</div>`;
+      h += `<div class="row static" style="display:block"><div style="display:flex;align-items:center;gap:8px"><div class="t" style="flex:1">${rangeLabel(v.from, v.to)} · ${plural(daysBetween(v.from, v.to) + 1, 'день', 'дня', 'дней')}</div><span class="chip ${st[0]}">${st[1]}</span>${v.status === 'pending' ? `<button class="btn small danger" data-act="vacCancel" data-id="${v.id}">✕</button>` : ''}</div>${v.answer && v.status === 'declined' ? `<div class="s">${esc(v.answer)}</div>` : ''}${flagsHtml(v.flags, true)}</div>`;
     });
     h += `</div>`;
   }
@@ -1237,32 +1258,42 @@ function autoSummaryHtml(B) {
 
 /* ======================= УПРАВЛЕНИЕ ======================= */
 async function viewAdmin() {
-  const n = S.boot.pendingCount || 0;
+  const n = S.boot.pendingCount || 0, st = S.boot.settings || {};
+  const row = (attr, t, sub, right) => `<div class="row" ${attr}><div class="main"><div class="t">${t}</div>${sub ? `<div class="s">${sub}</div>` : ''}</div>${right || ''}<span class="chev">›</span></div>`;
+  const wishSub = st.wish_deadline_weekday ? `приём до: ${WD_FULL[st.wish_deadline_weekday - 1].toLowerCase()} ${pad(st.wish_deadline_hour)}:59 · ${st.wish_max_per_week ? 'не больше ' + plural(st.wish_max_per_week, 'дня', 'дней', 'дней') : 'без лимита'}` : 'срок приёма и лимит';
   return `<div class="screen">${hdr('Управление')}
-    <div class="list">
-      <div class="row" data-go="/admin/requests"><div class="main"><div class="t">Заявки</div><div class="s">доступ, отпуска, подмены</div></div>${n ? `<span class="badge">${n}</span>` : ''}<span class="chev">›</span></div>
-      <div class="row" data-act="openBuilder"><div class="main"><div class="t">Составить график</div><div class="s">автосборка по циклам, правки, часы, публикация</div></div><span class="chev">›</span></div>
-      <div class="row" data-go="/admin/tkack"><div class="main"><div class="t">Ознакомление с ТК</div><div class="s">кто не прочитал последние изменения</div></div><span class="chev">›</span></div>
+    <div class="list">${row('data-go="/admin/requests"', 'Заявки', n ? 'ждут решения: доступ, отпуска, подмены' : 'новых нет', n ? `<span class="badge">${n}</span>` : '')}</div>
+    <div class="list"><h3>📅 График</h3>
+      ${row('data-act="openBuilder"', 'Составить график', 'автосборка по циклам, правки, часы, публикация')}
+      ${row('data-go="/admin/wishes"', 'Приём пожеланий', esc(wishSub))}
     </div>
-    <div class="list">
-      <div class="row" data-go="/admin/staff"><div class="main"><div class="t">Сотрудники и доступ</div><div class="s">роли, бары, циклы 2/2 · 3/3, порядок</div></div><span class="chev">›</span></div>
-      <div class="row" data-go="/admin/bars"><div class="main"><div class="t">Бары и смены</div><div class="s">цвета, время смен, сколько людей, разделы ТК</div></div><span class="chev">›</span></div>
-      <div class="row" data-go="/admin/blackouts"><div class="main t">Запретные даты для отпусков</div><span class="chev">›</span></div>
-      <div class="row" data-go="/admin/settings"><div class="main"><div class="t">Настройки</div><div class="s">пожелания, ТК, архив</div></div><span class="chev">›</span></div>
-    </div><div class="sub" style="text-align:center">Версия приложения ${APP_VERSION}</div></div>`;
+    <div class="list"><h3>🏖 Отпуска</h3>
+      ${row('data-act="vacAddForm"', 'Добавить отпуск сотруднику', 'сразу согласован')}
+      ${row('data-go="/admin/blackouts"', 'Запретные даты', 'когда отпуск нежелателен')}
+    </div>
+    <div class="list"><h3>👥 Команда</h3>
+      ${row('data-go="/admin/staff"', 'Сотрудники и доступ', 'роли, бары, циклы 2/2 · 3/3, увольнение')}
+      ${row('data-go="/admin/tkack"', 'Ознакомление с ТК', 'кто не прочитал последние изменения')}
+    </div>
+    <div class="list"><h3>🍸 Бары и ТК</h3>
+      ${row('data-go="/admin/bars"', 'Бары и смены', 'цвета, время смен, сколько людей, разделы ТК')}
+      ${row('data-go="/admin/tk"', 'Технологические карты', 'обновить из таблицы, скрытые листы')}
+    </div>
+    <div class="sub" style="text-align:center">Приложение ${APP_VERSION} · сервер ${esc(S.boot.version || 'старая версия')}</div></div>`;
 }
 
 async function viewBuilder() {
   if (!S.week) S.week = monday(today());
   if (!S.builder || S.builder.week !== S.week) {
     const wk = await getWeek(S.week, true);
-    S.builder = { week: S.week, status: wk.status, shifts: wk.shifts.map(s => Object.assign({}, s)), vacations: wk.vacations, wishes: wk.wishes, notes: wk.notes || [], dirty: false };
+    const vis = visShifts(wk.shifts);
+    S.builder = { week: S.week, status: wk.status, shifts: vis.map(s => Object.assign({}, s)), hidden: wk.shifts.filter(s => !vis.includes(s)), vacations: wk.vacations, wishes: wk.wishes, notes: wk.notes || [], dirty: false };
   }
   const B = S.builder;
   const st = { published: ['ok', 'Опубликован'], draft: ['warn', 'Черновик'], none: ['bad', 'Новый'] }[B.status];
   return `<div class="screen">${hdr('Составление графика')}
     <div class="weeknav"><button data-act="builderWeek" data-n="-7">‹</button><div class="lbl">${weekLabel(B.week)}</div><button data-act="builderWeek" data-n="7">›</button></div>
-    <div class="chips"><span class="chip ${st[0]}">${st[1]}</span>${B.wishes.length ? `<span class="chip bad">пожеланий: ${B.wishes.length}</span>` : ''}${B.dirty ? '<span class="chip warn">не сохранено</span>' : ''}</div>
+    <div class="chips"><span class="chip ${st[0]}">${st[1]}</span>${B.wishes.filter(w => staffById(w.tg_id) && staffList().some(p => p.tg_id === w.tg_id)).length ? `<span class="chip bad">пожеланий: ${B.wishes.filter(w => staffList().some(p => p.tg_id === w.tg_id)).length}</span>` : ''}${B.dirty ? '<span class="chip warn">не сохранено</span>' : ''}</div>
     <button class="btn block primary" data-act="builderAuto" style="margin-bottom:8px">⚡ Собрать по циклам</button>
     <div class="btns" style="margin:0 0 10px"><button class="btn small" data-act="builderCopy">Скопировать прошлую неделю</button><button class="btn small" data-act="builderClear">Очистить</button></div>
     ${autoSummaryHtml(B)}
@@ -1344,7 +1375,7 @@ async function viewRequests() {
 
 async function viewStaff() {
   const all = S.staffAll = await getData('staff_list', {}, { ttl: 5000 });
-  const groups = [['active', 'Активные'], ['pending', 'Ожидают доступа'], ['blocked', 'Заблокированы']];
+  const groups = [['active', 'Работают'], ['pending', 'Ждут подтверждения'], ['blocked', 'Уволены — доступ закрыт']];
   let h = `<div class="screen">${hdr('Сотрудники')}<div class="sub" style="margin:-6px 2px 10px">Порядок здесь = порядок строк в графике. Гости в график не попадают. Новые сотрудники появляются сами, когда впервые открывают бота.</div>`;
   groups.forEach(([st, title]) => {
     const list = all.filter(s => s.status === st);
@@ -1353,7 +1384,7 @@ async function viewStaff() {
     list.forEach((s, i) => {
       const mb = s.main_bar && barById(s.main_bar);
       const plan = s.role === 'guest' ? '' : s.manual ? ' · вручную' : parsePattern(s.pattern) ? ' · ' + s.pattern + (s.cycle_start ? '' : ' (нет даты)') : '';
-      h += `<div class="row" data-act="staffEdit" data-id="${s.tg_id}"><div class="main"><div class="t">${esc(s.name)}${ROLE_TAG[s.role] ? ` <span class="tag${s.role === 'guest' ? ' gray' : ''}">${ROLE_TAG[s.role]}</span>` : ''}</div><div class="s">${esc(s.position || 'должность не указана')}${mb ? ' · ' + esc(mb.name) : ''}${esc(plan)}</div></div>
+      h += `<div class="row" data-act="staffEdit" data-id="${s.tg_id}"><div class="main"><div class="t">${esc(s.name)}${ROLE_TAG[s.role] ? ` <span class="tag${s.role === 'guest' ? ' gray' : ''}">${ROLE_TAG[s.role]}</span>` : ''}</div><div class="s">${st === 'blocked' ? '🔒 доступ закрыт · ' : ''}${esc(s.position || 'должность не указана')}${mb ? ' · ' + esc(mb.name) : ''}${st === 'blocked' ? '' : esc(plan)}</div></div>
         ${st === 'active' ? `<div class="order"><button data-act="staffMove" data-id="${s.tg_id}" data-n="-1" ${i === 0 ? 'disabled' : ''}>↑</button><button data-act="staffMove" data-id="${s.tg_id}" data-n="1" ${i === list.length - 1 ? 'disabled' : ''}>↓</button></div>` : '<span class="chev">›</span>'}</div>`;
     });
     h += `</div>`;
@@ -1392,24 +1423,31 @@ async function viewBlackouts() {
   return h;
 }
 
-async function viewSettings() {
+async function viewWishSettings() {
   const st = S.boot.settings;
-  const tk = await loadTk();
-  const hiddenMenus = tk.menus.filter(m => m.sheetHidden);
-  let h = `<div class="screen">${hdr('Настройки')}
-    <div class="card"><h3>Пожелания сотрудников</h3><div class="sub">До какого момента предыдущей недели принимаются пожелания</div>
+  return `<div class="screen">${hdr('Приём пожеланий')}
+    <div class="sub" style="margin:-6px 2px 10px">Сотрудники отмечают дни «не могу» на следующую неделю. Вам и гостям пожелания не показываются.</div>
+    <div class="card"><h3>До какого момента принимать</h3><div class="sub">День и час на неделе перед графиком</div>
       <div style="display:flex;gap:6px;margin-top:8px"><select id="swd">${WD_FULL.map((w, i) => `<option value="${i + 1}" ${st.wish_deadline_weekday === i + 1 ? 'selected' : ''}>до: ${w}</option>`).join('')}</select>
       <select id="swh">${Array.from({ length: 24 }, (_, i) => `<option value="${i}" ${st.wish_deadline_hour === i ? 'selected' : ''}>${pad(i)}:59</option>`).join('')}</select></div>
       <label class="f">Сколько дней «не могу» можно отметить за неделю</label>
-      <select id="swm">${[0, 1, 2, 3, 4, 5, 6, 7].map(n => `<option value="${n}" ${(st.wish_max_per_week || 0) === n ? 'selected' : ''}>${n ? plural(n, 'день', 'дня', 'дней') : 'без ограничений'}</option>`).join('')}</select>
-      <div class="btns"><button class="btn" data-act="settingsSave">Сохранить</button></div></div>
-    <div class="card"><h3>Технологические карты</h3><div class="sub">ТК берутся из таблицы «ТК_просмотр». После выгрузки из основной системы нажмите «Обновить».</div>
-      <div class="sub" style="margin-top:6px">Последнее обновление: ${esc(tk.updated || '—')}</div><div class="btns"><button class="btn" data-act="tkRefresh">Обновить ТК</button></div></div>`;
+      <select id="swm">${[0, 1, 2, 3, 4, 5, 6, 7].map(n => `<option value="${n}" ${(st.wish_max_per_week || 0) === n ? 'selected' : ''}>${n ? plural(n, 'день', 'дня', 'дней') : 'без ограничений'}</option>`).join('')}</select></div>
+    <button class="btn primary block" data-act="settingsSave">Сохранить</button></div>`;
+}
+
+async function viewTkSettings() {
+  const st = S.boot.settings;
+  const tk = await loadTk();
+  const hiddenMenus = tk.menus.filter(m => m.sheetHidden);
+  let h = `<div class="screen">${hdr('Технологические карты')}
+    <div class="card"><h3>Обновление</h3><div class="sub">ТК берутся из таблицы «ТК_просмотр». После выгрузки из основной системы нажмите «Обновить ТК» — у сотрудников при входе появится окно с изменениями.</div>
+      <div class="sub" style="margin-top:6px">Последнее обновление: ${esc(tk.updated || '—')}</div><div class="btns"><button class="btn primary" data-act="tkRefresh">Обновить ТК</button></div></div>`;
   if (hiddenMenus.length) {
     h += `<div class="card"><h3>Скрытые листы ТК</h3><div class="sub">Включите, чтобы сотрудники видели раздел</div>`;
     hiddenMenus.forEach(m => { h += `<div class="toggle"><span>${esc(m.name)}</span><label class="switch green"><input type="checkbox" class="archchk" value="${esc(m.name)}" ${st.tk_visible_archive.includes(m.name) ? 'checked' : ''}><span></span></label></div>`; });
     h += `<div class="btns"><button class="btn" data-act="archSave">Сохранить</button></div></div>`;
   }
+  h += `<div class="list"><div class="row" data-go="/admin/tkack"><div class="main"><div class="t">Кто ознакомился с изменениями</div></div><span class="chev">›</span></div><div class="row" data-go="/tk/log"><div class="main"><div class="t">Последние изменения</div></div><span class="chev">›</span></div></div>`;
   return h + '</div>';
 }
 
@@ -1423,9 +1461,9 @@ async function viewMe() {
     <div class="card">
       <div class="toggle"><div style="flex:1"><div class="t">О смене — накануне</div><div class="sub">«Завтра смена: Паб 08:30–23:30»</div></div><label class="switch green"><input type="checkbox" id="rs" data-input="remToggle" ${on ? 'checked' : ''}><span></span></label></div>
       <div id="rhw" style="padding:0 0 10px;${on ? '' : 'display:none'}"><label class="f" style="margin-top:0">Во сколько присылать</label><select id="rh">${Array.from({ length: 24 }, (_, i) => `<option value="${i}" ${hour === i ? 'selected' : ''}>${pad(i)}:00</option>`).join('')}</select></div>
-      <div class="toggle"><div style="flex:1"><div class="t">О пожеланиях</div><div class="sub">За день до конца приёма «не могу», если вы ещё ничего не отметили</div></div><label class="switch green"><input type="checkbox" id="rw" ${pr.remind_wish ? 'checked' : ''}><span></span></label></div>
+      ${usesWishes() ? `<div class="toggle"><div style="flex:1"><div class="t">О пожеланиях</div><div class="sub">За день до конца приёма «не могу», если вы ещё ничего не отметили</div></div><label class="switch green"><input type="checkbox" id="rw" ${pr.remind_wish ? 'checked' : ''}><span></span></label></div>` : ''}
     </div>
-    <div class="sub" style="margin:-4px 4px 12px">Сообщение приходит в течение выбранного часа. О пожеланиях — в тот же час, а если напоминание о смене выключено — около 12:00.</div>
+    <div class="sub" style="margin:-4px 4px 12px">Сообщение приходит в течение выбранного часа.${usesWishes() ? ' О пожеланиях — в тот же час, а если напоминание о смене выключено — около 12:00.' : ''}</div>
     <button class="btn primary block" data-act="meSave">Сохранить</button></div>`;
 }
 
@@ -1494,7 +1532,7 @@ const ACT = {
     const mine = s.tg_id === me().tg_id, future = s.date >= today();
     openSheet(`<h2>${esc(staffName(s.tg_id))}</h2><div class="sub">${fmtDay(s.date)}</div>
       <div class="card" style="background:${tint(bar.color, .18)};margin-top:10px"><div class="t" style="font-weight:600">${esc(bar.name || '')}</div><div>${s.start}–${s.end} · ${fmtH(hours(s.start, s.end))} ч</div></div>
-      ${mine && future && !isGuest() ? `<button class="btn primary block" data-act="swapAsk" data-id="${s.id}">Попросить подмену</button>` : ''}`);
+      ${mine && future && usesSwaps() ? `<button class="btn primary block" data-act="swapAsk" data-id="${s.id}">Попросить подмену</button>` : ''}`);
   },
   vacInfo(el) {
     const wk = S.builder && path() === '/admin/builder' ? S.builder : S.curWeek;
@@ -1506,7 +1544,7 @@ const ACT = {
     const s = findShift(el.dataset.id); if (!s) return;
     const bar = barById(s.bar_id) || {};
     openSheet(`<h2>Подмена</h2><div class="sub">${fmtDay(s.date)} · ${esc(bar.name || '')} ${s.start}–${s.end}</div>
-      <label class="f">Кто выйдет вместо вас</label><select id="swto"><option value="">Пусть решит бар-менеджер</option>${staffList().filter(p => p.tg_id !== me().tg_id).map(p => `<option value="${p.tg_id}">${esc(p.name)}</option>`).join('')}</select>
+      <label class="f">Кто выйдет вместо вас</label><select id="swto"><option value="">Пусть решит бар-менеджер</option>${staffList().filter(p => p.tg_id !== me().tg_id && p.role !== 'admin' && p.role !== 'senior').map(p => `<option value="${p.tg_id}">${esc(p.name)}</option>`).join('')}</select>
       <label class="f">Комментарий</label><input id="swc" placeholder="Например: договорился с Анной">
       <div class="btns"><button class="btn primary" data-act="swapSend" data-id="${s.id}">Отправить заявку</button></div>`);
   },
@@ -1534,14 +1572,14 @@ const ACT = {
       ${f ? `<div class="note bad">Запретные даты: ${rangeLabel(f.from, f.to)}${f.comment ? ' — ' + esc(f.comment) : ''}</div>` : ''}
       ${minePending ? `<div class="note warn">Ваша заявка ${rangeLabel(minePending.from, minePending.to)} ждёт решения</div>` : ''}
       <div class="list" style="background:var(--bg)"><h3>В отпуске</h3>${who.length ? who.map(v => `<div class="row static"><div class="main"><div class="t">${esc(staffName(v.tg_id))}</div><div class="s">${rangeLabel(v.from, v.to)}</div></div></div>`).join('') : '<div class="row static"><div class="main s">Никого</div></div>'}</div>
-      <button class="btn primary block" data-act="vacForm" data-d="${d}">Подать заявку с этой даты</button>`);
+      <button class="btn primary block" data-act="vacForm" data-d="${d}">${isAdmin() ? 'Добавить свой отпуск с этой даты' : 'Подать заявку с этой даты'}</button>`);
   },
   vacForm(el) {
     const d0 = (el && el.dataset.d) || addDays(today(), 14);
-    openSheet(`<h2>Заявка на отпуск</h2><div class="sub">Согласует бар-менеджер, ответ придёт в бот</div>
+    openSheet(`<h2>${isAdmin() ? 'Мой отпуск' : 'Заявка на отпуск'}</h2><div class="sub">${isAdmin() ? 'Согласование не нужно — отпуск сразу появится в календаре и графике' : 'Согласует бар-менеджер, ответ придёт в бот'}</div>
       <div style="display:flex;gap:6px"><div style="flex:1"><label class="f">С</label><input type="date" id="vf" value="${d0}" data-input="vacCheck"></div><div style="flex:1"><label class="f">По</label><input type="date" id="vt" value="${addDays(d0, 13)}" data-input="vacCheck"></div></div>
       <div id="vinfo"></div><label class="f">Комментарий</label><input id="vc" placeholder="Необязательно">
-      <div class="btns"><button class="btn primary" data-act="vacSend">Отправить заявку</button></div>`);
+      <div class="btns"><button class="btn primary" data-act="vacSend">${isAdmin() ? 'Добавить' : 'Отправить заявку'}</button></div>`);
     ACT.vacCheck();
   },
   vacCheck() {
@@ -1550,12 +1588,12 @@ const ACT = {
     if (t < f) { box.innerHTML = '<div class="note bad">Дата окончания раньше начала</div>'; return; }
     const fl = localFlags(f, t, me().tg_id);
     box.innerHTML = `<div class="sub" style="margin-top:8px">${plural(daysBetween(f, t) + 1, 'день', 'дня', 'дней')}</div>` +
-      (fl.forbidden.length ? `<div class="note bad">⚠️ Попадает на запретные даты (${fl.forbidden.map(b => rangeLabel(b.from, b.to)).join(', ')}). Подать можно — решение за бар-менеджером.</div>` : '') +
+      (fl.forbidden.length ? `<div class="note bad">⚠️ Попадает на запретные даты (${fl.forbidden.map(b => rangeLabel(b.from, b.to)).join(', ')}).${isAdmin() ? '' : ' Подать можно — решение за бар-менеджером.'}</div>` : '') +
       (fl.overlaps.length ? `<div class="note warn">👥 В эти дни уже в отпуске: ${fl.overlaps.map(o => esc(staffName(o.tg_id)) + ' ' + rangeLabel(o.from, o.to)).join(', ')}</div>` : '');
   },
   async vacSend() {
-    await run(api('vac_request', { from: document.getElementById('vf').value, to: document.getElementById('vt').value, comment: document.getElementById('vc').value }), 'Заявка отправлена');
-    cacheDrop('vac_list'); closeSheet(); render({ keepScroll: true });
+    await run(api('vac_request', { from: document.getElementById('vf').value, to: document.getElementById('vt').value, comment: document.getElementById('vc').value }), isAdmin() ? 'Отпуск добавлен' : 'Заявка отправлена');
+    cacheDrop('vac_list', 'week_get'); closeSheet(); render({ keepScroll: true });
   },
   async vacCancel(el) {
     if (!(await confirmAsk(el.dataset.admin ? 'Отменить согласованный отпуск? Сотрудник получит уведомление.' : 'Отменить заявку?'))) return;
@@ -1603,9 +1641,11 @@ const ACT = {
       <div id="cprev"></div>
       <label class="f">Может работать на барах (для перекрытий)</label><div class="card" style="background:var(--bg);padding:2px 12px;margin:0">${bars().filter(b => b.active).map(b => `<label class="chk"><input type="checkbox" class="scb" value="${b.id}" ${(s.can_bars || []).includes(b.id) ? 'checked' : ''}><span><span class="dot" style="background:${esc(b.color)};margin-right:6px"></span>${esc(b.name)}</span></label>`).join('')}</div>
       <div class="toggle" style="border:0"><div style="flex:1"><div class="t">Ставить только вручную</div><div class="sub">автосборка его не трогает: стажёр, старший, офис</div></div><label class="switch green"><input type="checkbox" id="smn" ${s.manual ? 'checked' : ''}><span></span></label></div>`}
-      <label class="f">Статус</label><select id="ses"><option value="active" ${s.status === 'active' ? 'selected' : ''}>Активен</option><option value="pending" ${s.status === 'pending' ? 'selected' : ''}>Ожидает</option><option value="blocked" ${s.status === 'blocked' ? 'selected' : ''}>Заблокирован (уволен)</option></select>
+      <label class="f">Доступ</label><select id="ses" data-input="statusHint"><option value="active" ${s.status === 'active' ? 'selected' : ''}>Работает — доступ открыт</option>${s.status === 'pending' ? '<option value="pending" selected>Ждёт подтверждения</option>' : ''}<option value="blocked" ${s.status === 'blocked' ? 'selected' : ''}>Уволен — доступ закрыт</option></select>
+      <div id="sesh"></div>
       <div class="btns"><button class="btn primary" data-act="staffSave" data-id="${s.tg_id}">Сохранить</button></div>`);
     if (document.getElementById('cprev')) INPUT.cyclePreview();
+    INPUT.statusHint(document.getElementById('ses'));
   },
   async staffSave(el) {
     const p = { tg_id: el.dataset.id, name: document.getElementById('sen').value, position: document.getElementById('sep').value, role: document.getElementById('ser').value, main_bar: document.getElementById('smb').value, status: document.getElementById('ses').value };
@@ -1617,8 +1657,10 @@ const ACT = {
       p.can_bars = [...document.querySelectorAll('.scb:checked')].map(x => x.value);
       p.manual = document.getElementById('smn').checked;
     }
-    await run(api('staff_save', p), 'Сохранено');
-    cacheDrop('staff_list'); closeSheet(); await refreshBoot(); render({ keepScroll: true });
+    const was = (S.staffAll.find(x => x.tg_id === p.tg_id) || {}).status;
+    if (p.status === 'blocked' && was !== 'blocked' && !(await confirmAsk('Закрыть доступ? Сотрудник не сможет открыть приложение и пропадёт из графика.'))) return;
+    await run(api('staff_save', p), p.status === 'blocked' && was !== 'blocked' ? 'Доступ закрыт' : p.status === 'active' && was === 'blocked' ? 'Доступ снова открыт' : 'Сохранено');
+    cacheDrop('staff_list', 'requests_get'); closeSheet(); await refreshBoot(); render({ keepScroll: true });
   },
   async staffMove(el) {
     const act = S.staffAll.filter(s => s.status === 'active');
@@ -1718,9 +1760,11 @@ const ACT = {
     const B = S.builder;
     let notify = false;
     if (B.status === 'published' && !silent) notify = await confirmAsk('График уже опубликован. Отправить сотрудникам уведомление об изменениях?');
-    const r = await run(api('week_save', { week: B.week, shifts: B.shifts, notify }), silent ? null : 'Сохранено');
+    // смены уволенных не показываем, но и не удаляем молча — отправляем обратно как были
+    const r = await run(api('week_save', { week: B.week, shifts: B.shifts.concat(B.hidden || []), notify }), silent ? null : 'Сохранено');
     B.status = r.status; B.dirty = false; dropWeeks(); cacheDrop('hours_month');
-    const fresh = await getWeek(B.week, true); B.shifts = fresh.shifts.map(s => Object.assign({}, s));
+    const fresh = await getWeek(B.week, true), vis = visShifts(fresh.shifts);
+    B.shifts = vis.map(s => Object.assign({}, s)); B.hidden = fresh.shifts.filter(s => !vis.includes(s));
     if (!silent) render({ keepScroll: true });
   },
   async builderPublish() {
@@ -1780,7 +1824,8 @@ const ACT = {
   viewerClose() { closeViewer(); },
   async meSave() {
     const on = document.getElementById('rs').checked;
-    const r = await run(api('me_save', { remind_hour: on ? Number(document.getElementById('rh').value) : '', remind_wish: document.getElementById('rw').checked }), 'Сохранено');
+    const rw = document.getElementById('rw');
+    const r = await run(api('me_save', { remind_hour: on ? Number(document.getElementById('rh').value) : '', remind_wish: rw ? rw.checked : false }), 'Сохранено');
     S.boot.prefs = r; cacheSet('boot', S.boot, true);
   },
   async tkAck(el) {
@@ -1796,6 +1841,10 @@ const INPUT = {
   wishToggle(el) { const c = document.querySelector(`.wcom[data-d="${el.dataset.d}"]`); if (c) c.style.display = el.checked ? '' : 'none'; enforceWishLimit(); },
   vacCheck: () => ACT.vacCheck(),
   remToggle(el) { document.getElementById('rhw').style.display = el.checked ? '' : 'none'; },
+  statusHint(el) {
+    const box = document.getElementById('sesh'); if (!box || !el) return;
+    box.innerHTML = el.value === 'blocked' ? '<div class="note bad small" style="padding:8px 10px;margin-top:6px">🔒 Доступ закрыт: сотрудник не откроет приложение, пропадёт из графика и списков. Вернуть можно в любой момент — выберите «Работает».</div>' : '';
+  },
   /** Предпросмотр цикла на 14 дней вперёд в карточке сотрудника. */
   cyclePreview() {
     const box = document.getElementById('cprev'); if (!box) return;
@@ -1825,7 +1874,7 @@ document.addEventListener('click', e => {
   }
 });
 document.addEventListener('input', e => { const f = e.target.dataset && e.target.dataset.input; if (f && INPUT[f]) INPUT[f](e.target); });
-document.addEventListener('change', e => { const f = e.target.dataset && e.target.dataset.input; if (f && INPUT[f] && e.target.type === 'checkbox') INPUT[f](e.target); });
+document.addEventListener('change', e => { const f = e.target.dataset && e.target.dataset.input; if (f && INPUT[f] && (e.target.type === 'checkbox' || e.target.tagName === 'SELECT')) INPUT[f](e.target); });
 
 /* ======================= ЗАПУСК ======================= */
 function setBoot(b) {
@@ -1965,7 +2014,7 @@ const MOCK = (function () {
     switch (a) {
       case 'bootstrap': {
         const u = adm() ? [] : unreadOf(meRec());
-        return { me: meRec(), isAdmin: adm(), isGuest: guest(), today: t0, bars: BARS.slice().sort((x, y) => x.order - y.order), staff: team(), settings, pendingCount: adm() ? pending() : 0, week: weekData(w0),
+        return { me: meRec(), isAdmin: adm(), isGuest: guest(), version: APP_VERSION, today: t0, bars: BARS.slice().sort((x, y) => x.order - y.order), staff: team(), settings, pendingCount: adm() ? pending() : 0, week: weekData(w0),
           upcoming: guest() ? undefined : shifts.filter(s => s.tg_id === meId() && s.date >= t0 && s.date <= addDays(t0, 13) && weeks[monday(s.date)] === 'published').sort((x, y) => x.date < y.date ? -1 : 1),
           prefs: guest() ? undefined : { remind_hour: meRec().remind_hour, remind_wish: meRec().remind_wish },
           tkUnread: u.length ? { total: u.length, upto: u[0].date, items: u.slice(0, 40) } : null };
@@ -1992,12 +2041,12 @@ const MOCK = (function () {
       case 'note_save': notes = notes.filter(x => x.date !== p.date); if (p.text) notes.push({ date: p.date, text: p.text }); return { date: p.date, text: p.text };
       case 'wishes_save': { const w = monday(p.week), e = addDays(w, 6); if (!adm() && (weeks[w] === 'published' || nowS() > deadline(w))) err('Приём пожеланий на эту неделю закрыт'); if (!adm() && settings.wish_max_per_week && p.items.length > settings.wish_max_per_week) err('Можно отметить не больше ' + settings.wish_max_per_week + ' дн. в неделю'); wishes = wishes.filter(x => !(x.tg_id === meId() && x.date >= w && x.date <= e)).concat(p.items.map(i => ({ tg_id: meId(), date: i.date, comment: i.comment }))); return { count: p.items.length }; }
       case 'vac_list': return { vacations: vacations.filter(v => v.status !== 'cancelled' && (adm() || v.status === 'approved' || v.tg_id === meId())).map(v => Object.assign({}, v, (adm() || v.tg_id === meId()) ? { flags: flags(v, adm()) } : {})), blackouts };
-      case 'vac_request': { if (!p.from || !p.to || p.to < p.from) err('Проверьте даты'); const v = { id: 'v' + Date.now(), tg_id: meId(), from: p.from, to: p.to, status: 'pending', comment: p.comment, answer: '' }; vacations.push(v); return Object.assign({ flags: flags(v, adm()) }, v); }
+      case 'vac_request': { if (!p.from || !p.to || p.to < p.from) err('Проверьте даты'); const v = { id: 'v' + Date.now(), tg_id: meId(), from: p.from, to: p.to, status: adm() ? 'approved' : 'pending', comment: p.comment, answer: '' }; vacations.push(v); return Object.assign({ flags: flags(v, adm()) }, v); }
       case 'vac_decide': { const v = vacations.find(x => x.id === p.id); v.status = p.status; v.answer = p.answer; return v; }
       case 'vac_add': { if (!p.from || !p.to || p.to < p.from) err('Проверьте даты'); const v = { id: 'v' + Date.now(), tg_id: p.tg_id, from: p.from, to: p.to, status: 'approved', comment: p.comment, answer: '' }; vacations.push(v); return v; }
       case 'vac_cancel': vacations.find(x => x.id === p.id).status = 'cancelled'; return { id: p.id };
       case 'blackouts_save': blackouts = p.items.map((b, i) => Object.assign({ id: 'bl' + Date.now() + i }, b)); return { blackouts };
-      case 'swap_request': { if (swaps.some(s => s.shift_id === p.shift_id && s.status === 'pending')) err('Заявка уже отправлена'); const s = { id: 'sw' + Date.now(), shift_id: p.shift_id, from_tg: meId(), to_tg: p.to_tg, status: 'pending', comment: p.comment }; swaps.push(s); return s; }
+      case 'swap_request': { if (['admin', 'senior'].includes(meRec().role)) err('Подмены для вашей роли не используются'); if (swaps.some(s => s.shift_id === p.shift_id && s.status === 'pending')) err('Заявка уже отправлена'); const s = { id: 'sw' + Date.now(), shift_id: p.shift_id, from_tg: meId(), to_tg: p.to_tg, status: 'pending', comment: p.comment }; swaps.push(s); return s; }
       case 'swap_decide': { const s = swaps.find(x => x.id === p.id); if (p.status === 'approved') { const to = p.to_tg || s.to_tg; if (!to) err('Выберите, кто выйдет'); const sh = shifts.find(x => x.id === s.shift_id); if (shifts.some(x => x.tg_id === to && x.date === sh.date)) err('У этого сотрудника уже есть смена в этот день'); sh.tg_id = to; s.to_tg = to; } s.status = p.status; return { status: s.status }; }
       case 'swap_cancel': swaps.find(x => x.id === p.id).status = 'cancelled'; return { id: p.id };
       case 'my_swaps': return swaps.filter(s => s.from_tg === meId() && s.status === 'pending');
