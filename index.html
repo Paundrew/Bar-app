@@ -97,45 +97,9 @@ ol.steps li{margin:4px 0}
 .weeknav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .weeknav button{border:0;background:var(--card);width:44px;height:38px;border-radius:10px;font-size:18px;cursor:pointer;color:var(--link)}
 .weeknav .lbl{font-weight:600;cursor:pointer}
-.gridwrap{background:var(--card);border-radius:var(--radius);padding:8px 6px;margin-bottom:12px;overflow-x:auto}
-table.grid{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed;font-size:11px}
-table.grid th{font-weight:500;color:var(--hint);padding:2px 0 4px;text-align:center;line-height:1.2;vertical-align:bottom}
-table.grid th[data-act]{cursor:pointer}
-table.grid th.today span.d{display:inline-block;background:var(--btn);color:var(--btn-text);border-radius:8px;padding:2px 5px;font-weight:700}
-table.grid th .pin{display:block;font-size:11px;line-height:1.1;margin-top:1px}
-table.grid td{padding:0;text-align:center;height:36px;vertical-align:middle;border-radius:7px}
-table.grid td.today{background:var(--today)}
-table.grid td.name{text-align:left;padding:0 4px 0 2px;font-size:12px;line-height:1.15;overflow:hidden}
-table.grid td.name b{font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-table.grid td.name small{display:block;color:var(--hint);font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-table.grid tr.me td.name{color:var(--btn)}
-.cell{height:34px;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;cursor:pointer;overflow:hidden}
-.cell:active{opacity:.6}
-.cell b{font-weight:600;font-size:11px}
-.cell small{font-size:9.5px;opacity:.8}
-.cell.off{color:var(--hint);cursor:default}
-.cell.edit{cursor:pointer}
-.cell.wish{color:var(--danger);font-weight:600}
-.cell.conflict{box-shadow:inset 0 0 0 2px var(--danger)}
-.cell.vac{background:var(--warn-bg);color:var(--warn);font-weight:500;font-size:11px;cursor:pointer}
-.cell.edit.off{background:rgba(118,118,128,.07)}
-tr.me .cell:not(.vac):not(.off){box-shadow:inset 0 0 0 1.5px var(--btn)}
-tr.me .cell.conflict{box-shadow:inset 0 0 0 2px var(--danger)}
-table.grid tr.count td{height:20px;color:var(--hint);font-size:11px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--hint);margin:2px 4px 12px}
 .legend span{display:inline-flex;align-items:center;gap:5px}
 .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
-.day{position:relative}
-.day.today{box-shadow:inset 0 0 0 2px var(--btn)}
-.day h4{margin:0 0 6px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.day h4 .chip{padding:2px 8px;font-size:12px}
-.bb{padding:8px 0;border-top:1px solid var(--sep)}
-.bb:first-of-type{border-top:0}
-.bb .bh{display:flex;align-items:center;gap:7px;font-weight:600;font-size:14px;margin-bottom:3px}
-.bb .pp{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:2px 0 2px 17px}
-.bb .pp b{font-weight:400;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bb .pp b.me{font-weight:700;color:var(--btn)}
-.bb .pp span{color:var(--hint);white-space:nowrap;flex:none}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .cal .wd{text-align:center;font-size:12px;color:var(--hint);padding-bottom:2px}
 .cal .d{aspect-ratio:1/1;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;position:relative;background:rgba(118,118,128,.06)}
@@ -187,14 +151,12 @@ table.grid tr.count td{height:20px;color:var(--hint);font-size:11px}
 .sticky{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));z-index:5;background:var(--bg);padding:8px 0 4px}
 #toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(30,30,30,.92);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}
 #toast.show{opacity:1}
-#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--btn);z-index:70;opacity:0;transition:width 1.5s ease-out,opacity .3s}
-#bar.on{opacity:1;width:85%}
-#bar.done{opacity:0;width:100%;transition:width .2s,opacity .4s .2s}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--btn);z-index:70;opacity:0;pointer-events:none}
+#bar.on{opacity:1;width:88%;transition:width 9s cubic-bezier(.08,.65,.2,1),opacity .15s}
+#bar.on.done{width:100%;opacity:0;transition:width .25s ease-out,opacity .35s .25s}
 .demo{background:#fff4d6;color:#7a5200;font-size:12px;padding:6px 12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .demo button{border:1px solid #d9b45a;background:#fff;border-radius:8px;padding:3px 8px;font-size:12px;cursor:pointer;color:#7a5200}
 .demo button.on{background:#7a5200;color:#fff;border-color:#7a5200}
-.loader{display:flex;justify-content:center;padding:40px}
-.loader i{width:28px;height:28px;border:3px solid var(--sep);border-top-color:var(--btn);border-radius:50%;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 .small{font-size:13px}
 .hl{background:rgba(255,213,0,.35);border-radius:3px}
@@ -221,9 +183,6 @@ table.grid tr.count td{height:20px;color:var(--hint);font-size:11px}
 #viewer .x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:18px;cursor:pointer;z-index:2}
 #viewer .hint{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:rgba(255,255,255,.55);font-size:13px;pointer-events:none}
 .ackbar{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));background:var(--card);padding:10px 0 calc(18px + env(safe-area-inset-bottom));margin-bottom:calc(-18px - env(safe-area-inset-bottom))}
-table.grid tr.gap td{height:22px;font-size:11px;font-weight:700;color:var(--danger)}
-table.grid tr.gap td[data-act]{cursor:pointer;background:var(--bad-bg);border-radius:6px}
-table.grid tr.gap td.okk{color:var(--ok);font-weight:500}
 .hrs{width:100%;border-collapse:collapse;font-size:14px}
 .hrs th{font-size:12px;font-weight:500;color:var(--hint);text-align:right;padding:2px 0 6px}
 .hrs th:first-child{text-align:left}
@@ -240,6 +199,146 @@ table.grid tr.gap td.okk{color:var(--ok);font-weight:500}
 .cyc span i.w{background:var(--btn)}
 .cyc span i.v{background:var(--warn-bg)}
 .autosum .x2{float:right;border:0;background:none;color:var(--hint);font-size:15px;cursor:pointer;margin:-4px -6px 0 0;padding:4px 6px}
+/* ---------- 1.4: сегодняшняя смена и месяц ---------- */
+.tcard{background:var(--card);border-radius:var(--radius);padding:12px 14px 12px 18px;margin-bottom:12px;position:relative;overflow:hidden;cursor:pointer}
+.tcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.tcard .lb{font-size:12px;color:var(--hint);text-transform:uppercase;letter-spacing:.03em}
+.tcard .tt{font-size:19px;font-weight:700;margin:3px 0 1px;line-height:1.25}
+.tcard .tt.fore{opacity:.55}
+.phold{border:1.5px dashed rgba(118,118,128,.35);border-radius:10px;padding:8px 10px;color:var(--hint);font-size:13px;margin-top:10px}
+.mcard{padding:12px 10px 10px}
+.mhead{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}
+.mhead button{border:0;background:none;color:var(--link);font-size:24px;line-height:1;padding:2px 10px;cursor:pointer}
+.mhead .lbl{font-weight:600;font-size:16px;cursor:pointer;text-align:center}
+.stat{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin:0 4px 4px}
+.stat .big{font-size:24px;font-weight:700;line-height:1.2}
+.stat .mid{font-size:20px;font-weight:700;line-height:1.2}
+.stat .setlink{color:var(--link);font-weight:600;font-size:16px;cursor:pointer;padding:3px 0}
+.mcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.mcal .wh{font-size:11px;color:var(--hint);text-align:center;padding-bottom:2px}
+.mcal .md{height:58px;border-radius:10px;background:rgba(118,118,128,.09);padding:3px 5px;font-size:13px;position:relative;cursor:pointer;min-width:0}
+.mcal .md:active{opacity:.6}
+.mcal .md.blank{background:none;cursor:default}
+.mcal .md.past>*{opacity:.5}
+.mcal .md.now{box-shadow:inset 0 0 0 2px var(--btn)}
+.mcal .md.now .dn{color:var(--btn);font-weight:700}
+.mcal .mk{position:absolute;top:2px;right:3px;font-size:9px;line-height:1.2}
+.mcal .ms{position:absolute;left:3px;right:3px;bottom:3px;border-radius:6px;background:var(--c);font-size:9px;font-weight:600;text-align:center;padding:2px 0 1px;line-height:1.15;overflow:hidden;white-space:nowrap}
+.mcal .ms b{display:block;font-size:9.5px;font-weight:700;letter-spacing:.2px;overflow:hidden;text-overflow:clip}
+.mcal .ms.fore{opacity:.42}
+.mcal .ms.draft{opacity:.8;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.28) 0 3px,transparent 3px 6px)}
+.mcal .ms.own{background:transparent;color:var(--btn);border:1.5px dashed var(--btn);padding:.5px 0 0}
+.mcal .mv,.vacsw{background:repeating-linear-gradient(135deg,rgba(240,170,0,.6) 0 4px,rgba(240,170,0,.18) 4px 8px)}
+.mcal .mv{position:absolute;left:3px;right:3px;bottom:3px;height:18px;border-radius:6px}
+.mcal .mv.p,.vacpsw{background:repeating-linear-gradient(135deg,rgba(240,140,0,.38) 0 4px,transparent 4px 8px);box-shadow:inset 0 0 0 1.5px rgba(240,140,0,.75)}
+.mlg{display:flex;flex-wrap:wrap;gap:6px 12px;margin:10px 4px 0;font-size:12px;color:var(--hint)}
+.mlg span{display:inline-flex;align-items:center;gap:5px}
+.mlg i{width:16px;height:10px;border-radius:3px;display:inline-block}
+.mlg i.own{border:1.5px dashed var(--btn)}
+/* ---------- день: смена, деньги, своя смена ---------- */
+.sblk{border-radius:12px;padding:10px 12px 10px 16px;background:var(--bg);position:relative;overflow:hidden;margin-top:10px}
+.sblk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.sblk.fore .t{opacity:.6}
+.sblk.own::before{background:repeating-linear-gradient(180deg,var(--btn) 0 5px,transparent 5px 9px)}
+.sblk .t{font-weight:700;font-size:16px}
+.calc{background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px}
+.calc .r{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.calc .r span{color:var(--hint)}
+.calc .r b{font-weight:600;white-space:nowrap}
+.calc .tot{border-top:1px solid var(--sep);margin-top:6px;padding-top:7px;font-size:16px;font-weight:700;display:flex;justify-content:space-between;gap:10px}
+.tplg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tplb{display:flex;flex-direction:column;align-items:flex-start;border:0;background:var(--bg);border-radius:12px;padding:9px 10px;font-size:14px;text-align:left;cursor:pointer;min-width:0;color:var(--text)}
+.tplb b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tplb span{font-size:12px;color:var(--hint);margin-top:2px;white-space:nowrap}
+.tplb.on{box-shadow:inset 0 0 0 2px var(--btn)}
+.tplb:active{transform:scale(.96)}
+.who{display:flex;gap:8px;align-items:baseline;padding:3px 0;font-size:14px;line-height:1.35}
+.who .dot{position:relative;top:1px}
+.who b{font-weight:600;flex:none}
+.who small{color:var(--hint);font-size:12px}
+.who .me{color:var(--btn);font-weight:600}
+.cand{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--sep);cursor:pointer}
+.cand:first-child{border-top:0}
+.cand input{width:20px;height:20px;accent-color:var(--btn);flex:none;margin:0;padding:0}
+.cand .main{display:flex;flex-direction:column;min-width:0}
+.cand .s{font-size:13px;color:var(--hint)}
+.cand.dis{opacity:.55;cursor:default}
+/* ---------- график команды: карусель ---------- */
+.tg{display:flex;gap:4px;position:relative}
+.tnames{width:104px;flex:none;display:flex;flex-direction:column;gap:4px;position:relative;z-index:2}
+.tnames .th0{height:44px;flex:none}
+.tnm{height:50px;flex:none;display:flex;flex-direction:column;justify-content:center;line-height:1.15;min-width:0}
+.tnm b,.tnm span,.tnm small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tnm b{font-size:13px;font-weight:600}
+.tnm span{font-size:13px}
+.tnm small{font-size:10.5px;color:var(--hint);margin-top:1px}
+.tnm.me b,.tnm.me span{color:var(--btn)}
+.tnm.sm{height:24px}
+.tnm.sm.gp small{color:var(--danger)}
+.tvw{flex:1;min-width:0;position:relative}
+.tvw::before,.tvw::after{content:"";position:absolute;top:0;bottom:0;width:16px;pointer-events:none;z-index:3;opacity:0;transition:opacity .15s}
+.tvw::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.tvw::after{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
+.tvw.l::before,.tvw.r::after{opacity:1}
+.tvp{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.tvp::-webkit-scrollbar{display:none}
+.ttrack{display:grid;gap:4px;width:max-content}
+.thd{height:44px;text-align:center;font-size:11px;color:var(--hint);padding-top:4px;border-radius:10px;position:relative}
+.thd b{display:block;font-size:16px;color:var(--text);font-weight:600;margin-top:1px}
+.thd.now{background:var(--btn);color:var(--btn-text)}
+.thd.now b{color:var(--btn-text)}
+.thd .pin{position:absolute;top:2px;right:3px;font-size:10px;font-style:normal}
+.tc{height:50px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:700;line-height:1.15;cursor:pointer;background:var(--c);letter-spacing:.2px;overflow:hidden;white-space:nowrap}
+.tc span{font-weight:600;font-size:12px;opacity:.85}
+.tc:active{opacity:.7}
+.tc.off{background:rgba(118,118,128,.09);cursor:default}
+.tc.off::after{content:"";width:5px;height:5px;border-radius:50%;background:rgba(118,118,128,.35)}
+.tc.off.now{background:var(--today)}
+.tc.now:not(.off):not(.add):not(.wish){box-shadow:inset 0 0 0 2px var(--text)}
+.tc.vac{background:repeating-linear-gradient(135deg,rgba(240,170,0,.34) 0 5px,rgba(240,170,0,.12) 5px 10px);color:var(--warn);font-size:12px;font-weight:600}
+.tc.wish{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(229,72,77,.55);color:var(--danger);font-size:11px;font-weight:600}
+.tc.add{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(118,118,128,.28);color:var(--hint);font-size:20px;font-weight:300}
+.tc.add.now{box-shadow:inset 0 0 0 1.5px var(--btn);color:var(--btn)}
+.tc.conflict{box-shadow:inset 0 0 0 2.5px var(--danger)!important}
+.tc.sm{height:24px;font-size:12px;background:none;color:var(--hint);font-weight:500;cursor:default}
+.tc.sm.gap{color:var(--danger);font-weight:700;background:var(--bad-bg);cursor:pointer}
+.tc.sm.okk{color:var(--ok)}
+.tsb{height:4px;border-radius:2px;background:rgba(118,118,128,.18);margin:8px 0 12px 108px;position:relative;overflow:hidden}
+.tsb i{position:absolute;top:0;bottom:0;border-radius:2px;background:rgba(118,118,128,.6)}
+.blg{display:flex;flex-wrap:wrap;gap:8px 16px}
+.blg span{display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}
+.blg i{width:14px;height:14px;border-radius:4px;flex:none}
+.blg i.wishsw{box-shadow:inset 0 0 0 1.5px rgba(229,72,77,.6)}
+/* ---------- мои настройки ---------- */
+.sec{font-size:13px;color:var(--hint);text-transform:uppercase;letter-spacing:.03em;margin:16px 6px 6px}
+.grp{background:var(--card);border-radius:var(--radius);overflow:hidden}
+.it{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid var(--sep);min-height:48px}
+.it:first-child{border-top:0}
+.it[data-act]{cursor:pointer}
+.it[data-act]:active{background:rgba(118,118,128,.14)}
+.it .v{color:var(--hint);white-space:nowrap}
+.it .v.b{color:var(--link)}
+.it.col{flex-direction:column;align-items:stretch;gap:2px}
+.it .inw{display:flex;align-items:center;gap:4px;color:var(--link);white-space:nowrap}
+.it input.num{width:120px;text-align:right;background:none;border:0;padding:4px 0;color:var(--link);font-size:16px}
+.it select.inl{width:auto;max-width:60%;background:none;border:0;color:var(--link);padding:4px 0;text-align:right;font-size:15px}
+.rng{display:flex;align-items:center;gap:12px}
+.rng input{flex:1;padding:0;border:0;background:none;accent-color:var(--btn);height:28px}
+.rng b{min-width:48px;text-align:right;font-weight:500}
+.foot{font-size:13px;color:var(--hint);margin:6px 8px 0;line-height:1.35}
+.segp{display:flex;background:rgba(118,118,128,.14);border-radius:9px;padding:2px;width:190px;flex:none}
+.segp button{flex:1;border:0;background:none;padding:6px 8px;border-radius:7px;font-size:14px;cursor:pointer}
+.segp button.on{background:var(--card);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.savedf{font-size:13px;color:var(--ok);opacity:0;transition:opacity .3s}
+.savedf.on{opacity:1}
+/* ---------- посуда, заглушки загрузки ---------- */
+.gi{width:26px;height:26px;flex:none;color:var(--hint);display:flex;align-items:center;justify-content:center}
+.gi svg{width:25px;height:25px}
+.chip svg{width:16px;height:16px;flex:none}
+.photo .ph{width:170px;height:170px}
+.photo .ph svg{width:104px;height:104px}
+.sk{background:linear-gradient(90deg,rgba(118,118,128,.10) 25%,rgba(118,118,128,.2) 37%,rgba(118,118,128,.10) 63%);background-size:400% 100%;animation:shim 1.3s ease infinite;border-radius:12px}
+@keyframes shim{0%{background-position:100% 50%}100%{background-position:0 50%}}
 </style>
 </head>
 <body>
@@ -258,12 +357,13 @@ const CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbyxebY7yMBVDY0gbbF0aH4ZvBBeNwTPr6kEmHYCxNv9CX6rqLZqDXIrOIjSl4EVB8nj/exec',
   PHOTO_DIR: 'photos/'   // папка с фото коктейлей рядом с index.html: photos/Coc005.png
 };
-const APP_VERSION = '1.3';
+const APP_VERSION = '1.4';
 
 /* ======================= ОСНОВА ======================= */
 const tg = window.Telegram && window.Telegram.WebApp;
 const DEMO = !(tg && tg.initData) || /[?&]demo/.test(location.search);
-const S = { boot: null, tk: null, week: null, schedMode: 'people', vacMonth: null, builder: null, demoRole: 'admin', staffAll: null, curWeek: null };
+const S = { boot: null, tk: null, week: null, schedMode: null, vacMonth: null, builder: null, demoRole: 'admin', staffAll: null, curWeek: null,
+  homeMonth: null, schedMonth: null, scrollPos: {}, od: null, persDirty: false, noteFlush: null, prefetched: false };
 const $app = document.getElementById('app');
 const $sheet = document.getElementById('sheet');
 
@@ -273,7 +373,8 @@ const MON_SHORT = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', '
 const MON_GEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 const MON_NOM = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
 const POSITIONS = ['Бар-менеджер', 'Старший бармен', 'Бармен', 'Официант-КМ', 'Кальянный мастер', 'Администратор'];
-const ROLES = [['admin', 'Бар-менеджер (полный доступ)'], ['senior', 'Старший бармен'], ['staff', 'Сотрудник'], ['guest', 'Гость (только ТК и график)']];
+// Бар-менеджера назначить из приложения нельзя — в списке ролей его нет
+const ROLES = [['senior', 'Старший бармен'], ['staff', 'Сотрудник'], ['guest', 'Гость (только ТК и график)']];
 const ROLE_TAG = { admin: 'админ', senior: 'старший', guest: 'гость' };
 const METHODS = ['Шейк', 'Стир', 'Билд', 'Бленд', 'Слои', 'Другое'];
 
@@ -300,6 +401,53 @@ const fmtH = h => (Math.round(h * 10) / 10).toString().replace('.', ',');
 const plural = (n, a, b, c) => { const m = n % 10, h = n % 100; return n + ' ' + (m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 10 || h >= 20) ? b : c); };
 const tint = (hex, a) => { const h = String(hex || '#8e8e93').replace('#', ''); const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+/** Цвет текста на цветной плашке: тёмный на светлом фоне, белый на тёмном. */
+const ink = hex => { const h = String(hex || '#8e8e93').replace('#', ''); const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16); return (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255 > 0.55 ? '#141414' : '#ffffff'; };
+const rub = x => String(Math.round(x || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+const fmtBrk = m => { m = Math.round(m || 0); if (!m) return 'без перерыва'; const h = Math.floor(m / 60), r = m % 60; return (h ? h + ' ч' : '') + (h && r ? ' ' : '') + (r ? r + ' мин' : ''); };
+const fmtT = m => pad(Math.floor(((m % 1440) + 1440) % 1440 / 60)) + ':' + pad(((m % 60) + 60) % 60);
+const shiftMonth = (mo, n) => { const [y, m] = mo.split('-').map(Number); const d = new Date(Date.UTC(y, m - 1 + n, 1)); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1); };
+const monthDays = mo => { const [y, m] = mo.split('-').map(Number); const n = new Date(Date.UTC(y, m, 0)).getUTCDate(); return Array.from({ length: n }, (_, i) => mo + '-' + pad(i + 1)); };
+const deb = (() => { const t = {}; return (k, ms, f) => { clearTimeout(t[k]); t[k] = setTimeout(f, ms); }; })();
+
+/* ---------- Часы к оплате и деньги ---------- */
+const BRK_MIN_SHIFT = 240;   // перерыв вычитается только из смен длиннее 4 часов
+const TEAM_BRK = 60;         // в составлении графика у всех вычитается 1 ч перерыва
+const BRK_OPTS = [0, 15, 30, 45, 60, 90, 120];
+/** Часы к оплате для графика команды: смена минус 1 ч перерыва (если смена длиннее 4 ч). */
+const teamPaid = (a, b) => { const h = hours(a, b); return h * 60 > BRK_MIN_SHIFT ? h - TEAM_BRK / 60 : h; };
+const PAY_DEF = { type: 'hour', rate: 0, salary: 0, brk: 60, night: true, n1: 20, n2: 40, boost: true, hideNight: false };
+/** Личные настройки оплаты (хранятся в Telegram у сотрудника). Бар-менеджеру по умолчанию — оклад. */
+function payCfg() {
+  const c = Object.assign({}, PAY_DEF, isAdmin() ? { type: 'salary' } : {}, PS.get('pay') || {});
+  ['rate', 'salary', 'brk', 'n1', 'n2'].forEach(k => { c[k] = Math.max(0, Number(c[k]) || 0); });
+  return c;
+}
+/**
+ * Оплата смены. Перерыв не оплачивается: вычитается сначала из дневных часов, потом из ночных.
+ * Ночные: 22:00–00:00 — надбавка n1 %, 00:00–06:00 — n2 %. «Повышать ставку»: если половина смены
+ * или больше приходится на ночь, часы 22:00–00:00 тоже оплачиваются по n2.
+ */
+function payCalc(start, end, brk, c) {
+  const a = toMin(start); let b = toMin(end); if (b <= a) b += 1440;
+  const dur = b - a, ov = (lo, hi) => Math.max(0, Math.min(b, hi) - Math.max(a, lo));
+  let day = 0, n1 = 0, n2 = 0; const w1 = [], w2 = [];
+  for (let k = 0; k <= 1440; k += 1440) {
+    const x2 = ov(k, k + 360), x1 = ov(k + 1320, k + 1440);
+    n2 += x2; day += ov(k + 360, k + 1320); n1 += x1;
+    if (x2) w2.push(fmtT(Math.max(a, k)) + '–' + fmtT(Math.min(b, k + 360)));
+    if (x1) w1.push(fmtT(Math.max(a, k + 1320)) + '–' + fmtT(Math.min(b, k + 1440)));
+  }
+  const p1 = c.night ? (c.boost && (n1 + n2) * 2 >= dur ? c.n2 : c.n1) / 100 : 0, p2 = c.night ? c.n2 / 100 : 0;
+  let left = dur > BRK_MIN_SHIFT ? Math.min(Math.max(0, Number(brk) || 0), dur) : 0;
+  const used = left;
+  let t = Math.min(day, left); day -= t; left -= t;
+  t = Math.min(n1, left); n1 -= t; left -= t;
+  t = Math.min(n2, left); n2 -= t;
+  const money = c.type === 'hour' && c.rate > 0 ? c.rate / 60 * (day + n1 * (1 + p1) + n2 * (1 + p2)) : 0;
+  return { dur: dur / 60, brk: used / 60, day: day / 60, n1: n1 / 60, n2: n2 / 60, night: (n1 + n2) / 60, paid: (day + n1 + n2) / 60, money, p1, p2, w1: w1.join(', '), w2: w2.join(', ') };
+}
+const showNight = c => c.type === 'hour' && (c.night || !c.hideNight);
 const isAdmin = () => !!(S.boot && S.boot.isAdmin);
 const isGuest = () => !!(S.boot && S.boot.isGuest);
 const me = () => S.boot && S.boot.me;
@@ -326,19 +474,37 @@ function confirmAsk(text) {
     else res(window.confirm(text));
   });
 }
-const loader = () => '<div class="loader"><i></i></div>';
+/** Заглушка на время загрузки — по форме будущего экрана, чтобы ничего не прыгало. */
+function skelFor(p) {
+  const sk = (h, st) => `<div class="sk" style="height:${h}px;${st || 'margin-bottom:10px'}"></div>`;
+  const head = sk(26, 'width:52%;margin:8px 2px 14px');
+  if (p === '/') return `<div class="screen">${sk(28, 'width:55%;margin:8px 2px 8px')}${sk(14, 'width:34%;margin:0 2px 16px')}${sk(100)}${sk(470)}</div>`;
+  if (p === '/schedule') return `<div class="screen">${head}${sk(34)}${sk(38, 'width:70%;margin:0 auto 12px')}${sk(560)}</div>`;
+  if (/^\/tk\/c\//.test(p)) return `<div class="screen">${head}${sk(30, 'width:60%;margin-bottom:12px')}${sk(200)}${sk(160)}</div>`;
+  return `<div class="screen">${head}${sk(50)}${sk(50)}${sk(50)}${sk(180)}</div>`;
+}
 
 /* ======================= ЗАПРОСЫ И КЭШ ======================= */
 // Ответы сервера запоминаются: экран открывается сразу из памяти, а свежие данные подгружаются в фоне.
 const CK = 'bar1:' + ((tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) || 'demo') + ':';
 const mem = {}, inflight = {};
 const FRESH_MS = 20000;
-let busyCount = 0;
+/** Полоса загрузки сверху: одна на все запросы — не начинается заново с каждым новым запросом и не мигает на быстрых. */
+let busyCount = 0, barShow = null, barHide = null;
 function progress(on) {
   const b = document.getElementById('bar');
-  busyCount += on ? 1 : -1;
-  if (busyCount > 0) { b.className = ''; void b.offsetWidth; b.className = 'on'; }
-  else { b.className = 'done'; }
+  busyCount = Math.max(0, busyCount + (on ? 1 : -1));
+  if (on && busyCount === 1) {
+    clearTimeout(barHide);
+    if (b.classList.contains('on') && !b.classList.contains('done')) return;   // уже идёт
+    clearTimeout(barShow);
+    barShow = setTimeout(() => { if (!busyCount) return; b.className = ''; void b.offsetWidth; b.className = 'on'; }, 150);
+  } else if (!on && busyCount === 0) {
+    clearTimeout(barShow);
+    if (!b.classList.contains('on')) return;
+    b.classList.add('done');
+    barHide = setTimeout(() => { if (!busyCount) b.className = ''; }, 700);
+  }
 }
 function cacheGet(key) {
   if (mem[key]) return mem[key];
@@ -360,8 +526,82 @@ function cacheClearAll() {
   try { Object.keys(localStorage).forEach(k => { if (k.startsWith(CK)) localStorage.removeItem(k); }); } catch (e) {}
 }
 
-async function api(action, payload) {
-  progress(true);
+/* ---------- Личное: ставка, шаблоны, свои смены и заметки ----------
+   Хранится в облаке Telegram у самого сотрудника (CloudStorage) и копией на телефоне.
+   На сервер и в таблицу не отправляется. Ключи: pay, tpl, sh_ГГГГ_ММ (свои смены), nt_ГГГГ_ММ (заметки). */
+const PS = {
+  mem: {}, got: {}, asked: {},
+  cloud() { return !DEMO && !!(tg && tg.CloudStorage && tg.isVersionAtLeast && tg.isVersionAtLeast('6.9')); },
+  lsk(k) { return CK + 'ps:' + k; },
+  parse(v) { try { return v ? JSON.parse(v) : undefined; } catch (e) { return undefined; } },
+  get(k) { return this.mem[k]; },
+  /** Сразу берёт копию с телефона, свежее из облака подтягивает в фоне (wait — дождаться облака, но не дольше 1,5 с). */
+  load(keys, wait) {
+    keys = keys.filter(k => !this.got[k] && !this.asked[k]);
+    if (!keys.length) return Promise.resolve(false);
+    keys.forEach(k => {
+      if (!(k in this.mem) && !DEMO) { try { const v = this.parse(localStorage.getItem(this.lsk(k))); if (v !== undefined) this.mem[k] = v; } catch (e) {} }
+    });
+    if (!this.cloud()) { keys.forEach(k => { this.got[k] = true; }); return Promise.resolve(false); }
+    keys.forEach(k => { this.asked[k] = true; });
+    const pr = new Promise(res => {
+      try {
+        tg.CloudStorage.getItems(keys, (err, vals) => {
+          let changed = false;
+          keys.forEach(k => {
+            delete this.asked[k];
+            if (err || !vals) return;
+            this.got[k] = true;
+            const v = this.parse(vals[k]), old = JSON.stringify(this.mem[k]);
+            if (v !== undefined) { this.mem[k] = v; try { localStorage.setItem(this.lsk(k), JSON.stringify(v)); } catch (e) {} }
+            else if (this.mem[k] !== undefined) this.push(k);   // в облаке пусто, а на телефоне есть — дописываем в облако
+            if (JSON.stringify(this.mem[k]) !== old) changed = true;
+          });
+          res(changed);
+        });
+      } catch (e) { keys.forEach(k => { delete this.asked[k]; }); res(false); }
+    });
+    let late = !wait;   // облако ответило позже, чем экран нарисовался, — перерисовать
+    pr.then(ch => { if (ch && late) softRender(); });
+    if (!wait) return Promise.resolve(false);
+    return Promise.race([pr, sleep(1500).then(() => { late = true; return false; })]);
+  },
+  /** Сохранить: в памяти и на телефоне — сразу, в облако Telegram — в фоне. Пустое значение удаляет ключ. */
+  set(k, v) {
+    const empty = v == null || (Array.isArray(v) ? !v.length : typeof v === 'object' && !Object.keys(v).length);
+    const json = empty ? '' : JSON.stringify(v);
+    if (json.length > 4000) { toast('Слишком много записей за месяц — сократите заметки'); return Promise.resolve(false); }
+    if (empty) delete this.mem[k]; else this.mem[k] = v;
+    if (!DEMO) { try { empty ? localStorage.removeItem(this.lsk(k)) : localStorage.setItem(this.lsk(k), json); } catch (e) {} }
+    return this.push(k);
+  },
+  push(k) {
+    if (!this.cloud()) return Promise.resolve(true);
+    const v = this.mem[k], cs = tg.CloudStorage;
+    return new Promise(res => {
+      const cb = (err) => { if (err) toast('Не удалось сохранить в Telegram — сохранено только на этом телефоне'); res(!err); };
+      try { v === undefined ? cs.removeItem(k, cb) : cs.setItem(k, JSON.stringify(v), cb); } catch (e) { res(false); }
+    });
+  },
+  reset() { this.mem = {}; this.got = {}; this.asked = {}; }
+};
+/** Ключ личных данных месяца для даты: sh_2026_12 / nt_2026_12. */
+const pk = (d, kind) => kind + '_' + d.slice(0, 4) + '_' + d.slice(5, 7);
+const pkeys = mo => [pk(mo, 'sh'), pk(mo, 'nt')];
+const dayNum = d => String(Number(d.slice(8, 10)));
+function ownOn(d) { const o = (PS.get(pk(d, 'sh')) || {})[dayNum(d)]; return o && o.s && o.e ? o : null; }
+function noteOn(d) { return (PS.get(pk(d, 'nt')) || {})[dayNum(d)] || ''; }
+function setOwn(d, val) { const k = pk(d, 'sh'), o = Object.assign({}, PS.get(k) || {}); if (val) o[dayNum(d)] = val; else delete o[dayNum(d)]; return PS.set(k, o); }
+function setNote(d, text) {
+  const k = pk(d, 'nt'), o = Object.assign({}, PS.get(k) || {}), t = String(text || '').trim().slice(0, 300);
+  if ((o[dayNum(d)] || '') === t) return;
+  if (t) o[dayNum(d)] = t; else delete o[dayNum(d)];
+  PS.set(k, o); S.persDirty = true;
+}
+
+/** quiet — фоновый запрос (подгрузка заранее, обновление кэша): без полосы загрузки. */
+async function api(action, payload, quiet) {
+  if (!quiet) progress(true);
   try {
     if (DEMO) { await sleep(150); return JSON.parse(JSON.stringify(MOCK.call(action, JSON.parse(JSON.stringify(payload || {}))))); }
     if (!/^https:\/\//.test(CONFIG.API_URL)) throw new Error('В index.html не указан адрес сервера (API_URL)');
@@ -373,7 +613,7 @@ async function api(action, payload) {
     if (!j.ok && /^Неизвестное действие/.test(j.error || '')) throw new Error('Сервер не знает эту функцию — на нём старая версия скрипта. В Apps Script: «Начать развертывание» → «Управление развертываниями» → ✎ → Версия: «Новая версия» → «Развернуть».');
     if (!j.ok) throw new Error(j.error || 'Ошибка');
     return j.data;
-  } finally { progress(false); }
+  } finally { if (!quiet) progress(false); }
 }
 /** Данные с кэшем: сразу отдаёт сохранённое, а если оно старше ttl — обновляет в фоне и перерисовывает экран. */
 async function getData(action, payload, opts) {
@@ -384,13 +624,15 @@ async function getData(action, payload, opts) {
     if (Date.now() - c.t > (opts.ttl || FRESH_MS)) revalidate(key, action, payload, opts);
     return c.d;
   }
-  const d = await api(action, payload);
-  cacheSet(key, d, opts.persist);
-  return d;
+  // тот же запрос уже идёт (например, подгрузка заранее) — ждём его, а не шлём второй
+  if (inflight[key] && !opts.force) { try { await inflight[key]; } catch (e) {} if (mem[key]) return mem[key].d; }
+  const pr = api(action, payload, opts.quiet).then(d => { cacheSet(key, d, opts.persist); return d; });
+  inflight[key] = pr;
+  try { return await pr; } finally { if (inflight[key] === pr) delete inflight[key]; }
 }
 function revalidate(key, action, payload, opts) {
   if (inflight[key]) return;
-  inflight[key] = api(action, payload).then(d => {
+  inflight[key] = api(action, payload, true).then(d => {
     const old = mem[key] ? JSON.stringify(mem[key].d) : '';
     cacheSet(key, d, opts.persist);
     if (old !== JSON.stringify(d)) softRender();
@@ -437,7 +679,7 @@ const ROUTES = [
   [/^\/tk\/memo$/, viewMemo, 'guest'],
   [/^\/tk\/log$/, viewLog, 'guest'],
   [/^\/schedule$/, viewSchedule, 'guest'],
-  [/^\/my$/, viewMy],
+  [/^\/my$/, viewMyRedirect],
   [/^\/wishes$/, viewWishes],
   [/^\/vac$/, viewVac],
   [/^\/me$/, viewMe],
@@ -458,6 +700,7 @@ async function render(opts) {
   const seq = ++renderSeq;
   const y = window.scrollY;
   closeSheet();
+  S.persDirty = false;   // экран рисуется заново — свежие личные данные попадут в него сами
   const p = path();
   renderTabs(p);
   if (tg && tg.BackButton) { try { roots().includes(p) ? tg.BackButton.hide() : tg.BackButton.show(); } catch (e) {} }
@@ -466,7 +709,7 @@ async function render(opts) {
   const allowed = route && (route[2] === 'admin' ? isAdmin() : (!isGuest() || route[2] === 'guest'));
   if (!allowed) { if (p !== homePath()) go(homePath()); return; }
   const m = p.match(route[0]);
-  const slow = setTimeout(() => { if (seq === renderSeq && !opts.keepScroll) $app.innerHTML = loader(); }, 180);
+  const slow = setTimeout(() => { if (seq === renderSeq && !opts.keepScroll) $app.innerHTML = skelFor(p); }, 120);
   try {
     const html = await route[1].apply(null, m.slice(1));
     clearTimeout(slow);
@@ -494,6 +737,56 @@ const ICONS = {
   admin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/><path d="M18.5 4.5l1 1M20 8h1.5"/></svg>',
   glass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16l-8 9z"/><path d="M12 13v7"/><path d="M8 20h8"/><path d="M6.5 6.8h11"/></svg>'
 };
+/* ---------- Посуда из ТК: значок вместо фото и в списках ---------- */
+const GLASS = {   // viewBox 0 0 48 48
+  rocks: '<path d="M9 14h30l-2.5 24a3 3 0 0 1-3 2.6H14.5a3 3 0 0 1-3-2.6z"/><path d="M11.6 34h24.8"/><path d="M10.4 20h27.2"/><rect x="16" y="22.5" width="8" height="7" rx="1.5"/><rect x="25" y="24.5" width="7" height="6" rx="1.5"/>',
+  highball: '<path d="M14 6h20l-2 36a2 2 0 0 1-2 1.9H18a2 2 0 0 1-2-1.9z"/><path d="M15.7 38h16.6"/><path d="M14.5 15h19"/><path d="M30 2 27 15"/>',
+  martini: '<path d="M7 8h34L24 26z"/><path d="M11.5 12.5h25"/><path d="M24 26v14"/><path d="M16 42h16"/>',
+  margarita: '<path d="M6 8h36c0 6-6 8.5-12 9 0 3-2.7 5.5-6 5.5s-6-2.5-6-5.5C12 16.5 6 14 6 8z"/><path d="M24 22.5V40"/><path d="M16 42h16"/>',
+  wine: '<path d="M14 5h20c1 9-1.5 19-10 19S13 14 14 5z"/><path d="M14.3 12h19.4"/><path d="M24 24v15"/><path d="M15.5 42h17"/>',
+  flute: '<path d="M18.5 4h11c.6 10-.6 20-5.5 20s-6.1-10-5.5-20z"/><path d="M24 24v15"/><path d="M17 42h14"/><circle cx="23" cy="12" r="1"/><circle cx="25.3" cy="16.5" r="1"/>',
+  irish: '<path d="M14 6h18v15a6 6 0 0 1-6 6h-6a6 6 0 0 1-6-6z"/><path d="M32 10h2.5a4 4 0 0 1 0 8H32"/><path d="M14 12h18"/><path d="M23 27v11"/><path d="M16 41h14"/>',
+  hurricane: '<path d="M17 4h14c-1 5-4 7-4 11 0 3 5 5 5 12 0 5-3.5 8-8 8s-8-3-8-8c0-7 5-9 5-12 0-4-3-6-4-11z"/><path d="M24 35v5"/><path d="M17 42h14"/>',
+  shot: '<path d="M16 16h16l-1.8 22a2 2 0 0 1-2 1.8h-8.4a2 2 0 0 1-2-1.8z"/><path d="M17.6 34h12.8"/><path d="M16.7 23h14.6"/>',
+  pitcher: '<path d="M12 10h20v28a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3z"/><path d="M10 10h24"/><path d="M15 6h14v4H15z"/><path d="M32 15h3a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-3"/><path d="M12 19h20"/>',
+  jar: '<rect x="10" y="11" width="26" height="30" rx="4"/><path d="M13 6h20v5H13z"/><path d="M10 19h26"/><path d="M36 33h4v4"/>',
+  cup: '<path d="M10 19h22v9a8 8 0 0 1-8 8h-6a8 8 0 0 1-8-8z"/><path d="M32 22h2.5a4 4 0 0 1 0 8H32"/><path d="M6 40h32"/><path d="M17 8c-2 2 2 4 0 7M23 8c-2 2 2 4 0 7"/>',
+  teapot: '<path d="M12 21h22c1 10-3 17-11 17S11 31 12 21z"/><path d="M17 21c0-4 3-6.5 6-6.5s6 2.5 6 6.5"/><circle cx="23" cy="12" r="1.6"/><path d="M12.5 25c-4-1-6-4-7-7"/><path d="M34 23c4 0 5 3 5 6s-2 5-5.5 5"/>',
+  snifter: '<path d="M15 10h16c4 5 5 11 3 15-2 4-6 6-10 6s-8-2-10-6c-2-4-1-10 1-15z"/><path d="M11 22h25"/><path d="M24 31v7"/><path d="M16 41h16"/>',
+  tulip: '<path d="M15 4h18c-1 6-2 8-2 12 0 3 3 5 3 10 0 6-4 9-10 9s-10-3-10-9c0-5 3-7 3-10 0-4-1-6-2-12z"/><path d="M15.5 9h17"/><path d="M24 35v4"/><path d="M17 42h14"/>',
+  mug: '<path d="M11 10h22v26a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4z"/><path d="M33 15h3a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-3"/><path d="M14 10a5 5 0 0 1 8-4.5"/><path d="M11 18h22"/>'
+};
+// Если в ТК указано несколько видов посуды, берётся тот, что написан первым.
+// Общие слова («бокал», «стакан») учитываются, только если точного названия нет.
+const GLASS_RULES = [
+  [/олд\s*фе[шс]|низк\S*\s+тумблер|тумблер\s+низк|гибралтар|рокс/, 'rocks'],
+  [/маргарит/, 'margarita'],
+  [/рюмк|мартини|купе/, 'martini'],
+  [/тумблер|коллинз|милкшейк|хайбол|слинг/, 'highball'],
+  [/флюте|флют|шампан/, 'flute'],
+  [/айриш|грог/, 'irish'],
+  [/харикейн|хурикейн|hurricane/, 'hurricane'],
+  [/шот|стопк/, 'shot'],
+  [/снифтер|коньячн/, 'snifter'],
+  [/тулип|пивн|пинт/, 'tulip'],
+  [/кружк/, 'mug'],
+  [/чашк/, 'cup'],
+  [/чайник/, 'teapot'],
+  [/кувшин|графин/, 'pitcher'],
+  [/банк|диспенсер/, 'jar'],
+  [/вин|шерри/, 'wine']
+];
+const GLASS_GENERIC = [[/стакан/, 'highball'], [/бокал/, 'wine']];
+function glassKey(name) {
+  const s = String(name || '').toLowerCase().replace(/ё/g, 'е');
+  const pick = rules => { let best = null, at = Infinity; rules.forEach(([re, k]) => { const m = s.match(re); if (m && m.index < at) { at = m.index; best = k; } }); return best; };
+  return pick(GLASS_RULES) || pick(GLASS_GENERIC);
+}
+function glassSvg(name, sw) {
+  const k = glassKey(name);
+  return k ? `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="${sw || 2.4}" stroke-linecap="round" stroke-linejoin="round">${GLASS[k]}</svg>` : ICONS.glass;
+}
+
 function renderTabs(p) {
   const el = document.getElementById('tabs');
   if (!S.boot || S.boot.me.status !== 'active') { el.innerHTML = ''; return; }
@@ -520,8 +813,12 @@ function closeSheet(force) {
   if (!$sheet.classList.contains('open')) return;
   if ($sheet.dataset.locked && force !== true) return;
   delete $sheet.dataset.locked;
+  if (S.noteFlush) S.noteFlush();   // недописанная заметка к дню сохраняется при закрытии
+  S.od = null;
   $sheet.classList.remove('open'); $sheet.innerHTML = '';
   if (tg && tg.BackButton && roots().includes(path())) { try { tg.BackButton.hide(); } catch (e) {} }
+  // поменялись свои смены или заметки — обновить календарь под шторкой
+  setTimeout(() => { if (S.persDirty) { S.persDirty = false; softRender(); } }, 0);
 }
 /** Шторку можно смахнуть вниз, когда она прокручена до верха. */
 function attachDrag(panel) {
@@ -564,64 +861,288 @@ function viewPending() {
     <button class="btn block" data-act="reload">Проверить ещё раз</button></div>`;
 }
 
-async function viewHome() {
-  const b = S.boot, t = today();
-  const wk = await getWeek(monday(t));
-  const first = (me().name || '').split(' ')[0];
-  let h = `<div class="screen">${hdr('Привет, ' + first + '!')}<div class="sub" style="margin:-8px 2px 14px">${esc(me().position || '')}${me().position ? ' · ' : ''}${WD_FULL[dow(t)]}, ${fmtLong(t)}</div>`;
-  if (isAdmin() && b.pendingCount) {
-    h += `<div class="list"><div class="row" data-go="/admin/requests"><div class="main"><div class="t">Заявки ждут решения</div><div class="s">доступ, отпуска, подмены</div></div><span class="badge">${b.pendingCount}</span><span class="chev">›</span></div></div>`;
-  }
-  const up = b.upcoming || [];
-  h += `<div class="list"><h3>Мои ближайшие смены</h3>`;
-  if (!up.length) h += `<div class="row static"><div class="main s">Смен на ближайшие две недели нет или график ещё не опубликован</div></div>`;
-  up.slice(0, 5).forEach(s => {
-    const bar = barById(s.bar_id) || {};
-    const rel = s.date === t ? 'сегодня' : s.date === addDays(t, 1) ? 'завтра' : '';
-    h += `<div class="row" data-act="shiftInfo" data-id="${s.id}"><span class="dot" style="background:${esc(bar.color)}"></span><div class="main"><div class="t">${fmtDay(s.date)}${rel ? ' · <span style="color:var(--btn)">' + rel + '</span>' : ''}</div><div class="s">${esc(bar.name || 'Бар')} · ${fmtH(hours(s.start, s.end))} ч</div></div><div class="r">${s.start}–${s.end}</div></div>`;
-  });
-  h += `<div class="row" data-go="/my"><div class="main t" style="color:var(--link)">Все мои смены</div><span class="chev">›</span></div></div>`;
-  const note = (wk.notes || []).find(n => n.date === t);
-  if (wk.status === 'published' || note) {
-    const todays = wk.status === 'published' ? visShifts(wk.shifts).filter(s => s.date === t) : [];
-    h += `<div class="card"><h3>Сегодня</h3>${note ? `<div class="dnote">📌 ${esc(note.text)}</div>` : ''}`;
-    if (wk.status === 'published') h += todays.length ? barsForDay(todays) : `<div class="sub">Сегодня никого нет в графике</div>`;
-    h += `</div>`;
-  }
-  h += `<div class="list">${usesWishes() ? '<div class="row" data-go="/wishes"><div class="main"><div class="t">Пожелания на неделю</div><div class="s">отметить дни, когда не сможете выйти</div></div><span class="chev">›</span></div>' : ''}
-    <div class="row" data-go="/vac"><div class="main"><div class="t">Отпуск</div><div class="s">календарь и заявка</div></div><span class="chev">›</span></div>
-    <div class="row" data-go="/tk"><div class="main"><div class="t">Технологические карты</div><div class="s">коктейли, ПФ, памятка</div></div><span class="chev">›</span></div>
-    <div class="row" data-go="/me"><div class="main"><div class="t">Напоминания от бота</div><div class="s">${esc(prefsLabel())}</div></div><span class="chev">›</span></div></div></div>`;
-  return h;
-}
-function prefsLabel() {
-  const pr = S.boot.prefs || {};
-  const on = pr.remind_hour !== null && pr.remind_hour !== undefined;
-  const a = [];
-  if (on) a.push('о сменах в ' + pad(pr.remind_hour) + ':00');
-  if (pr.remind_wish && usesWishes()) a.push('о пожеланиях');
-  return a.length ? a.join(', ') : 'выключены — включите, если нужно';
+/** Имя для приветствия — из Telegram (в графике имя может быть записано «Фамилия Имя»). */
+function firstName() {
+  const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+  if (u && u.first_name) return u.first_name;
+  const a = String(me().name || '').trim().split(/\s+/);
+  return a.length > 1 ? a[a.length - 1] : a[0];
 }
 
-/** Кто на каком баре в этот день: название бара отдельной строкой, под ним люди и время. */
-function barsForDay(shifts) {
+/* ---------- Мой месяц: смены по графику, прогноз по циклу, свои смены ---------- */
+/** Свои смены за месяц. Текущий месяц приходит вместе со входом, остальные — отдельным запросом. */
+async function monthData(month) {
+  const b = S.boot;
+  if (b.month && b.month.month === month) return b.month;
+  if (!b.month && month === b.today.slice(0, 7)) return fallbackMonth(month);
+  return getData('my_month', { month }, { persist: true, ttl: 60000 });
+}
+/** Сервер старой версии (без «Моего графика»): собираем месяц из ближайших смен. */
+function fallbackMonth(month) {
+  const weeks = {};
+  monthDays(month).forEach(d => { weeks[monday(d)] = 'published'; });
+  return { month, weeks, shifts: (S.boot.upcoming || []).filter(s => s.date.slice(0, 7) === month), notes: (S.boot.week && S.boot.week.notes) || [], vacations: [] };
+}
+/** Прогноз по циклу (2/2, 5/2…) для недель, где графика ещё нет: основной бар, его первое время смены. */
+function foreOn(d, md) {
+  const plan = S.boot.plan || {};
+  if (!plan.pattern || !plan.cycle_start) return null;
+  const st = (md.weeks || {})[monday(d)] || 'none';
+  if (st === 'published' || (isAdmin() && st === 'draft')) return null;
+  if (!cycleWork(plan, d)) return null;
+  const bar = barById(me().main_bar), tpl = firstTpl(bar);
+  return tpl ? { date: d, bar_id: bar.id, start: tpl.start, end: tpl.end } : null;
+}
+/**
+ * Что в этот день у меня: смена по графику (shift), черновик (draft, видит только бар-менеджер), отпуск (vac),
+ * своя смена для подсчёта (own), заявка на отпуск (vacp), прогноз по циклу (fore) или выходной (off).
+ */
+function dayEntry(d, md, withOwn) {
+  const sh = (md.shifts || []).find(s => s.date === d);
+  if (sh) return { kind: ((md.weeks || {})[monday(d)] || 'published') === 'published' ? 'shift' : 'draft', s: sh };
+  const vacs = md.vacations || [];
+  const v = vacs.find(x => x.status === 'approved' && x.from <= d && x.to >= d);
+  if (v) return { kind: 'vac', v };
+  if (withOwn) { const o = ownOn(d); if (o) return { kind: 'own', s: { date: d, start: o.s, end: o.e, brk: o.b } }; }
+  const vp = vacs.find(x => x.status === 'pending' && x.from <= d && x.to >= d);
+  if (vp) return { kind: 'vacp', v: vp };
+  const f = foreOn(d, md);
+  return f ? { kind: 'fore', s: f } : { kind: 'off' };
+}
+const entryBrk = (e, c) => e.kind === 'own' && e.s.brk != null ? e.s.brk : c.brk;
+function nextShift() { const t = today(); return (S.boot.upcoming || []).find(s => s.date > t); }
+
+async function viewHome() {
+  const t = today(), month = S.homeMonth || t.slice(0, 7);
+  const [md, mdNow] = await Promise.all([monthData(month), monthData(t.slice(0, 7))]);
+  await PS.load(['pay', 'tpl'].concat(pkeys(month), pkeys(t)));
+  const c = payCfg();
+  let h = `<div class="screen">${hdr('Привет, ' + firstName())}<div class="sub" style="margin:-8px 2px 14px">${WD_FULL[dow(t)]}, ${fmtLong(t)}</div>`;
+  if (isAdmin() && S.boot.pendingCount) h += `<div class="list"><div class="row" data-go="/admin/requests"><div class="main"><div class="t">Заявки</div><div class="s">ждут решения: доступ, отпуска, подмены</div></div><span class="badge">${S.boot.pendingCount}</span><span class="chev">›</span></div></div>`;
+  h += todayCard(mdNow, c);
+  h += monthCard(month, md, c, 'home');
+  h += `<div class="list">${usesWishes() ? '<div class="row" data-go="/wishes"><div class="main"><div class="t">Пожелания на неделю</div><div class="s">отметить дни, когда не сможете выйти</div></div><span class="chev">›</span></div>' : ''}
+    <div class="row" data-go="/me"><div class="main"><div class="t">Мои настройки</div><div class="s">${c.type === 'hour' ? 'ставка, ночные, шаблоны смен, напоминания' : 'оплата, шаблоны смен, напоминания'}</div></div><span class="chev">›</span></div></div></div>`;
+  return h;
+}
+
+/** Сегодня: смена, сколько часов к оплате и денег. Кто ещё в смене — не показываем (здесь будет отдача напитков). */
+function todayCard(md, c) {
+  const t = today(), e = dayEntry(t, md, true), note = (md.notes || []).find(n => n.date === t);
+  let col = 'rgba(118,118,128,.35)', lb = 'Сегодня', tt = 'Выходной', sub = '', work = false;
+  if (e.s) {
+    const bar = e.kind === 'own' ? null : barById(e.s.bar_id);
+    col = e.kind === 'own' ? 'var(--btn)' : esc((bar && bar.color) || '#8e8e93');
+    lb = { shift: 'Сегодня смена', draft: 'Сегодня смена · черновик', fore: 'Сегодня по циклу', own: 'Сегодня своя смена' }[e.kind];
+    tt = (bar ? esc(bar.name) + ' · ' : '') + e.s.start + ' – ' + e.s.end;
+    const p = payCalc(e.s.start, e.s.end, entryBrk(e, c), c);
+    sub = fmtH(p.paid) + ' ч к оплате' + (p.brk ? ' (перерыв ' + fmtBrk(p.brk * 60) + ')' : '') + (p.money ? ' · ≈ ' + rub(p.money) : '');
+    if (e.kind === 'fore') sub += '<br>график на эту неделю ещё не опубликован';
+    if (e.kind === 'own') sub += '<br>для подсчёта — в общем графике её нет';
+    work = true;
+  } else if (e.kind === 'vac') { col = '#f0aa00'; tt = 'Отпуск'; sub = 'до ' + fmtLong(e.v.to); }
+  else {
+    const nx = nextShift();
+    if (e.kind === 'vacp') sub = 'заявка на отпуск ждёт решения';
+    else if (nx) sub = 'Ближайшая смена: ' + fmtDay(nx.date) + ' · ' + esc((barById(nx.bar_id) || {}).name || '') + ' ' + nx.start + '–' + nx.end;
+  }
+  return `<div class="tcard" style="--c:${col}" data-act="dayOpen" data-d="${t}" data-m="home"><div class="lb">${lb}</div><div class="tt${e.kind === 'fore' ? ' fore' : ''}">${tt}</div>${sub ? `<div class="sub">${sub}</div>` : ''}
+    ${note ? `<div class="dnote" style="margin:8px 0 0">📌 ${esc(note.text)}</div>` : ''}${work || isAdmin() ? '<div class="phold">Здесь появится отдача напитков на мероприятия и банкеты</div>' : ''}</div>`;
+}
+
+/** Месяц календарём. mode 'home' — со своими сменами, заметками и деньгами; 'sched' — только график (вкладка «График»). */
+function monthCard(month, md, c, mode) {
+  const own = mode === 'home', t = today();
+  const [y, m] = month.split('-').map(Number);
+  const days = monthDays(month), ents = days.map(d => dayEntry(d, md, own));
+  const st = { shift: 0, draft: 0, fore: 0, own: 0, paid: 0, night: 0, money: 0 };
+  ents.forEach(e => {
+    if (!e.s) return;
+    const p = payCalc(e.s.start, e.s.end, entryBrk(e, c), c);
+    st[e.kind]++; st.paid += p.paid; st.night += p.night; st.money += p.money;
+  });
+  const n = st.shift + st.draft + st.fore + st.own;
+  let h = `<div class="card mcard"><div class="mhead"><button data-act="monthNav" data-k="${mode}" data-n="-1" aria-label="Предыдущий месяц">‹</button>
+    <div class="lbl" data-act="monthToday" data-k="${mode}">Мои смены · ${MON_NOM[m - 1].toLowerCase()}${y !== dParts(t).y ? ' ' + y : ''}</div>
+    <button data-act="monthNav" data-k="${mode}" data-n="1" aria-label="Следующий месяц">›</button></div>`;
+  if (own) {
+    const left = c.type === 'salary' ? `<div class="sub">оплата</div><div class="big">${c.salary > 0 ? rub(c.salary) : 'оклад'}</div>`
+      : c.rate > 0 ? `<div class="sub">${month < t.slice(0, 7) ? 'заработок за месяц' : 'заработаю за месяц'}</div><div class="big">≈ ${rub(st.money)}</div>`
+      : `<div class="sub">заработок</div><div class="setlink" data-go="/me">Укажите ставку ›</div>`;
+    h += `<div class="stat"><div>${left}</div><div style="text-align:right"><div class="mid">${fmtH(st.paid)} ч</div><div class="sub">${showNight(c) && st.night > 0 ? 'из них ночных ' + fmtH(st.night) + ' ч' : plural(n, 'смена', 'смены', 'смен')}</div></div></div>`;
+    const parts = [];
+    if (st.shift) parts.push('по графику ' + st.shift + ' см.');
+    if (st.draft) parts.push('черновик ' + st.draft + ' см.');
+    if (st.fore) parts.push('по циклу ' + st.fore + ' см.');
+    if (st.own) parts.push('мои ' + st.own + ' см.');
+    h += n ? `<div class="sub" style="margin:0 4px 10px">${parts.join(' · ')} · без перерывов</div>` : '<div style="height:8px"></div>';
+  } else {
+    h += `<div class="sub" style="margin:-2px 4px 10px;text-align:center">${n ? plural(n, 'смена', 'смены', 'смен') + ' · ' + fmtH(st.paid) + ' ч к оплате' + (st.fore ? ' · по циклу ' + st.fore : '') : 'Смен нет'}</div>`;
+  }
+  h += '<div class="mcal">' + WD.map(w => `<div class="wh">${w}</div>`).join('') + '<div class="md blank"></div>'.repeat(dow(days[0]));
+  days.forEach((d, i) => { h += mcalCell(d, ents[i], md, own, mode); });
+  h += '</div>';
+  // расшифровка — только то, что есть в этом месяце
+  const has = k => ents.some(e => e.kind === k);
+  const fs = ents.find(e => e.kind === 'shift' || e.kind === 'draft' || e.kind === 'fore');
+  const col = fs ? esc((barById(fs.s.bar_id) || {}).color || '#8e8e93') : 'var(--btn)';
+  const lg = [];
+  if (has('shift')) lg.push(`<span><i style="background:${col}"></i>по графику</span>`);
+  if (has('draft')) lg.push(`<span><i style="background:${col};opacity:.8;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.3) 0 3px,transparent 3px 6px)"></i>черновик</span>`);
+  if (has('fore')) lg.push(`<span><i style="background:${col};opacity:.42"></i>прогноз по циклу ${esc((S.boot.plan || {}).pattern || '')}</span>`);
+  if (has('own')) lg.push('<span><i class="own"></i>мои, для подсчёта</span>');
+  if (has('vac')) lg.push('<span><i class="vacsw"></i>отпуск</span>');
+  if (has('vacp')) lg.push('<span><i class="vacpsw"></i>заявка на отпуск</span>');
+  if ((md.notes || []).some(x => x.date.slice(0, 7) === month)) lg.push('<span>📌 заметка в графике</span>');
+  if (own && days.some(d => noteOn(d))) lg.push('<span>📝 моя заметка</span>');
+  if (lg.length) h += `<div class="mlg">${lg.join('')}</div>`;
+  return h + '</div>';
+}
+function mcalCell(d, e, md, own, mode) {
+  const t = today(), note = (md.notes || []).some(x => x.date === d), my = own && noteOn(d);
+  let tile = '';
+  if (e.kind === 'vac' || e.kind === 'vacp') tile = `<i class="mv${e.kind === 'vacp' ? ' p' : ''}"></i>`;
+  else if (e.kind === 'own') tile = `<div class="ms own"><b>МОЯ</b>${e.s.start}</div>`;
+  else if (e.s) {
+    const bar = barById(e.s.bar_id) || { short: '?', color: '#8e8e93' };
+    tile = `<div class="ms ${e.kind}" style="--c:${esc(bar.color)};color:${ink(bar.color)}"><b>${esc(String(bar.short || bar.name || '?').toUpperCase())}</b>${e.s.start}</div>`;
+  }
+  return `<div class="md${d < t ? ' past' : ''}${d === t ? ' now' : ''}" data-act="dayOpen" data-d="${d}" data-m="${mode}"><span class="dn">${dParts(d).d}</span>${note || my ? `<span class="mk">${note ? '📌' : ''}${my ? '📝' : ''}</span>` : ''}${tile}</div>`;
+}
+
+/* ---------- Шторка дня ---------- */
+/** Строки расчёта: смена, перерыв, ночные, итого к оплате и деньги. */
+function calcHtml(s, e, brk, c) {
+  const p = payCalc(s, e, brk, c), sn = showNight(c);
+  const pct = x => c.night ? ' (+' + Math.round(x * 100) + '%)' : '';
+  let h = `<div class="calc"><div class="r"><span>Смена ${s}–${e}</span><b>${fmtH(p.dur)} ч</b></div>`;
+  if (p.brk) h += `<div class="r"><span>Перерыв (не оплачивается)</span><b>− ${fmtBrk(p.brk * 60)}</b></div>`;
+  if (sn && p.n1 > 0) h += `<div class="r"><span>Ночные ${p.w1}${pct(p.p1)}</span><b>${fmtH(p.n1)} ч</b></div>`;
+  if (sn && p.n2 > 0) h += `<div class="r"><span>Ночные ${p.w2}${pct(p.p2)}</span><b>${fmtH(p.n2)} ч</b></div>`;
+  h += `<div class="tot"><span>${fmtH(p.paid)} ч к оплате</span>${p.money ? `<span>≈ ${rub(p.money)}</span>` : ''}</div>`;
+  if (c.type === 'hour' && !(c.rate > 0)) h += `<div class="sub" style="margin-top:4px">Чтобы видеть деньги, укажите ставку в «Мои настройки»</div>`;
+  return h + '</div>';
+}
+function shiftBlock(e) {
+  const bar = barById(e.s.bar_id) || { name: 'Бар', color: '#8e8e93' };
+  const lbl = { shift: 'по графику', draft: 'черновик — сотрудники ещё не видят', fore: 'прогноз по циклу ' + esc((S.boot.plan || {}).pattern || '') + ' — график ещё не опубликован' }[e.kind];
+  return `<div class="sblk${e.kind === 'fore' ? ' fore' : ''}" style="--c:${esc(bar.color)}"><div class="t">${esc(bar.name)} · ${e.s.start} – ${e.s.end}</div><div class="sub">${lbl}</div></div>`;
+}
+/** Шаблоны для своей смены: свои из настроек, а если их нет — время смен своего бара. */
+function myTemplates() {
+  const c = payCfg(), mine = (PS.get('tpl') || []).filter(t => t && t.s && t.e);
+  if (mine.length) return { mine: true, list: mine.map(t => ({ n: t.n || 'Смена', s: t.s, e: t.e, b: t.b == null ? c.brk : t.b })) };
+  const main = barById(me().main_bar);
+  const src = main && main.templates && main.templates.length ? [main] : bars().filter(b => b.active && b.templates && b.templates.length);
+  const list = [];
+  src.forEach(b => b.templates.forEach(t => { if (list.length < 5) list.push({ n: b.name, s: t.start, e: t.end, b: c.brk }); }));
+  return { mine: false, list };
+}
+function odInit(d, existing) {
+  const tp = myTemplates().list, c = payCfg();
+  if (existing) {
+    const i = tp.findIndex(t => t.s === existing.s && t.e === existing.e && t.b === existing.b);
+    S.od = { d, s: existing.s, e: existing.e, b: existing.b == null ? c.brk : existing.b, sel: i >= 0 ? i : 'c', edit: true };
+  } else S.od = tp.length ? { d, s: tp[0].s, e: tp[0].e, b: tp[0].b, sel: 0 } : { d, s: '12:00', e: '00:00', b: c.brk, sel: 'c' };
+}
+/** Форма своей смены «для подсчёта»: шаблоны, своё время, расчёт денег. */
+function odHtml() {
+  const o = S.od, tp = myTemplates(), c = payCfg();
+  let h = `<div class="sub" style="margin:12px 2px 6px">${tp.mine ? 'Мои шаблоны' : 'Время смен'}</div><div class="tplg">`;
+  tp.list.forEach((t, i) => { h += `<button class="tplb${o.sel === i ? ' on' : ''}" data-act="odTpl" data-i="${i}"><b>${esc(t.n)}</b><span>${t.s}–${t.e}</span></button>`; });
+  h += `<button class="tplb${o.sel === 'c' ? ' on' : ''}" data-act="odCustom"><b>Своё время</b><span id="odcl">${o.sel === 'c' ? o.s + '–' + o.e : 'выбрать'}</span></button></div>`;
+  if (o.sel === 'c') h += `<div style="display:flex;gap:6px;margin-top:8px"><input type="time" id="ods" value="${o.s}" data-input="odTime" style="flex:1"><input type="time" id="ode" value="${o.e}" data-input="odTime" style="flex:1">
+    <select id="odb" data-input="odTime" style="flex:1.3">${BRK_OPTS.map(x => `<option value="${x}" ${o.b === x ? 'selected' : ''}>${x ? 'перерыв ' + fmtBrk(x) : 'без перерыва'}</option>`).join('')}</select></div>`;
+  h += `<div id="odcalc">${o.s && o.e ? calcHtml(o.s, o.e, o.b, c) : ''}</div>`;
+  h += `<div class="btns"><button class="btn" data-act="closeSheet">Отмена</button><button class="btn primary" data-act="odSave">${o.edit ? 'Сохранить' : 'Добавить'}</button></div>`;
+  return h;
+}
+function odRefresh() { const f = document.getElementById('odform'); if (f && S.od) f.innerHTML = odHtml(); }
+/** Время меняют в поле — пересчитываем только итог, само поле не трогаем (иначе закроется выбор времени). */
+function odRefreshCalc() {
+  const o = S.od, box = document.getElementById('odcalc'); if (!o || !box) return;
+  box.innerHTML = o.s && o.e ? calcHtml(o.s, o.e, o.b, payCfg()) : '';
+  const l = document.getElementById('odcl'); if (l) l.textContent = o.s + '–' + o.e;
+}
+
+/**
+ * Шторка дня. mode 'home' — главная: деньги, своя заметка, своя смена для подсчёта;
+ * mode 'sched' — вкладка «График»: только график, без своих добавлений.
+ */
+async function openDaySheet(d, mode) {
+  const md = await monthData(d.slice(0, 7));
+  await PS.load(pkeys(d));
+  const home = mode === 'home', c = payCfg();
+  const e = dayEntry(d, md, home), note = (md.notes || []).find(n => n.date === d), t = today();
+  const rel = d === t ? 'сегодня' : d === addDays(t, 1) ? 'завтра' : d === addDays(t, -1) ? 'вчера' : '';
+  let h = `<h2>${cap(WD_FULL[dow(d)])}, ${fmtLong(d)}${dParts(d).y !== dParts(t).y ? ' ' + dParts(d).y : ''}</h2>${rel ? `<div class="sub">${rel}</div>` : ''}`;
+  if (e.kind === 'vac') h += `<div class="note warn">🏖 Отпуск ${rangeLabel(e.v.from, e.v.to)}</div>`;
+  if (e.kind === 'vacp') h += `<div class="note warn">⏳ Заявка на отпуск ${rangeLabel(e.v.from, e.v.to)} ждёт решения</div>`;
+  if (e.kind === 'shift' || e.kind === 'draft' || e.kind === 'fore') {
+    h += shiftBlock(e);
+    if (home) h += calcHtml(e.s.start, e.s.end, c.brk, c);
+    else { const p = payCalc(e.s.start, e.s.end, c.brk, c); h += `<div class="sub" style="margin:6px 2px 0">${fmtH(p.dur)} ч · к оплате ${fmtH(p.paid)} ч${p.brk ? ' (перерыв ' + fmtBrk(p.brk * 60) + ')' : ''}</div>`; }
+  }
+  if (e.kind === 'own') {
+    h += `<div class="sblk own"><div class="t">Своя смена · ${e.s.start} – ${e.s.end}</div><div class="sub">для подсчёта — в общий график не попадает</div></div>${calcHtml(e.s.start, e.s.end, entryBrk(e, c), c)}
+      <div class="btns"><button class="btn danger" data-act="odDel" data-d="${d}">Удалить</button><button class="btn" data-act="odEdit" data-d="${d}">Изменить</button></div><div id="odform"></div>`;
+  }
+  if (!home && (e.kind === 'off' || e.kind === 'vacp')) h += `<div class="sub" style="margin-top:8px">Выходной по графику</div>`;
+  if (note) h += `<div class="dnote" style="margin:10px 0 0">📌 ${esc(note.text)}</div>`;
+  if (home && (e.kind === 'off' || e.kind === 'vacp')) {
+    odInit(d);
+    h += `<div class="sub" style="margin-top:10px">Выходной по графику. Смену можно поставить только себе — для подсчёта, в общий график она не попадает.</div><div id="odform">${odHtml()}</div>`;
+  }
+  if (home && e.kind === 'fore') h += `<div id="odform"><button class="btn block" data-act="odStart" data-d="${d}" style="margin-top:10px">Поставить свою смену вместо прогноза</button></div>`;
+  if (home) h += `<label class="f">📝 Моя заметка — видна только вам</label><textarea id="dnt" maxlength="300" data-input="myNote" data-d="${d}" placeholder="Например: взять форму из химчистки" style="min-height:46px">${esc(noteOn(d))}</textarea>`;
+  if (home && (e.s || isAdmin())) h += '<div class="phold">Здесь появится отдача напитков на этот день</div>';
+  if (e.kind === 'shift' && d >= t && usesSwaps()) h += `<div id="dswap"></div>`;
+  h += '<div id="dwho"></div>';
+  openSheet(h);
+  fillWho(d);
+  if (e.kind === 'shift' && d >= t && usesSwaps()) fillSwap(e.s);
+}
+/** Подмена в шторке дня: кнопка «Попросить подмену» или статус уже отправленной заявки. */
+async function fillSwap(s) {
+  let list = [];
+  try { list = await getData('my_swaps', {}, { ttl: 5000 }); } catch (e) {}
+  const box = document.getElementById('dswap'); if (!box) return;
+  const sw = list.find(x => x.shift_id === s.id);
+  box.innerHTML = sw
+    ? `<div class="note warn" style="margin-top:12px">⏳ Подмена запрошена${sw.to_tg ? ' · выйдет: ' + esc(staffName(sw.to_tg)) : ''} — ждёт решения бар-менеджера</div><button class="btn block danger" data-act="swapCancel" data-id="${sw.id}">Отменить заявку</button>`
+    : `<button class="btn block" data-act="swapAsk" data-id="${s.id}" style="margin-top:12px">Попросить подмену</button>`;
+}
+/** Кто работает в этот день (если неделя опубликована; бар-менеджер видит и черновик). */
+async function fillWho(d) {
+  let wk = null;
+  try { wk = await getWeek(monday(d)); } catch (e) {}
+  const box = document.getElementById('dwho'); if (!box || !wk) return;
+  if (wk.status !== 'published' && !isAdmin()) { box.innerHTML = '<div class="sub" style="margin-top:12px">График на эту неделю ещё не опубликован</div>'; return; }
+  const sh = visShifts(wk.shifts).filter(s => s.date === d);
+  box.innerHTML = sh.length ? `<div class="sub" style="margin:14px 2px 4px">Кто работает${wk.status !== 'published' ? ' · черновик' : ''}</div>${whoHtml(sh)}` : '<div class="sub" style="margin-top:12px">В этот день в графике никого</div>';
+}
+/** Кто на каком баре: строка на бар — люди и время. */
+function whoHtml(shifts) {
   const byBar = {};
   shifts.forEach(s => { (byBar[s.bar_id] = byBar[s.bar_id] || []).push(s); });
   const order = bars().map(b => b.id).concat(Object.keys(byBar).filter(id => !barById(id)));
   return order.filter(id => byBar[id]).map(id => {
     const bar = barById(id) || { name: 'Без бара', color: '#8e8e93' };
-    const ppl = byBar[id].sort((a, b) => toMin(a.start) - toMin(b.start)).map(s =>
-      `<div class="pp"><b class="${s.tg_id === me().tg_id ? 'me' : ''}">${esc(staffName(s.tg_id))}</b><span>${s.start}–${s.end}</span></div>`).join('');
-    return `<div class="bb"><div class="bh"><span class="dot" style="background:${esc(bar.color)}"></span>${esc(bar.name)}</div>${ppl}</div>`;
+    const ppl = byBar[id].sort((a, b) => toMin(a.start) - toMin(b.start)).map(s => `<span class="${s.tg_id === me().tg_id ? 'me' : ''}">${esc(shortName(staffName(s.tg_id)))} <small>${s.start}–${s.end}</small></span>`).join(', ');
+    return `<div class="who"><span class="dot" style="background:${esc(bar.color)}"></span><b>${esc(bar.name)}</b><div>${ppl}</div></div>`;
   }).join('');
 }
 
 /* ======================= ТК ======================= */
-async function loadTk(force) {
+/** quiet — подгрузка заранее, в фоне (без полосы загрузки). */
+async function loadTk(force, quiet) {
   if (force) { S.tk = await api('tk_refresh'); saveTk(); return S.tk; }
   if (!S.tk) { const c = cacheGet('tk'); if (c) S.tk = c.d; }
   const rev = S.boot && S.boot.settings && S.boot.settings.tk_rev;
-  if (!S.tk || S.tk._admin !== isAdmin() || (rev && S.tk.rev !== rev)) { S.tk = await api('tk_get'); saveTk(); }
+  if (!S.tk || S.tk._admin !== isAdmin() || (rev && S.tk.rev !== rev)) {
+    if (!loadTk.p) loadTk.p = api('tk_get', undefined, quiet).then(d => { S.tk = d; saveTk(); return d; }).finally(() => { loadTk.p = null; });
+    await loadTk.p;
+  }
   return S.tk;
 }
 function saveTk() { S.tk._admin = isAdmin(); cacheSet('tk', S.tk, true); }
@@ -642,7 +1163,7 @@ function myBar() {
   const main = me().main_bar && withTk(barById(me().main_bar));
   return main ? { bar: main, today: false } : null;
 }
-const cocktailRow = c => `<div class="row" data-go="/tk/c/${encodeURIComponent(c.id)}"><div class="main"><div class="t">${esc(c.name)}</div><div class="s">${esc((c.method ? c.method + ' · ' : '') + c.items.map(i => i.name).join(', '))}</div></div><span class="chev">›</span></div>`;
+const cocktailRow = c => `<div class="row" data-go="/tk/c/${encodeURIComponent(c.id)}"><span class="gi">${glassSvg(c.glass)}</span><div class="main"><div class="t">${esc(c.name)}</div><div class="s">${esc((c.method ? c.method + ' · ' : '') + c.items.map(i => i.name).join(', '))}</div></div><span class="chev">›</span></div>`;
 
 async function viewTk() {
   const tk = await loadTk();
@@ -695,7 +1216,7 @@ function tkSearch(el) {
   const cs = Object.values(S.tk.cocktails).filter(c => isAdmin() || visible.has(c.id));
   const ps = Object.values(S.tk.pf);
   const named = [];
-  cs.forEach(c => { const sc = score(c.name); if (sc >= 0) named.push({ sc, name: c.name, html: `<div class="row" data-go="/tk/c/${encodeURIComponent(c.id)}"><div class="main"><div class="t">${mark(c.name)}</div><div class="s">${esc(cocktailMenus(c.id).join(', '))}</div></div><span class="chev">›</span></div>` }); });
+  cs.forEach(c => { const sc = score(c.name); if (sc >= 0) named.push({ sc, name: c.name, html: `<div class="row" data-go="/tk/c/${encodeURIComponent(c.id)}"><span class="gi">${glassSvg(c.glass)}</span><div class="main"><div class="t">${mark(c.name)}</div><div class="s">${esc(cocktailMenus(c.id).join(', '))}</div></div><span class="chev">›</span></div>` }); });
   ps.forEach(p => { const sc = score(p.name); if (sc >= 0) named.push({ sc, name: p.name, html: `<div class="row" data-go="/tk/pf/${encodeURIComponent(p.id)}"><div class="main"><div class="t">${mark(p.name)}<span class="tag">ПФ</span></div><div class="s">${esc(p.out || '')}</div></div><span class="chev">›</span></div>` }); });
   named.sort((a, b) => a.sc - b.sc || a.name.length - b.name.length || a.name.localeCompare(b.name, 'ru'));
   const namedSet = new Set(named.map(x => x.name));
@@ -731,8 +1252,9 @@ function stepsHtml(text) {
   if (parts.length < 2) return `<div class="text">${esc(text || '—')}</div>`;
   return `<ol class="steps">${parts.map(p => `<li>${esc(cap(p))}</li>`).join('')}</ol>`;
 }
-function photoHtml(id) {
-  return `<div class="photo"><img src="${esc(CONFIG.PHOTO_DIR + encodeURIComponent(id))}.png" alt="" data-act="photoOpen" onerror="this.parentNode.classList.add('none');this.remove()"><div class="ph">${ICONS.glass}</div></div>`;
+/** Фото коктейля; если фото нет — значок посуды из ТК. */
+function photoHtml(id, glass) {
+  return `<div class="photo"><img src="${esc(CONFIG.PHOTO_DIR + encodeURIComponent(id))}.png" alt="" data-act="photoOpen" onerror="this.parentNode.classList.add('none');this.remove()"><div class="ph">${glassSvg(glass, 1.7)}</div></div>`;
 }
 
 /* ---------- Фото на весь экран: щипок двумя пальцами, двойное касание, перетаскивание ---------- */
@@ -844,8 +1366,8 @@ async function viewCocktail(id) {
     ? `<span class="chip method"${isAdmin() ? ` data-act="methodEdit" data-id="${esc(id)}"` : ''}>${esc(c.method)}</span>`
     : (isAdmin() ? `<span class="chip add" data-act="methodEdit" data-id="${esc(id)}">+ метод</span>` : '');
   return `<div class="screen">${hdr(c.name)}
-    <div class="chips">${c.glass ? `<span class="chip">🥃 ${esc(c.glass)}</span>` : ''}${method}</div>
-    ${photoHtml(id)}
+    <div class="chips">${c.glass ? `<span class="chip">${glassSvg(c.glass)}${esc(c.glass)}</span>` : ''}${method}</div>
+    ${photoHtml(id, c.glass)}
     <div class="card"><h3>Состав</h3>${itemsHtml(c.items)}</div>
     <div class="card coll"><div class="ch" data-act="toggleColl"><h3>Технология</h3><span class="arr">▼</span></div><div class="cb text">${esc(c.tech || '—')}</div></div>
     ${isAdmin() ? `<div class="sub" style="text-align:center">${esc(c.id)} · фото: ${esc(CONFIG.PHOTO_DIR + c.id)}.png</div>` : ''}</div>`;
@@ -898,52 +1420,90 @@ async function viewLog() {
 function getWeek(w, force) { return getData('week_get', { week: w }, { persist: true, force }); }
 function vacOn(vacs, tgId, date) { return vacs.find(v => v.tg_id === tgId && v.from <= date && v.to >= date); }
 
-function gridHtml(o) {
+/* ---------- Сетка команды: имена закреплены слева, дни листаются свободно ---------- */
+const COLW = 58, GAP = 4;
+/** «Иванова Анна» → первая строка жирным, вторая — остальное. */
+function nameLines(n) { const a = String(n || '').trim().split(/\s+/); return [a[0] || '', a.slice(1).join(' ')]; }
+/** Чем занят сотрудник в этот день по данным недели: '' — свободен. */
+function busyIn(wk, tgId, date, exceptId) {
+  const sh = (wk.shifts || []).find(x => x.tg_id === tgId && x.date === date && x.id !== exceptId);
+  if (sh) { const b = barById(sh.bar_id); return 'смена ' + (b ? b.name + ' ' : '') + sh.start + '–' + sh.end; }
+  return vacOn(wk.vacations || [], tgId, date) ? 'отпуск' : '';
+}
+function teamGridHtml(o) {
   // o: {week, shifts, vacations, wishes, notes, editable}
   const days = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(o.week, i));
-  const t = today();
-  const notes = o.notes || [];
-  let h = `<div class="gridwrap"><table class="grid"><colgroup><col style="width:74px">${days.map(() => '<col>').join('')}</colgroup><tr><th></th>`;
+  const t = today(), notes = o.notes || [], list = staffList();
+  if (!list.length) return '<div class="card empty">В команде пока никого — сотрудники появятся, когда откроют бота</div>';
+  let names = '<div class="tnames"><div class="th0"></div>', tr = '';
   days.forEach((d, i) => {
-    const n = notes.find(x => x.date === d);
-    const clickable = isAdmin() || n;
-    h += `<th class="${d === t ? 'today' : ''}"${clickable ? ` data-act="dayNote" data-d="${d}"` : ''}><span class="d">${WD[i]}<br>${dParts(d).d}</span>${n ? '<i class="pin">📌</i>' : ''}</th>`;
+    const n = notes.find(x => x.date === d), click = isAdmin() || n;
+    tr += `<div class="thd${d === t ? ' now' : ''}"${click ? ` data-act="dayNote" data-d="${d}" style="cursor:pointer"` : ''}>${WD[i]}<b>${dParts(d).d}</b>${n ? '<i class="pin">📌</i>' : ''}</div>`;
   });
-  h += '</tr>';
-  staffList().forEach(p => {
-    const mine = p.tg_id === me().tg_id;
-    const weekHours = o.shifts.filter(s => s.tg_id === p.tg_id).reduce((a, s) => a + hours(s.start, s.end), 0);
-    h += `<tr class="${mine ? 'me' : ''}"><td class="name"><b>${esc(shortName(p.name))}</b><small>${o.editable ? fmtH(weekHours) + ' ч' : esc(shortPos(p.position))}</small></td>`;
+  list.forEach(p => {
+    const mine = p.tg_id === me().tg_id, nl = nameLines(p.name);
+    const third = o.editable ? fmtH(o.shifts.filter(s => s.tg_id === p.tg_id).reduce((a, s) => a + teamPaid(s.start, s.end), 0)) + ' ч' : esc(p.position || '');
+    names += `<div class="tnm${mine ? ' me' : ''}"><b>${esc(nl[0])}</b>${nl[1] ? `<span>${esc(nl[1])}</span>` : ''}<small>${third}</small></div>`;
     for (let i = 0; i < 7; i++) {
-      const d = days[i];
+      const d = days[i], now = d === t ? ' now' : '';
       const v = vacOn(o.vacations, p.tg_id, d);
       if (v) {
         let n = 1; while (i + n < 7 && vacOn(o.vacations, p.tg_id, days[i + n])) n++;
-        const lastV = vacOn(o.vacations, p.tg_id, days[i + n - 1]);
-        const coversToday = t >= d && t <= days[i + n - 1];
-        h += `<td colspan="${n}" class="${coversToday ? 'today' : ''}"><div class="cell vac" data-act="vacInfo" data-tg="${p.tg_id}" data-d="${d}">${n >= 3 ? 'Отпуск до ' + fmtDM(lastV.to) : 'Отп.'}</div></td>`;
+        const last = vacOn(o.vacations, p.tg_id, days[i + n - 1]);
+        tr += `<div class="tc vac" style="grid-column:span ${n}" data-act="vacInfo" data-tg="${p.tg_id}" data-d="${d}">${n >= 3 ? 'Отпуск до ' + fmtDM(last.to) : n === 2 ? 'Отпуск' : 'Отп.'}</div>`;
         i += n - 1; continue;
       }
       const s = o.shifts.find(x => x.tg_id === p.tg_id && x.date === d);
       const wish = o.wishes && o.wishes.find(w => w.tg_id === p.tg_id && w.date === d);
-      const tdc = d === t ? ' class="today"' : '';
       if (s) {
-        const bar = barById(s.bar_id) || { short: '?', color: '#8e8e93' };
-        const cls = 'cell' + (o.editable ? ' edit' : '') + (o.editable && wish ? ' conflict' : '');
-        h += `<td${tdc}><div class="${cls}" style="background:${tint(bar.color, .28)}" data-act="${o.editable ? 'editCell' : 'shiftInfo'}" data-id="${s.id}" data-tg="${p.tg_id}" data-d="${d}"><b>${esc(bar.short)}</b><small>${s.start}</small></div></td>`;
-      } else {
-        const showWish = wish && (o.editable || p.tg_id === me().tg_id);
-        h += `<td${tdc}><div class="cell off${o.editable ? ' edit' : ''}${showWish ? ' wish' : ''}" ${o.editable ? `data-act="editCell" data-tg="${p.tg_id}" data-d="${d}"` : ''}>${showWish ? 'вых' : (o.editable ? '' : '—')}</div></td>`;
-      }
+        const bar = barById(s.bar_id) || { color: '#8e8e93' };
+        tr += `<div class="tc${now}${o.editable && wish ? ' conflict' : ''}" style="--c:${esc(bar.color)};color:${ink(bar.color)}" data-act="${o.editable ? 'editCell' : 'shiftInfo'}" data-id="${s.id}" data-tg="${p.tg_id}" data-d="${d}">${s.start}<span>${s.end}</span></div>`;
+      } else if (wish && (o.editable || mine)) {
+        tr += `<div class="tc wish${now}"${o.editable ? ` data-act="editCell" data-tg="${p.tg_id}" data-d="${d}"` : ''}>${o.editable ? 'не может' : 'не могу'}</div>`;
+      } else if (o.editable) tr += `<div class="tc add${now}" data-act="editCell" data-tg="${p.tg_id}" data-d="${d}">+</div>`;
+      else tr += `<div class="tc off${now}"></div>`;
     }
-    h += '</tr>';
   });
   if (o.editable) {
-    h += `<tr class="count"><td class="name"><small>на смене</small></td>${days.map(d => `<td>${o.shifts.filter(s => s.date === d).length}</td>`).join('')}</tr>`;
-    const gaps = days.map(d => gapsOn(o.shifts, d).reduce((a, g) => a + g.missing, 0));
-    if (barsWithNeed().length) h += `<tr class="gap"><td class="name"><small>не закрыто</small></td>${days.map((d, i) => gaps[i] ? `<td data-act="gapInfo" data-d="${d}">${gaps[i]}</td>` : '<td class="okk">✓</td>').join('')}</tr>`;
+    names += '<div class="tnm sm"><small>на смене</small></div>';
+    tr += days.map(d => `<div class="tc sm">${o.shifts.filter(s => s.date === d).length}</div>`).join('');
+    if (barsWithNeed().length) {
+      const gaps = days.map(d => gapsOn(o.shifts, d).reduce((a, g) => a + g.missing, 0));
+      names += '<div class="tnm sm gp"><small>не закрыто</small></div>';
+      tr += days.map((d, i) => gaps[i] ? `<div class="tc sm gap" data-act="gapInfo" data-d="${d}">${gaps[i]}</div>` : '<div class="tc sm okk">✓</div>').join('');
+    }
   }
-  return h + '</table></div>';
+  const key = (o.editable ? 'ed:' : 'tm:') + o.week;
+  return `<div class="tg">${names}</div><div class="tvw"><div class="tvp" data-key="${key}"${days.includes(t) ? ` data-now="${dow(t)}"` : ''}><div class="ttrack" style="grid-template-columns:repeat(7,${COLW}px)">${tr}</div></div></div></div><div class="tsb"><i></i></div>`;
+}
+/** Карусель: полоска-указатель, затенение краёв, запоминание места; мышью — перетаскиванием. */
+const CAR = { drag: null };
+window.addEventListener('mousemove', e => { const d = CAR.drag; if (!d) return; const dx = e.clientX - d.x; if (Math.abs(dx) > 4) d.moved = true; d.vp.scrollLeft = d.l - dx; });
+window.addEventListener('mouseup', () => { const d = CAR.drag; if (d && d.moved) d.vp._noclick = Date.now(); CAR.drag = null; });
+function initCarousels() {
+  document.querySelectorAll('.tvp').forEach(vp => {
+    const wrap = vp.parentNode, sb = wrap.parentNode.nextElementSibling, thumb = sb && sb.classList.contains('tsb') ? sb.firstElementChild : null, key = vp.dataset.key;
+    const upd = () => {
+      const max = vp.scrollWidth - vp.clientWidth, x = vp.scrollLeft;
+      wrap.classList.toggle('l', x > 2); wrap.classList.toggle('r', x < max - 2);
+      if (thumb) {
+        sb.style.visibility = max > 2 ? '' : 'hidden';
+        thumb.style.width = (vp.clientWidth / vp.scrollWidth * 100) + '%';
+        thumb.style.left = (x / vp.scrollWidth * 100) + '%';
+      }
+      S.scrollPos[key] = x;
+    };
+    if (S.scrollPos[key] != null) vp.scrollLeft = S.scrollPos[key];
+    else if (vp.dataset.now) vp.scrollLeft = Math.max(0, Number(vp.dataset.now) * (COLW + GAP) - 22);
+    upd();
+    let raf = 0;
+    vp.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; upd(); }); }, { passive: true });
+    vp.addEventListener('mousedown', e => { if (e.button === 0) CAR.drag = { vp, x: e.clientX, l: vp.scrollLeft, moved: false }; });
+    vp.addEventListener('click', e => { if (vp._noclick && Date.now() - vp._noclick < 350) { e.stopPropagation(); e.preventDefault(); } }, true);
+  });
+}
+function barsLegend(extra) {
+  return `<div class="card"><div class="blg">${bars().filter(b => b.active).map(b => `<span><i style="background:${esc(b.color)}"></i>${esc(b.name)}</span>`).join('')}${extra || ''}</div></div>`;
 }
 function notesHtml(notes, week) {
   const list = (notes || []).filter(n => n.date >= week && n.date <= addDays(week, 6)).sort((a, b) => a.date < b.date ? -1 : 1);
@@ -952,72 +1512,56 @@ function notesHtml(notes, week) {
 }
 function shortName(n) { const a = String(n || '').trim().split(/\s+/); return a[0] + (a[1] ? ' ' + a[1][0] + '.' : ''); }
 function shortPos(p) { return ({ 'Бар-менеджер': 'менеджер', 'Старший бармен': 'старший', 'Официант-КМ': 'офиц.-КМ', 'Кальянный мастер': 'кальянный' })[p] || String(p || '').toLowerCase(); }
-function legendHtml(extra) {
-  return `<div class="legend">${bars().filter(b => b.active).map(b => `<span><i class="sw" style="background:${tint(b.color, .55)}"></i>${esc(b.name)}</span>`).join('')}${extra || ''}</div>`;
-}
 
+const schedMode = () => isGuest() ? 'team' : (S.schedMode || (isAdmin() ? 'team' : 'my'));
 async function viewSchedule() {
+  const mode = schedMode();
+  let h = `<div class="screen">${hdr('График')}`;
+  if (!isGuest()) h += `<div class="seg"><button class="${mode === 'my' ? 'on' : ''}" data-act="schedMode" data-m="my">Мой график</button><button class="${mode === 'team' ? 'on' : ''}" data-act="schedMode" data-m="team">Команда</button></div>`;
+  if (mode === 'my') {
+    const month = S.schedMonth || today().slice(0, 7);
+    const [md, swaps] = await Promise.all([monthData(month), usesSwaps() ? getData('my_swaps', {}, { ttl: 5000 }).catch(() => []) : []]);
+    h += monthCard(month, md, payCfg(), 'sched');
+    if (swaps.length) {
+      h += `<div class="list"><h3>Мои заявки на подмену</h3>`;
+      swaps.forEach(sw => {
+        const s = findShift(sw.shift_id), bar = s ? barById(s.bar_id) || {} : {};
+        h += `<div class="row static"><div class="main"><div class="t">${s ? fmtDay(s.date) + ' · ' + esc(bar.name || '') + ' ' + s.start + '–' + s.end : 'Смена'}</div><div class="s">${sw.to_tg ? 'выйдет: ' + esc(staffName(sw.to_tg)) + ' · ' : ''}ждёт решения</div></div><button class="btn small danger" data-act="swapCancel" data-id="${sw.id}">Отменить</button></div>`;
+      });
+      h += `</div>`;
+    }
+    if (usesWishes()) h += `<div class="list"><div class="row" data-go="/wishes"><div class="main"><div class="t">Пожелания на неделю</div><div class="s">отметить дни, когда не сможете выйти</div></div><span class="chev">›</span></div></div>`;
+    if (usesSwaps()) h += `<div class="sub" style="text-align:center;margin-bottom:12px">Нажмите на смену, чтобы попросить подмену</div>`;
+    return h + '</div>';
+  }
   if (!S.week) S.week = monday(today());
   const wk = S.curWeek = await getWeek(S.week);
-  let h = `<div class="screen">${hdr('График команды')}
-    <div class="weeknav"><button data-act="weekShift" data-n="-7">‹</button><div class="lbl" data-act="weekToday">${weekLabel(S.week)}${S.week === monday(today()) ? ' · эта неделя' : ''}</div><button data-act="weekShift" data-n="7">›</button></div>`;
+  h += `<div class="weeknav"><button data-act="weekShift" data-n="-7">‹</button><div class="lbl" data-act="weekToday">${weekLabel(S.week)}${S.week === monday(today()) ? ' · эта неделя' : ''}</div><button data-act="weekShift" data-n="7">›</button></div>`;
   if (isAdmin()) {
     const st = { published: ['ok', 'Опубликован'], draft: ['warn', 'Черновик — сотрудники не видят'], none: ['bad', 'Ещё не составлен'] }[wk.status];
     h += `<div class="chips"><span class="chip ${st[0]}">${st[1]}</span><button class="btn small" data-act="openBuilder" style="margin-left:auto">Редактировать</button></div>`;
   }
-  h += `<div class="seg"><button class="${S.schedMode === 'people' ? 'on' : ''}" data-act="schedMode" data-m="people">По сотрудникам</button><button class="${S.schedMode === 'bars' ? 'on' : ''}" data-act="schedMode" data-m="bars">По барам</button></div>`;
   if (wk.status !== 'published' && !isAdmin()) {
     h += `<div class="note info">График на эту неделю ещё не опубликован.${wk.wishesOpen && usesWishes() ? ' Пока можно отметить пожелания.' : ''}</div>`;
     if (wk.wishesOpen && usesWishes()) h += `<button class="btn block" data-go="/wishes" style="margin-bottom:12px">Отметить пожелания</button>`;
   }
-  if (S.schedMode === 'people') {
-    h += gridHtml({ week: S.week, shifts: visShifts(wk.shifts), vacations: wk.vacations, wishes: wk.wishes, notes: wk.notes, editable: false });
-    h += legendHtml('<span><i class="sw" style="background:var(--warn-bg)"></i>Отпуск</span><span><i class="sw" style="background:var(--today)"></i>Сегодня</span>');
-    h += notesHtml(wk.notes, S.week);
-    if (isAdmin()) h += `<div class="sub" style="margin:-4px 4px 12px">Нажмите на день в шапке, чтобы добавить заметку.</div>`;
-  } else {
-    for (let i = 0; i < 7; i++) {
-      const d = addDays(S.week, i);
-      const sh = visShifts(wk.shifts).filter(s => s.date === d);
-      const vac = staffList().filter(p => vacOn(wk.vacations, p.tg_id, d)).map(p => p.name.split(' ')[0]);
-      const n = (wk.notes || []).find(x => x.date === d);
-      h += `<div class="card day${d === today() ? ' today' : ''}"><h4>${cap(WD_FULL[i])}, ${fmtLong(d)}${d === today() ? '<span class="chip info">Сегодня</span>' : ''}${isAdmin() ? `<span class="chip add" data-act="dayNote" data-d="${d}" style="margin-left:auto">${n ? '✎ заметка' : '+ заметка'}</span>` : ''}</h4>`;
-      if (n) h += `<div class="dnote">📌 ${esc(n.text)}</div>`;
-      h += sh.length ? barsForDay(sh) : '<div class="sub">Смен нет</div>';
-      if (vac.length) h += `<div class="sub" style="margin-top:6px">В отпуске: ${esc(vac.join(', '))}</div>`;
-      h += `</div>`;
-    }
-  }
-  if (!isGuest()) h += `<div class="list"><div class="row" data-go="/my"><div class="main t">${usesSwaps() ? 'Мои смены и подмены' : 'Мои смены'}</div><span class="chev">›</span></div>${usesWishes() ? '<div class="row" data-go="/wishes"><div class="main t">Пожелания на неделю</div><span class="chev">›</span></div>' : ''}</div>`;
+  h += teamGridHtml({ week: S.week, shifts: visShifts(wk.shifts), vacations: wk.vacations, wishes: wk.wishes, notes: wk.notes, editable: false });
+  h += barsLegend('<span><i class="vacsw"></i>Отпуск</span>');
+  h += notesHtml(wk.notes, S.week);
+  if (isAdmin()) h += `<div class="sub" style="margin:-4px 4px 12px">Нажмите на день в шапке, чтобы добавить заметку.</div>`;
   return h + '</div>';
 }
-
-async function viewMy() {
-  const w0 = monday(today()), w1 = addDays(w0, 7);
-  const [a, b, swaps] = await Promise.all([getWeek(w0), getWeek(w1), usesSwaps() ? getData('my_swaps', {}, { ttl: 5000 }) : []]);
-  let h = `<div class="screen">${hdr('Мои смены')}`;
-  [[w0, a], [w1, b]].forEach(([w, wk]) => {
-    const mine = wk.shifts.filter(s => s.tg_id === me().tg_id).sort((x, y) => x.date < y.date ? -1 : 1);
-    const total = mine.reduce((acc, s) => acc + hours(s.start, s.end), 0);
-    h += `<div class="list"><h3>${weekLabel(w)}${wk.status === 'published' ? ' · ' + fmtH(total) + ' ч' : ''}</h3>`;
-    if (wk.status !== 'published') h += `<div class="row static"><div class="main s">График ещё не опубликован</div></div>`;
-    else if (!mine.length) h += `<div class="row static"><div class="main s">Смен нет</div></div>`;
-    if (wk.status === 'published') mine.forEach(s => {
-      const bar = barById(s.bar_id) || {};
-      const sw = swaps.find(x => x.shift_id === s.id);
-      const future = s.date >= today();
-      h += `<div class="row static"><span class="dot" style="background:${esc(bar.color)}"></span><div class="main"><div class="t">${fmtDay(s.date)} · ${s.start}–${s.end}</div><div class="s">${esc(bar.name || '')}${sw ? ' · подмена запрошена' : ''}</div></div>
-        ${future && usesSwaps() ? (sw ? `<button class="btn small danger" data-act="swapCancel" data-id="${sw.id}">Отменить</button>` : `<button class="btn small" data-act="swapAsk" data-id="${s.id}">Подмена</button>`) : ''}</div>`;
-    });
-    h += `</div>`;
-  });
-  return h + (usesSwaps() ? '<div class="sub" style="text-align:center">Подмену согласует бар-менеджер. Бот пришлёт ответ.</div>' : '') + '</div>';
-}
+viewSchedule.after = initCarousels;
+/** Старый адрес «Мои смены» ведёт на «График → Мой график». */
+function viewMyRedirect() { S.schedMode = 'my'; go('/schedule'); return null; }
 
 function findShift(id) {
-  for (const k in mem) { if (k.startsWith('week_get:')) { const s = (mem[k].d.shifts || []).find(x => x.id === id); if (s) return s; } }
+  for (const k in mem) {
+    if (k.startsWith('week_get:') || k.startsWith('my_month:')) { const s = ((mem[k].d || {}).shifts || []).find(x => x.id === id); if (s) return s; }
+  }
   if (S.builder) { const s = S.builder.shifts.find(x => x.id === id); if (s) return s; }
-  return (S.boot.upcoming || []).find(x => x.id === id);
+  const m = S.boot.month && (S.boot.month.shifts || []).find(x => x.id === id);
+  return m || (S.boot.upcoming || []).find(x => x.id === id);
 }
 
 /* ======================= ПОЖЕЛАНИЯ ======================= */
@@ -1209,15 +1753,15 @@ function hoursForecast(B, data) {
   const res = {};
   const list = staffList();
   list.forEach(p => { res[p.tg_id] = { week: 0, weekN: 0, month: 0, proj: 0 }; });
-  B.shifts.forEach(s => { if (res[s.tg_id]) { res[s.tg_id].week += hours(s.start, s.end); res[s.tg_id].weekN++; } });
+  B.shifts.forEach(s => { if (res[s.tg_id]) { res[s.tg_id].week += teamPaid(s.start, s.end); res[s.tg_id].weekN++; } });
   const onVac = (tg, d) => data.vacations.some(v => v.tg_id === tg && v.from <= d && v.to >= d);
   for (let d = data.from; d <= data.to; d = addDays(d, 1)) {
     const w = monday(d), info = data.weeks[w];
-    if (w === B.week) B.shifts.filter(s => s.date === d).forEach(s => { if (res[s.tg_id]) res[s.tg_id].month += hours(s.start, s.end); });
-    else if (info && (info.count || info.status !== 'none')) data.shifts.filter(s => s.date === d).forEach(s => { if (res[s.tg_id]) res[s.tg_id].month += hours(s.start, s.end); });
+    if (w === B.week) B.shifts.filter(s => s.date === d).forEach(s => { if (res[s.tg_id]) res[s.tg_id].month += teamPaid(s.start, s.end); });
+    else if (info && (info.count || info.status !== 'none')) data.shifts.filter(s => s.date === d).forEach(s => { if (res[s.tg_id]) res[s.tg_id].month += teamPaid(s.start, s.end); });
     else list.forEach(p => {
       const tpl = !p.manual && cycleWork(p, d) && !onVac(p.tg_id, d) && firstTpl(barById(p.main_bar));
-      if (tpl) { const h = hours(tpl.start, tpl.end); res[p.tg_id].month += h; res[p.tg_id].proj += h; }
+      if (tpl) { const h = teamPaid(tpl.start, tpl.end); res[p.tg_id].month += h; res[p.tg_id].proj += h; }
     });
   }
   return res;
@@ -1232,12 +1776,12 @@ async function fillHours() {
   if (S.builder !== B || !document.getElementById('hourscard')) return;
   const r = hoursForecast(B, data), mName = MON_NOM[Number(month.slice(5)) - 1];
   const anyProj = staffList().some(p => r[p.tg_id].proj > 0);
-  let h = `<h3>Часы · неделя и прогноз на ${mName.toLowerCase()}</h3><table class="hrs"><tr><th></th><th>Неделя</th><th>${mName}</th></tr>`;
+  let h = `<h3>Часы к оплате · неделя и прогноз на ${mName.toLowerCase()}</h3><table class="hrs"><tr><th></th><th>Неделя</th><th>${mName}</th></tr>`;
   staffList().forEach(p => {
     const x = r[p.tg_id];
     h += `<tr class="${p.tg_id === me().tg_id ? 'me' : ''}"><td>${esc(shortName(p.name))}</td><td>${x.week ? fmtH(x.week) + `<small>${x.weekN} см</small>` : '—'}</td><td>${x.month ? fmtH(x.month) + (x.proj ? '<small>≈</small>' : '') : '—'}</td></tr>`;
   });
-  h += `</table><div class="sub" style="margin-top:8px">${mName}: сохранённые недели + эта неделя как сейчас в редакторе${anyProj ? '; ≈ — недели без графика посчитаны по циклу (без будущих «не могу»)' : ''}. Отпуска учтены.</div>`;
+  h += `</table><div class="sub" style="margin-top:8px">${mName}: сохранённые недели + эта неделя как сейчас в редакторе${anyProj ? '; ≈ — недели без графика посчитаны по циклу (без будущих «не могу»)' : ''}. Отпуска учтены. Из смен длиннее 4 ч вычтен 1 ч перерыва.</div>`;
   box.innerHTML = h;
 }
 function autoSummaryHtml(B) {
@@ -1297,10 +1841,10 @@ async function viewBuilder() {
     <button class="btn block primary" data-act="builderAuto" style="margin-bottom:8px">⚡ Собрать по циклам</button>
     <div class="btns" style="margin:0 0 10px"><button class="btn small" data-act="builderCopy">Скопировать прошлую неделю</button><button class="btn small" data-act="builderClear">Очистить</button></div>
     ${autoSummaryHtml(B)}
-    ${gridHtml({ week: B.week, shifts: B.shifts, vacations: B.vacations, wishes: B.wishes, notes: B.notes, editable: true })}
-    ${legendHtml('<span><i class="sw" style="box-shadow:inset 0 0 0 2px var(--danger)"></i>смена в день «не могу»</span><span><b style="color:var(--danger)">вых</b> — просил выходной</span>')}
+    ${teamGridHtml({ week: B.week, shifts: B.shifts, vacations: B.vacations, wishes: B.wishes, notes: B.notes, editable: true })}
+    ${barsLegend('<span><i class="vacsw"></i>Отпуск</span><span><i class="wishsw"></i>не может</span>')}
     ${notesHtml(B.notes, B.week)}
-    <div class="sub" style="margin:0 4px 12px">Нажмите на ячейку — поставить смену, на день в шапке — заметка, на красную цифру «не закрыто» — кого можно поставить. Отпуска подставляются сами.</div>
+    <div class="sub" style="margin:0 4px 12px">Нажмите на клетку — поставить смену, на день в шапке — заметка, на красную цифру «не закрыто» — кого можно поставить. «Не может» — сотрудник просил выходной; красная рамка — смена стоит на такой день. Отпуска подставляются сами. Часы у имени — к оплате: из смен длиннее 4 ч вычтен 1 ч перерыва.</div>
     <div class="card" id="hourscard"><h3>Часы</h3><div class="sub">Считаю…</div></div>
     <div class="sticky"><div class="btns" style="margin:0"><button class="btn ${B.dirty ? 'primary' : ''}" data-act="builderSave" ${B.dirty ? '' : 'disabled'}>Сохранить</button>
     ${B.status === 'published' ? '<button class="btn danger" data-act="builderUnpublish">В черновик</button>' : '<button class="btn primary" data-act="builderPublish">Опубликовать</button>'}</div></div></div>`;
@@ -1332,6 +1876,7 @@ function noteSheet(d) {
     <div class="btns">${n ? `<button class="btn danger" data-act="noteSave" data-d="${d}" data-del="1">Удалить</button>` : ''}<button class="btn primary" data-act="noteSave" data-d="${d}">Сохранить</button></div>`);
 }
 
+const swWarnHtml = (id, busy) => `<div class="note warn small" style="padding:7px 10px;margin:6px 0 0">⚠️ ${esc(staffName(id))}: в этот день ${esc(busy)}. Согласовать можно — после подтверждения.</div>`;
 async function viewRequests() {
   const [r, all] = await Promise.all([getData('requests_get', {}, { ttl: 5000 }), getData('staff_list', {}, { ttl: 5000 })]);
   S.staffAll = all;
@@ -1361,12 +1906,18 @@ async function viewRequests() {
     h += `</div>`;
   }
   if (r.swaps.length) {
+    // занятость кандидатов в день смены — по данным недели (сервер всё равно проверит ещё раз)
+    const wks = {};
+    await Promise.all([...new Set(r.swaps.filter(sw => sw.shift).map(sw => monday(sw.shift.date)))].map(async w => { try { wks[w] = await getWeek(w); } catch (e) {} }));
     h += `<div class="list"><h3>Подмены</h3>`;
     r.swaps.forEach(sw => {
-      const s = sw.shift, bar = s ? barById(s.bar_id) || {} : {};
+      const s = sw.shift, bar = s ? barById(s.bar_id) || {} : {}, wk = s && wks[monday(s.date)];
+      const busyOf = id => s && wk ? busyIn(wk, id, s.date, s.id) : '';
+      const opts = staffList().filter(p => p.tg_id !== sw.from_tg).map(p => { const b = busyOf(p.tg_id); return `<option value="${p.tg_id}" data-busy="${esc(b)}" ${p.tg_id === sw.to_tg ? 'selected' : ''}>${esc(p.name)}${b ? ' — ' + esc(b) : ''}</option>`; }).join('');
+      const b0 = sw.to_tg ? busyOf(sw.to_tg) : '';
       h += `<div class="row static" style="display:block"><div class="t">${esc(staffName(sw.from_tg))} просит подмену</div><div class="s">${s ? fmtDay(s.date) + ' · ' + esc(bar.name || '') + ' ' + s.start + '–' + s.end : 'смена удалена'}${sw.comment ? ' · ' + esc(sw.comment) : ''}</div>
-        <label class="f">Кто выйдет</label><select id="swto_${sw.id}"><option value="">— выберите —</option>${staffList().filter(p => p.tg_id !== sw.from_tg).map(p => `<option value="${p.tg_id}" ${p.tg_id === sw.to_tg ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
-        <div class="btns"><button class="btn small primary" data-act="swapDecide" data-id="${sw.id}" data-st="approved">Согласовать</button><button class="btn small danger" data-act="swapDecide" data-id="${sw.id}" data-st="declined">Отказать</button></div></div>`;
+        ${s ? `<label class="f">Кто выйдет</label><select id="swto_${sw.id}" data-input="swWarn" data-id="${sw.id}"><option value="" data-busy="">— выберите —</option>${opts}</select><div id="sww_${sw.id}">${b0 ? swWarnHtml(sw.to_tg, b0) : ''}</div>` : ''}
+        <div class="btns">${s ? `<button class="btn small primary" data-act="swapDecide" data-id="${sw.id}" data-st="approved">Согласовать</button>` : ''}<button class="btn small danger" data-act="swapDecide" data-id="${sw.id}" data-st="declined">Отказать</button></div></div>`;
     });
     h += `</div>`;
   }
@@ -1451,21 +2002,47 @@ async function viewTkSettings() {
   return h + '</div>';
 }
 
-/** Личные напоминания: каждый сам решает, нужны ли они и во сколько. */
+/** Мои настройки: оплата, ночные, шаблоны смен — в Telegram у сотрудника; напоминания — на сервере (их шлёт бот). */
 async function viewMe() {
+  await PS.load(['pay', 'tpl']);
+  const c = payCfg(), tpls = PS.get('tpl') || [];
   const pr = S.boot.prefs || { remind_hour: null, remind_wish: false };
   const on = pr.remind_hour !== null && pr.remind_hour !== undefined;
-  const hour = on ? pr.remind_hour : 18;
-  return `<div class="screen">${hdr('Напоминания')}
-    <div class="sub" style="margin:-6px 2px 10px">Бот пишет только то, что вы здесь включили.</div>
-    <div class="card">
-      <div class="toggle"><div style="flex:1"><div class="t">О смене — накануне</div><div class="sub">«Завтра смена: Паб 08:30–23:30»</div></div><label class="switch green"><input type="checkbox" id="rs" data-input="remToggle" ${on ? 'checked' : ''}><span></span></label></div>
-      <div id="rhw" style="padding:0 0 10px;${on ? '' : 'display:none'}"><label class="f" style="margin-top:0">Во сколько присылать</label><select id="rh">${Array.from({ length: 24 }, (_, i) => `<option value="${i}" ${hour === i ? 'selected' : ''}>${pad(i)}:00</option>`).join('')}</select></div>
-      ${usesWishes() ? `<div class="toggle"><div style="flex:1"><div class="t">О пожеланиях</div><div class="sub">За день до конца приёма «не могу», если вы ещё ничего не отметили</div></div><label class="switch green"><input type="checkbox" id="rw" ${pr.remind_wish ? 'checked' : ''}><span></span></label></div>` : ''}
-    </div>
-    <div class="sub" style="margin:-4px 4px 12px">Сообщение приходит в течение выбранного часа.${usesWishes() ? ' О пожеланиях — в тот же час, а если напоминание о смене выключено — около 12:00.' : ''}</div>
-    <button class="btn primary block" data-act="meSave">Сохранить</button></div>`;
+  const sw = (k, val, dis) => `<label class="switch green"><input type="checkbox" data-input="payChk" data-k="${k}" ${val ? 'checked' : ''} ${dis ? 'disabled' : ''}><span></span></label>`;
+  let h = `<div class="screen">${hdr('Мои настройки', { right: '<span class="savedf" id="savedf">✓ сохранено</span>' })}
+    <div class="sub" style="margin:-6px 6px 4px">Видите только вы: ставка и свои смены хранятся в вашем Telegram — бар-менеджеру и в таблицу не попадают.</div>
+    <div class="sec">Оплата</div><div class="grp">
+      <div class="it"><span>Тип</span><div class="segp"><button class="${c.type === 'hour' ? 'on' : ''}" data-act="paySet" data-k="type" data-v="hour">В час</button><button class="${c.type === 'salary' ? 'on' : ''}" data-act="paySet" data-k="type" data-v="salary">Оклад</button></div></div>
+      ${c.type === 'hour'
+        ? `<div class="it"><span>Ставка в час</span><span class="inw"><input class="num" type="number" inputmode="decimal" min="0" step="10" value="${c.rate || ''}" placeholder="0" data-input="payNum" data-k="rate">₽</span></div>`
+        : `<div class="it"><span>Оклад в месяц</span><span class="inw"><input class="num" type="number" inputmode="numeric" min="0" step="1000" value="${c.salary || ''}" placeholder="не обязательно" data-input="payNum" data-k="salary">₽</span></div>`}
+      <div class="it"><div><div>Перерыв</div><div class="sub">не оплачивается</div></div><select class="inl" data-input="paySel" data-k="brk">${BRK_OPTS.map(x => `<option value="${x}" ${c.brk === x ? 'selected' : ''}>${fmtBrk(x)}</option>`).join('')}</select></div>
+    </div><div class="foot">Перерыв вычитается из смен длиннее 4 часов${c.type === 'salary' ? '. При окладе считаются только часы и смены' : ''}.</div>`;
+  if (c.type === 'hour') {
+    h += `<div class="sec">Ночные</div><div class="grp">
+      <div class="it"><span>Ночная ставка</span>${sw('night', c.night)}</div>
+      ${c.night ? `<div class="it col"><div class="sub">22:00–00:00 · по умолчанию 20%</div><div class="rng"><input type="range" min="0" max="100" step="5" value="${c.n1}" data-input="payRange" data-k="n1"><b id="v_n1">${c.n1} %</b></div></div>
+      <div class="it col"><div class="sub">00:00–06:00 · по умолчанию 40%</div><div class="rng"><input type="range" min="0" max="100" step="5" value="${c.n2}" data-input="payRange" data-k="n2"><b id="v_n2">${c.n2} %</b></div></div>
+      <div class="it"><span>Повышать ставку</span>${sw('boost', c.boost)}</div>` : ''}
+    </div>${c.night ? '<div class="foot">«Повышать ставку»: если половина смены или больше приходится на ночь, часы 22:00–00:00 оплачиваются как 00:00–06:00.</div>' : ''}
+    <div class="grp" style="margin-top:10px"><div class="it"><span${c.night ? ' style="color:var(--hint)"' : ''}>Не показывать ночные часы</span>${sw('hideNight', c.hideNight && !c.night, c.night)}</div></div>
+    ${c.night ? '<div class="foot">Недоступно, пока включена ночная ставка.</div>' : ''}`;
+  }
+  h += `<div class="sec">Шаблоны смен</div><div class="grp">${tpls.map((t, i) => `<div class="it" data-act="tplEdit" data-i="${i}"><div style="min-width:0"><div>${esc(t.n || 'Смена')}</div><div class="sub">${t.b ? 'перерыв ' + fmtBrk(t.b) : 'без перерыва'}</div></div><span class="v b">${t.s}–${t.e} ›</span></div>`).join('')}
+    <div class="it" data-act="tplEdit" data-i="-1"><span style="color:var(--link)">Добавить шаблон</span></div></div>
+    <div class="foot">${tpls.length ? 'Нажмите на свободный день на главной — шаблоны появятся там.' : 'Пока шаблонов нет — на главной предлагается время смен вашего бара.'}</div>`;
+  h += `<div class="sec">Напоминания от бота</div><div class="grp">
+    <div class="it"><div style="flex:1;min-width:0"><div>О смене накануне</div><div class="sub">«Завтра смена: Паб 08:30–23:30»</div></div><label class="switch green"><input type="checkbox" id="rs" data-input="remChange" ${on ? 'checked' : ''}><span></span></label></div>
+    ${on ? `<div class="it"><span>Во сколько присылать</span><select class="inl" id="rh" data-input="remChange">${Array.from({ length: 24 }, (_, i) => `<option value="${i}" ${pr.remind_hour === i ? 'selected' : ''}>${pad(i)}:00</option>`).join('')}</select></div>` : ''}
+    ${usesWishes() ? `<div class="it"><div style="flex:1;min-width:0"><div>О пожеланиях</div><div class="sub">за день до конца приёма «не могу», если вы ещё ничего не отметили</div></div><label class="switch green"><input type="checkbox" id="rw" data-input="remChange" ${pr.remind_wish ? 'checked' : ''}><span></span></label></div>` : ''}
+    </div><div class="foot">Бот пишет только то, что вы здесь включили. Сообщение приходит в течение выбранного часа.${usesWishes() ? ' О пожеланиях — в тот же час, а если напоминание о смене выключено — около 12:00.' : ''}</div></div>`;
+  return h;
 }
+function paySave(patch, rerender) {
+  PS.set('pay', Object.assign({}, PS.get('pay') || {}, patch));
+  if (rerender) render({ keepScroll: true }).then(flashSaved); else flashSaved();
+}
+function flashSaved() { const f = document.getElementById('savedf'); if (!f) return; f.classList.add('on'); clearTimeout(f._t); f._t = setTimeout(() => f.classList.remove('on'), 1400); }
 
 async function viewTkAck() {
   const r = await getData('tk_ack_status', {}, { ttl: 5000 });
@@ -1491,6 +2068,19 @@ function maybeTkPopup() {
 
 /* ======================= ДЕЙСТВИЯ ======================= */
 const dropWeeks = () => cacheDrop('week_get');
+/** Заметка дня — сразу во всех сохранённых неделях и месяцах, не дожидаясь сервера. */
+function patchNotes(d, text) {
+  const upd = list => { const rest = (list || []).filter(n => n.date !== d); if (text) rest.push({ date: d, text }); return rest; };
+  const w = monday(d), mo = d.slice(0, 7);
+  Object.keys(mem).forEach(k => {
+    const v = mem[k] && mem[k].d;
+    if (!v) return;
+    if ((k.startsWith('week_get:') && v.week === w) || (k.startsWith('my_month:') && v.month === mo)) { v.notes = upd(v.notes); cacheSet(k, v, true); }
+  });
+  [S.builder && S.builder.week === w && S.builder, S.curWeek && S.curWeek.week === w && S.curWeek, S.boot.week && S.boot.week.week === w && S.boot.week, S.boot.month && S.boot.month.month === mo && S.boot.month]
+    .forEach(o => { if (o) o.notes = upd(o.notes); });
+  cacheSet('boot', S.boot, true);
+}
 const ACT = {
   back: () => back(),
   reload: () => boot(),
@@ -1516,23 +2106,25 @@ const ACT = {
   schedMode(el) { S.schedMode = el.dataset.m; render({ keepScroll: true }); },
   openBuilder() { S.builder = null; go('/admin/builder'); },
   dayNote(el) { noteSheet(el.dataset.d); },
-  async noteSave(el) {
+  noteSave(el) {
     const d = el.dataset.d, del = !!el.dataset.del;
     const text = del ? '' : document.getElementById('nt').value.trim();
     if (!del && !text) { toast('Напишите текст заметки'); return; }
-    await run(api('note_save', { date: d, text, notify: !del && document.getElementById('nn').checked }), del ? 'Заметка удалена' : 'Заметка сохранена');
-    const upd = list => { const rest = (list || []).filter(n => n.date !== d); if (text) rest.push({ date: d, text }); return rest; };
-    if (S.builder) S.builder.notes = upd(S.builder.notes);
-    dropWeeks(); closeSheet(); render({ keepScroll: true });
+    const notify = !del && document.getElementById('nn').checked;
+    patchNotes(d, text); closeSheet(); render({ keepScroll: true });   // сразу на экране, сохранение — в фоне
+    api('note_save', { date: d, text, notify }, true).then(() => { toast(del ? 'Заметка удалена' : 'Заметка сохранена'); haptic('success'); })
+      .catch(e => { toast('Заметка не сохранилась: ' + (e.message || e)); haptic('error'); dropWeeks(); cacheDrop('my_month'); refreshBoot(true).then(softRender).catch(() => {}); });
   },
 
   shiftInfo(el) {
     const s = findShift(el.dataset.id); if (!s) return;
     const bar = barById(s.bar_id) || {};
     const mine = s.tg_id === me().tg_id, future = s.date >= today();
+    const paid = mine ? payCalc(s.start, s.end, payCfg().brk, payCfg()).paid : teamPaid(s.start, s.end);
     openSheet(`<h2>${esc(staffName(s.tg_id))}</h2><div class="sub">${fmtDay(s.date)}</div>
-      <div class="card" style="background:${tint(bar.color, .18)};margin-top:10px"><div class="t" style="font-weight:600">${esc(bar.name || '')}</div><div>${s.start}–${s.end} · ${fmtH(hours(s.start, s.end))} ч</div></div>
-      ${mine && future && usesSwaps() ? `<button class="btn primary block" data-act="swapAsk" data-id="${s.id}">Попросить подмену</button>` : ''}`);
+      <div class="sblk" style="--c:${esc(bar.color || '#8e8e93')}"><div class="t">${esc(bar.name || '')} · ${s.start} – ${s.end}</div><div class="sub">${fmtH(hours(s.start, s.end))} ч · к оплате ${fmtH(paid)} ч</div></div>
+      ${mine && future && usesSwaps() ? `<div id="dswap"></div>` : ''}`);
+    if (mine && future && usesSwaps()) fillSwap(s);
   },
   vacInfo(el) {
     const wk = S.builder && path() === '/admin/builder' ? S.builder : S.curWeek;
@@ -1540,17 +2132,27 @@ const ACT = {
     if (v) openSheet(`<h2>${esc(staffName(v.tg_id))}</h2><div class="note warn">В отпуске ${rangeLabel(v.from, v.to)}</div>`);
   },
 
-  swapAsk(el) {
+  /** Подмена: выбрать можно только того, кто в этот день свободен (без смены и не в отпуске). */
+  async swapAsk(el) {
     const s = findShift(el.dataset.id); if (!s) return;
     const bar = barById(s.bar_id) || {};
-    openSheet(`<h2>Подмена</h2><div class="sub">${fmtDay(s.date)} · ${esc(bar.name || '')} ${s.start}–${s.end}</div>
-      <label class="f">Кто выйдет вместо вас</label><select id="swto"><option value="">Пусть решит бар-менеджер</option>${staffList().filter(p => p.tg_id !== me().tg_id && p.role !== 'admin' && p.role !== 'senior').map(p => `<option value="${p.tg_id}">${esc(p.name)}</option>`).join('')}</select>
-      <label class="f">Комментарий</label><input id="swc" placeholder="Например: договорился с Анной">
-      <div class="btns"><button class="btn primary" data-act="swapSend" data-id="${s.id}">Отправить заявку</button></div>`);
+    let wk = null;
+    try { wk = await getWeek(monday(s.date)); } catch (e) {}
+    const cands = staffList().filter(p => p.tg_id !== me().tg_id && p.role !== 'admin' && p.role !== 'senior')
+      .map(p => ({ p, busy: wk ? busyIn(wk, p.tg_id, s.date, s.id) : '' }));
+    const free = cands.filter(x => !x.busy), busy = cands.filter(x => x.busy);
+    let h = `<h2>Подмена</h2><div class="sub">${fmtDay(s.date)} · ${esc(bar.name || '')} ${s.start}–${s.end}</div><label class="f">Кто выйдет вместо вас</label>`;
+    if (free.length) h += `<div class="list" style="background:var(--bg);margin:0">${free.map(x => `<label class="cand"><input type="radio" name="swto" value="${x.p.tg_id}" data-input="swPick"><span class="main"><span class="t">${esc(x.p.name)}</span><span class="s">${esc(x.p.position || 'свободен')}</span></span></label>`).join('')}</div>`;
+    else h += `<div class="note warn">В этот день свободных нет — все на сменах или в отпуске. Договоритесь с бар-менеджером лично.</div>`;
+    if (busy.length) h += `<div class="sub" style="margin:12px 2px 4px">Заняты в этот день — выбрать нельзя</div><div class="list" style="background:var(--bg);margin:0">${busy.map(x => `<div class="cand dis"><span class="main"><span class="t">${esc(x.p.name)}</span><span class="s">${esc(x.busy)}</span></span></div>`).join('')}</div>`;
+    if (free.length) h += `<label class="f">Комментарий</label><input id="swc" placeholder="Например: договорились с Анной"><div class="btns"><button class="btn primary" id="swsend" data-act="swapSend" data-id="${s.id}" disabled>Отправить заявку</button></div>`;
+    openSheet(h);
   },
   async swapSend(el) {
-    await run(api('swap_request', { shift_id: el.dataset.id, to_tg: document.getElementById('swto').value, comment: document.getElementById('swc').value }), 'Заявка отправлена бар-менеджеру');
-    cacheDrop('my_swaps'); closeSheet(); if (path() === '/my') render({ keepScroll: true });
+    const pick = document.querySelector('input[name=swto]:checked');
+    if (!pick) { toast('Выберите, кто выйдет вместо вас'); return; }
+    await run(api('swap_request', { shift_id: el.dataset.id, to_tg: pick.value, comment: document.getElementById('swc').value }), 'Заявка отправлена бар-менеджеру');
+    cacheDrop('my_swaps'); closeSheet(); render({ keepScroll: true });
   },
   async swapCancel(el) { await run(api('swap_cancel', { id: el.dataset.id }), 'Заявка отменена'); cacheDrop('my_swaps'); render({ keepScroll: true }); },
 
@@ -1615,9 +2217,25 @@ const ACT = {
     cacheDrop('vac_list', 'week_get', 'requests_get'); render({ keepScroll: true });
   },
 
+  /** Бар-менеджер может поставить и занятого сотрудника — но только после предупреждения. */
   async swapDecide(el) {
-    await run(api('swap_decide', { id: el.dataset.id, status: el.dataset.st, to_tg: document.getElementById('swto_' + el.dataset.id).value }), el.dataset.st === 'approved' ? 'Подмена согласована' : 'Отказано');
-    cacheDrop('week_get', 'requests_get'); render({ keepScroll: true });
+    const id = el.dataset.id, st = el.dataset.st, sel = document.getElementById('swto_' + id);
+    const p = { id, status: st, to_tg: sel ? sel.value : '' };
+    if (st === 'approved') {
+      if (!p.to_tg) { toast('Выберите, кто выйдет'); return; }
+      const busy = sel.selectedOptions[0] && sel.selectedOptions[0].dataset.busy;
+      if (busy) { if (!(await confirmAsk(staffName(p.to_tg) + ': в этот день ' + busy + '. Всё равно согласовать подмену?'))) return; p.force = true; }
+    }
+    try { await api('swap_decide', p); }
+    catch (e) {
+      const m = e.message || String(e);
+      // данные на экране устарели, а сервер нашёл занятость — спросить ещё раз
+      if (!(st === 'approved' && !p.force && /^У этого сотрудника в этот день/.test(m) && await confirmAsk(m + '. Всё равно согласовать подмену?'))) { toast(m); haptic('error'); return; }
+      p.force = true;
+      try { await api('swap_decide', p); } catch (e2) { toast(e2.message || String(e2)); haptic('error'); return; }
+    }
+    toast(st === 'approved' ? 'Подмена согласована' : 'Отказано'); haptic('success');
+    cacheDrop('week_get', 'requests_get', 'my_month'); render({ keepScroll: true });
   },
   async staffAccept(el) {
     const id = el.dataset.id;
@@ -1630,10 +2248,11 @@ const ACT = {
   },
   staffEdit(el) {
     const s = S.staffAll.find(x => x.tg_id === el.dataset.id); if (!s) return;
-    openSheet(`<h2>${esc(s.name)}</h2><div class="sub">${s.username ? '@' + esc(s.username) + ' · ' : ''}Telegram ID ${esc(s.tg || '')}</div>
-      <label class="f">Имя (как в графике)</label><input id="sen" value="${esc(s.name)}">
+    const adm = s.role === 'admin';   // бар-менеджеру роль и доступ не меняются — этих полей у него нет
+    openSheet(`<h2>${esc(s.name)}</h2><div class="sub">${adm ? 'бар-менеджер · ' : ''}${s.username ? '@' + esc(s.username) + ' · ' : ''}Telegram ID ${esc(s.tg || '')}</div>
+      <label class="f">Фамилия и имя (как в графике)</label><input id="sen" value="${esc(s.name)}" placeholder="Иванова Анна">
       <label class="f">Должность</label><input id="sep" list="poslist" value="${esc(s.position)}">
-      <label class="f">Роль</label><select id="ser">${ROLES.map(r => `<option value="${r[0]}" ${s.role === r[0] ? 'selected' : ''}>${r[1]}</option>`).join('')}</select>
+      ${adm ? '' : `<label class="f">Роль</label><select id="ser">${ROLES.map(r => `<option value="${r[0]}" ${s.role === r[0] ? 'selected' : ''}>${r[1]}</option>`).join('')}</select>`}
       <label class="f">Основной бар — его ТК сверху, на него ставит автосборка</label><select id="smb"><option value="">Не выбран</option>${bars().map(b => `<option value="${b.id}" ${s.main_bar === b.id ? 'selected' : ''}>${esc(b.name)}</option>`).join('')}</select>
       ${s.role === 'guest' ? '' : `<label class="f">График работы и первый рабочий день цикла</label>
       <div style="display:flex;gap:6px"><input id="spt" list="ptlist" placeholder="свободный" value="${esc(s.pattern || '')}" data-input="cyclePreview" style="flex:1" autocomplete="off"><input type="date" id="scs" value="${esc(s.cycle_start || '')}" data-input="cyclePreview" style="flex:1.4"></div>
@@ -1641,14 +2260,17 @@ const ACT = {
       <div id="cprev"></div>
       <label class="f">Может работать на барах (для перекрытий)</label><div class="card" style="background:var(--bg);padding:2px 12px;margin:0">${bars().filter(b => b.active).map(b => `<label class="chk"><input type="checkbox" class="scb" value="${b.id}" ${(s.can_bars || []).includes(b.id) ? 'checked' : ''}><span><span class="dot" style="background:${esc(b.color)};margin-right:6px"></span>${esc(b.name)}</span></label>`).join('')}</div>
       <div class="toggle" style="border:0"><div style="flex:1"><div class="t">Ставить только вручную</div><div class="sub">автосборка его не трогает: стажёр, старший, офис</div></div><label class="switch green"><input type="checkbox" id="smn" ${s.manual ? 'checked' : ''}><span></span></label></div>`}
-      <label class="f">Доступ</label><select id="ses" data-input="statusHint"><option value="active" ${s.status === 'active' ? 'selected' : ''}>Работает — доступ открыт</option>${s.status === 'pending' ? '<option value="pending" selected>Ждёт подтверждения</option>' : ''}<option value="blocked" ${s.status === 'blocked' ? 'selected' : ''}>Уволен — доступ закрыт</option></select>
-      <div id="sesh"></div>
+      ${adm ? '' : `<label class="f">Доступ</label><select id="ses" data-input="statusHint"><option value="active" ${s.status === 'active' ? 'selected' : ''}>Работает — доступ открыт</option>${s.status === 'pending' ? '<option value="pending" selected>Ждёт подтверждения</option>' : ''}<option value="blocked" ${s.status === 'blocked' ? 'selected' : ''}>Уволен — доступ закрыт</option></select>
+      <div id="sesh"></div>`}
       <div class="btns"><button class="btn primary" data-act="staffSave" data-id="${s.tg_id}">Сохранить</button></div>`);
     if (document.getElementById('cprev')) INPUT.cyclePreview();
-    INPUT.statusHint(document.getElementById('ses'));
+    if (document.getElementById('ses')) INPUT.statusHint(document.getElementById('ses'));
   },
   async staffSave(el) {
-    const p = { tg_id: el.dataset.id, name: document.getElementById('sen').value, position: document.getElementById('sep').value, role: document.getElementById('ser').value, main_bar: document.getElementById('smb').value, status: document.getElementById('ses').value };
+    const p = { tg_id: el.dataset.id, name: document.getElementById('sen').value, position: document.getElementById('sep').value, main_bar: document.getElementById('smb').value };
+    const ser = document.getElementById('ser'), ses = document.getElementById('ses');
+    if (ser) p.role = ser.value;
+    if (ses) p.status = ses.value;
     const pt = document.getElementById('spt');
     if (pt) {
       p.pattern = pt.value.replace(/\s/g, ''); p.cycle_start = document.getElementById('scs').value;
@@ -1662,13 +2284,16 @@ const ACT = {
     await run(api('staff_save', p), p.status === 'blocked' && was !== 'blocked' ? 'Доступ закрыт' : p.status === 'active' && was === 'blocked' ? 'Доступ снова открыт' : 'Сохранено');
     cacheDrop('staff_list', 'requests_get'); closeSheet(); await refreshBoot(); render({ keepScroll: true });
   },
-  async staffMove(el) {
+  staffMove(el) {
     const act = S.staffAll.filter(s => s.status === 'active');
     const i = act.findIndex(s => s.tg_id === el.dataset.id), j = i + Number(el.dataset.n);
-    if (j < 0 || j >= act.length) return;
+    if (i < 0 || j < 0 || j >= act.length) return;
     [act[i], act[j]] = [act[j], act[i]];
-    await run(api('staff_order', { ids: act.map(s => s.tg_id) }));
-    cacheDrop('staff_list'); await refreshBoot(); render({ keepScroll: true });
+    const rest = S.staffAll.filter(s => s.status !== 'active'), ids = act.map(s => s.tg_id);
+    S.staffAll.length = 0; act.concat(rest).forEach(x => S.staffAll.push(x));   // тот же массив, что в кэше
+    S.boot.staff.sort((a, b) => ids.indexOf(a.tg_id) - ids.indexOf(b.tg_id)); cacheSet('boot', S.boot, true);
+    render({ keepScroll: true });
+    deb('order', 700, () => api('staff_order', { ids }, true).catch(e => { toast('Порядок не сохранился: ' + (e.message || e)); cacheDrop('staff_list'); refreshBoot(true).then(() => render({ keepScroll: true })).catch(() => {}); }));
   },
 
   barEdit(el) {
@@ -1822,25 +2447,88 @@ const ACT = {
   },
   photoOpen(el) { openViewer(el.currentSrc || el.src); },
   viewerClose() { closeViewer(); },
-  async meSave() {
-    const on = document.getElementById('rs').checked;
-    const rw = document.getElementById('rw');
-    const r = await run(api('me_save', { remind_hour: on ? Number(document.getElementById('rh').value) : '', remind_wish: rw ? rw.checked : false }), 'Сохранено');
-    S.boot.prefs = r; cacheSet('boot', S.boot, true);
-  },
-  async tkAck(el) {
-    const u = S.boot.tkUnread;
-    await run(api('tk_ack', { upto: u.upto }), 'Спасибо!');
+  tkAck() {
+    const u = S.boot.tkUnread; if (!u) { closeSheet(true); return; }
     S.boot.tkUnread = null; cacheSet('boot', S.boot, true);
-    closeSheet(true); render({ keepScroll: true });
+    closeSheet(true); toast('Спасибо!'); haptic('success');
+    api('tk_ack', { upto: u.upto }, true).catch(e => toast('Отметка не сохранилась: ' + (e.message || e) + '. Окно появится при следующем входе.'));
   },
-  demoRole(el) { S.demoRole = el.dataset.r; S.tk = null; S.vac = null; S.builder = null; S.curWeek = null; cacheClearAll(); location.hash = '#' + (el.dataset.r === 'guest' ? '/tk' : '/'); boot(); }
+
+  /* ---------- мой месяц и день ---------- */
+  monthNav(el) { const k = el.dataset.k === 'home' ? 'homeMonth' : 'schedMonth'; S[k] = shiftMonth(S[k] || today().slice(0, 7), Number(el.dataset.n)); render({ keepScroll: true }); },
+  monthToday(el) { const k = el.dataset.k === 'home' ? 'homeMonth' : 'schedMonth'; if (!S[k]) return; S[k] = null; render({ keepScroll: true }); },
+  dayOpen(el) { return openDaySheet(el.dataset.d, el.dataset.m || 'home'); },
+  odStart(el) { odInit(el.dataset.d); odRefresh(); },
+  odEdit(el) { const o = ownOn(el.dataset.d); if (!o) return; odInit(el.dataset.d, o); odRefresh(); },
+  odTpl(el) { const i = Number(el.dataset.i), t = myTemplates().list[i]; if (!t || !S.od) return; Object.assign(S.od, { s: t.s, e: t.e, b: t.b, sel: i }); odRefresh(); },
+  odCustom() { if (!S.od) return; S.od.sel = 'c'; odRefresh(); },
+  odSave() {
+    const o = S.od; if (!o) return;
+    if (!/^\d\d:\d\d$/.test(o.s || '') || !/^\d\d:\d\d$/.test(o.e || '')) { toast('Укажите время смены'); return; }
+    if (o.s === o.e) { toast('Начало и конец смены совпадают'); return; }
+    setOwn(o.d, { s: o.s, e: o.e, b: o.b });
+    const edit = o.edit;
+    closeSheet(); toast(edit ? 'Сохранено' : 'Смена добавлена — только для подсчёта'); haptic('success'); render({ keepScroll: true });
+  },
+  odDel(el) { setOwn(el.dataset.d, null); closeSheet(); toast('Своя смена удалена'); render({ keepScroll: true }); },
+
+  /* ---------- мои настройки ---------- */
+  paySet(el) { paySave({ [el.dataset.k]: el.dataset.v }, true); },
+  tplEdit(el) {
+    const i = Number(el.dataset.i), list = PS.get('tpl') || [], t = i >= 0 ? list[i] : { n: 'Рабочая смена', s: '09:00', e: '21:00', b: payCfg().brk };
+    openSheet(`<h2>${i >= 0 ? 'Шаблон смены' : 'Новый шаблон'}</h2><div class="sub">Для своих смен на главной — чтобы считать часы и деньги</div>
+      <label class="f">Название</label><input id="tn" value="${esc(t.n || '')}" maxlength="24" placeholder="Рабочая смена">
+      <div style="display:flex;gap:6px"><div style="flex:1"><label class="f">Начало</label><input type="time" id="ts" value="${t.s}"></div><div style="flex:1"><label class="f">Конец</label><input type="time" id="te" value="${t.e}"></div></div>
+      <label class="f">Перерыв (не оплачивается)</label><select id="tb">${BRK_OPTS.map(x => `<option value="${x}" ${Number(t.b) === x ? 'selected' : ''}>${fmtBrk(x)}</option>`).join('')}</select>
+      <div class="btns">${i >= 0 ? `<button class="btn danger" data-act="tplDel" data-i="${i}">Удалить</button>` : ''}<button class="btn primary" data-act="tplSave" data-i="${i}">Сохранить</button></div>`);
+  },
+  tplSave(el) {
+    const i = Number(el.dataset.i), s = document.getElementById('ts').value, e = document.getElementById('te').value;
+    if (!s || !e) { toast('Укажите время'); return; }
+    if (s === e) { toast('Начало и конец совпадают'); return; }
+    const list = (PS.get('tpl') || []).slice(), t = { n: document.getElementById('tn').value.trim().slice(0, 24) || 'Смена', s, e, b: Number(document.getElementById('tb').value) };
+    if (i >= 0) list[i] = t; else { if (list.length >= 12) { toast('Не больше 12 шаблонов'); return; } list.push(t); }
+    PS.set('tpl', list); closeSheet(); render({ keepScroll: true }).then(flashSaved);
+  },
+  tplDel(el) { const list = (PS.get('tpl') || []).slice(); list.splice(Number(el.dataset.i), 1); PS.set('tpl', list); closeSheet(); render({ keepScroll: true }); },
+
+  demoRole(el) {
+    S.demoRole = el.dataset.r; S.tk = null; S.vac = null; S.builder = null; S.curWeek = null;
+    S.schedMode = null; S.homeMonth = null; S.schedMonth = null; S.scrollPos = {}; PS.reset(); PS.seeded = null;
+    cacheClearAll(); location.hash = '#' + (el.dataset.r === 'guest' ? '/tk' : '/'); boot();
+  }
 };
 const INPUT = {
   tkSearch,
   wishToggle(el) { const c = document.querySelector(`.wcom[data-d="${el.dataset.d}"]`); if (c) c.style.display = el.checked ? '' : 'none'; enforceWishLimit(); },
   vacCheck: () => ACT.vacCheck(),
-  remToggle(el) { document.getElementById('rhw').style.display = el.checked ? '' : 'none'; },
+  /** Своя заметка к дню — сохраняется сама, через мгновение после ввода и при закрытии шторки. */
+  myNote(el) { const d = el.dataset.d; S.noteFlush = () => { S.noteFlush = null; setNote(d, el.value); }; deb('note', 700, () => { if (S.noteFlush) S.noteFlush(); }); },
+  odTime() {
+    if (!S.od) return;
+    const a = document.getElementById('ods'), b = document.getElementById('ode'), br = document.getElementById('odb');
+    if (a && a.value) S.od.s = a.value;
+    if (b && b.value) S.od.e = b.value;
+    if (br) S.od.b = Number(br.value);
+    odRefreshCalc();
+  },
+  payNum(el) { const k = el.dataset.k, v = Math.max(0, Math.min(k === 'salary' ? 1e7 : 1e5, parseFloat(String(el.value).replace(',', '.')) || 0)); deb('pay' + k, 500, () => paySave({ [k]: v })); },
+  paySel(el) { paySave({ [el.dataset.k]: Number(el.value) }); },
+  payChk(el) { paySave({ [el.dataset.k]: el.checked }, true); },
+  payRange(el) { const k = el.dataset.k, v = Number(el.value), lab = document.getElementById('v_' + k); if (lab) lab.textContent = v + ' %'; deb('pay' + k, 400, () => paySave({ [k]: v })); },
+  /** Напоминания: меняются сразу на экране, на сервер уходят в фоне. */
+  remChange() {
+    const rs = document.getElementById('rs'), rh = document.getElementById('rh'), rw = document.getElementById('rw');
+    const old = Object.assign({}, S.boot.prefs || {}), wasOn = old.remind_hour !== null && old.remind_hour !== undefined, on = !!(rs && rs.checked);
+    const pr = { remind_hour: on ? (rh ? Number(rh.value) : (wasOn ? old.remind_hour : 18)) : null, remind_wish: rw ? rw.checked : !!old.remind_wish };
+    S.boot.prefs = pr; cacheSet('boot', S.boot, true);
+    if (on !== wasOn) render({ keepScroll: true });
+    deb('rem', 500, () => api('me_save', { remind_hour: pr.remind_hour === null ? '' : pr.remind_hour, remind_wish: pr.remind_wish }, true)
+      .then(r => { S.boot.prefs = r; cacheSet('boot', S.boot, true); flashSaved(); })
+      .catch(e => { toast('Не сохранилось: ' + (e.message || e)); S.boot.prefs = old; cacheSet('boot', S.boot, true); render({ keepScroll: true }); }));
+  },
+  swPick() { const b = document.getElementById('swsend'); if (b) b.disabled = false; },
+  swWarn(el) { const box = document.getElementById('sww_' + el.dataset.id); if (!box) return; const o = el.selectedOptions[0]; box.innerHTML = o && o.dataset.busy ? swWarnHtml(el.value, o.dataset.busy) : ''; },
   statusHint(el) {
     const box = document.getElementById('sesh'); if (!box || !el) return;
     box.innerHTML = el.value === 'blocked' ? '<div class="note bad small" style="padding:8px 10px;margin-top:6px">🔒 Доступ закрыт: сотрудник не откроет приложение, пропадёт из графика и списков. Вернуть можно в любой момент — выберите «Работает».</div>' : '';
@@ -1873,8 +2561,10 @@ document.addEventListener('click', e => {
     res.catch(err => console.error(err)).finally(() => { if (isBtn && a.isConnected) a.classList.remove('busy'); });
   }
 });
-document.addEventListener('input', e => { const f = e.target.dataset && e.target.dataset.input; if (f && INPUT[f]) INPUT[f](e.target); });
-document.addEventListener('change', e => { const f = e.target.dataset && e.target.dataset.input; if (f && INPUT[f] && (e.target.type === 'checkbox' || e.target.tagName === 'SELECT')) INPUT[f](e.target); });
+// Переключатели, флажки и списки — по «change», поля ввода — по «input» (чтобы обработчик не срабатывал дважды)
+const isChoice = el => el.type === 'checkbox' || el.type === 'radio' || el.tagName === 'SELECT';
+document.addEventListener('input', e => { const el = e.target, f = el.dataset && el.dataset.input; if (f && INPUT[f] && !isChoice(el)) INPUT[f](el); });
+document.addEventListener('change', e => { const el = e.target, f = el.dataset && el.dataset.input; if (f && INPUT[f] && isChoice(el)) INPUT[f](el); });
 
 /* ======================= ЗАПУСК ======================= */
 function setBoot(b) {
@@ -1886,18 +2576,56 @@ function setBoot(b) {
   }
   renderTabs(path());
 }
-async function refreshBoot() { setBoot(await api('bootstrap')); }
+async function refreshBoot(quiet) { setBoot(await api('bootstrap', undefined, quiet)); }
 async function boot() {
   renderDemoBar();
   const cached = cacheGet('boot');
   if (cached && cached.d && cached.d.me && cached.d.me.status === 'active') {
-    S.boot = cached.d; render();
+    // повторный вход: экран сразу из сохранённого, свежие данные — следом
+    S.boot = cached.d; psStart(false); render();
     try { const old = JSON.stringify(S.boot); await refreshBoot(); maybeTkPopup(); if (old !== JSON.stringify(S.boot)) softRender(); } catch (e) {}
+    prefetch();
     return;
   }
-  $app.innerHTML = loader();
-  try { await refreshBoot(); await render(); maybeTkPopup(); }
+  $app.innerHTML = skelFor(path());
+  try { await refreshBoot(); await psStart(true); await render(); maybeTkPopup(); prefetch(); }
   catch (e) { $app.innerHTML = `<div class="screen"><div class="note bad">${esc(e.message)}</div><button class="btn block" data-act="reload">Повторить</button></div>`; }
+}
+/** Личные настройки и свои смены текущего месяца — из Telegram (wait — дождаться облака при первом входе). */
+function psStart(wait) {
+  if (!S.boot || S.boot.me.status !== 'active' || isGuest()) return Promise.resolve();
+  psDemoSeed();
+  return PS.load(['pay', 'tpl'].concat(pkeys(today())), wait);
+}
+/** Пока пользователь смотрит экран — тихо подгрузить то, что он, скорее всего, откроет следующим. */
+function prefetch() {
+  if (S.prefetched || !S.boot || S.boot.me.status !== 'active') return;
+  S.prefetched = true;
+  const later = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 2500 }) : f => setTimeout(f, 800);
+  later(async () => {
+    try { await loadTk(false, true); } catch (e) {}
+    if (isGuest()) return;
+    const q = { persist: true, quiet: true };
+    try { await getData('week_get', { week: addDays(monday(today()), 7) }, q); } catch (e) {}
+    try { await getData('my_month', { month: shiftMonth(today().slice(0, 7), 1) }, Object.assign({ ttl: 60000 }, q)); } catch (e) {}
+    try { await getData('vac_list', {}, q); } catch (e) {}
+  });
+}
+/** Демо: ставка, шаблоны, своя смена и заметка — чтобы было видно, как это выглядит. */
+function psDemoSeed() {
+  if (!DEMO || PS.seeded === S.demoRole || !S.boot || isGuest()) return;
+  PS.reset(); PS.seeded = S.demoRole;
+  if (isAdmin()) { PS.mem.pay = { type: 'salary' }; return; }
+  PS.mem.pay = { type: 'hour', rate: 300 };
+  PS.mem.tpl = [{ n: 'Рабочая смена', s: '09:00', e: '23:30', b: 60 }, { n: 'Вечерняя', s: '12:00', e: '01:30', b: 60 }];
+  const md = S.boot.month, t = today();
+  if (md) for (let i = 9; i < 28; i++) {
+    const d = addDays(t, i);
+    if (d.slice(0, 7) !== md.month) break;
+    if (dayEntry(d, md, false).kind === 'off') { PS.mem[pk(d, 'sh')] = { [dayNum(d)]: { s: '12:00', e: '01:30', b: 60 } }; break; }
+  }
+  const nd = addDays(t, 3);
+  PS.mem[pk(nd, 'nt')] = Object.assign({}, PS.mem[pk(nd, 'nt')], { [dayNum(nd)]: 'Взять форму из химчистки' });
 }
 function renderDemoBar() {
   const el = document.getElementById('demo');
@@ -1937,11 +2665,11 @@ const MOCK = (function () {
     { id: 'b7', name: 'Управление', short: 'Упр', color: '#6b6b6b', templates: [{ start: '11:00', end: '20:00' }], order: 7, active: true, tk_menus: [], need: [0, 0, 0, 0, 0, 0, 0] }
   ];
   BARS.forEach(b => { if (!b.need) b.need = [1, 1, 1, 1, 1, 1, 1]; });
-  const ST = [['u1', 'Александр', 'Бар-менеджер', 'admin'], ['u2', 'Дмитрий', 'Старший бармен', 'senior'], ['u3', 'Анна', 'Бармен', 'staff', 'b1'], ['u4', 'Игорь', 'Бармен', 'staff', 'b1'], ['u5', 'Мария', 'Бармен', 'staff', 'b4'], ['u6', 'Никита', 'Бармен', 'staff', 'b4'],
-    ['u7', 'Екатерина', 'Бармен', 'staff', 'b2'], ['u8', 'Сергей', 'Бармен'], ['u9', 'Павел', 'Бармен', 'staff', 'b5'], ['u10', 'Юлия', 'Бармен', 'staff', 'b5'], ['u11', 'Артём', 'Бармен', 'staff', 'b3'], ['u12', 'Виктория', 'Бармен', 'staff', 'b3'],
-    ['u13', 'Роман', 'Официант-КМ'], ['u14', 'Ольга', 'Кальянный мастер'], ['u15', 'Ксения', 'Кальянный мастер']];
+  const ST = [['u1', 'Соколов Александр', 'Бар-менеджер', 'admin'], ['u2', 'Фёдоров Дмитрий', 'Старший бармен', 'senior'], ['u3', 'Иванова Анна', 'Бармен', 'staff', 'b1'], ['u4', 'Петров Игорь', 'Бармен', 'staff', 'b1'], ['u5', 'Смирнова Мария', 'Бармен', 'staff', 'b4'], ['u6', 'Кузнецов Никита', 'Бармен', 'staff', 'b4'],
+    ['u7', 'Лебедева Екатерина', 'Бармен', 'staff', 'b2'], ['u8', 'Волков Сергей', 'Бармен'], ['u9', 'Попов Павел', 'Бармен', 'staff', 'b5'], ['u10', 'Козлова Юлия', 'Бармен', 'staff', 'b5'], ['u11', 'Новиков Артём', 'Бармен', 'staff', 'b3'], ['u12', 'Морозова Виктория', 'Бармен', 'staff', 'b3'],
+    ['u13', 'Фролов Роман', 'Официант-КМ'], ['u14', 'Белова Ольга', 'Кальянный мастер'], ['u15', 'Орлова Ксения', 'Кальянный мастер']];
   // [график, первый рабочий день (сдвиг от понедельника этой недели), может на барах, только вручную]
-  const PLAN = { u1: ['', 0, [], true], u2: ['', 0, [], true], u3: ['2/2', 0, ['b2']], u4: ['2/2', 2, []], u5: ['2/2', 0, []], u6: ['2/2', 2, ['b1']],
+  const PLAN = { u1: ['5/2', 1, [], true], u2: ['', 0, [], true], u3: ['2/2', 0, ['b2']], u4: ['2/2', 2, []], u5: ['2/2', 0, []], u6: ['2/2', 2, ['b1']],
     u7: ['5/2', 0, ['b1']], u8: ['', 0, ['b1', 'b2', 'b3']], u9: ['3/3', 0, ['b2']], u10: ['3/3', 3, ['b2', 'b4']], u11: ['2/2', 0, []], u12: ['2/2', 2, ['b2']],
     u13: ['', 0, ['b1', 'b2']], u14: ['2/2', 0, []], u15: ['2/2', 2, []] };
   const staff = ST.map((s, i) => { const pl = PLAN[s[0]] || ['', 0, [], false]; return { tg_id: s[0], tg: '1000' + i, name: s[1], username: '', position: s[2], role: s[3] || 'staff', main_bar: s[4] || (s[0] === 'u1' || s[0] === 'u2' ? 'b7' : s[0] === 'u14' || s[0] === 'u15' ? 'b6' : ''), status: 'active', order: i + 1,
@@ -1949,7 +2677,7 @@ const MOCK = (function () {
   staff.push({ tg_id: 'u16', tg: '2001', name: 'Михаил Петров', username: 'misha_bar', position: '', role: 'staff', main_bar: '', status: 'pending', order: 16, pattern: '', cycle_start: '', can_bars: [], manual: false, tk_ack: '' });
   staff.push({ tg_id: 'u17', tg: '2002', name: 'Ирина Лобанова', username: '', position: 'Администратор', role: 'guest', main_bar: 'b2', status: 'active', order: 17, pattern: '', cycle_start: '', can_bars: [], manual: false, tk_ack: 'auto' });
   const CODE = { g: ['b7', '11:00', '20:00'], L: ['b1', '08:30', '23:30'], Y: ['b2', '08:00', '23:00'], G: ['b4', '09:30', '23:00'], R: ['b5', '11:00', '23:00'], B: ['b3', '12:00', '01:00'], K: ['b6', '14:00', '23:00'], k: ['b6', '16:00', '02:00'] };
-  const PAT = { u1: '-gggggg', u2: 'g--gggg', u3: 'xLLL-YY', u4: 'L---LLL', u5: 'GG--GG-', u6: '--GG--G', u7: 'xxYYYxx', u8: '-------', u9: 'YY-RRR-', u10: 'RRR---R', u11: 'BB---BB', u12: '--BBB--', u13: '---x---', u14: 'KK-Kkk-', u15: '--K---K' };
+  const PAT = { u1: '-ggggg-', u2: 'g--gggg', u3: 'xLLL-YY', u4: 'L---LLL', u5: 'GG--GG-', u6: '--GG--G', u7: 'xxYYYxx', u8: '-------', u9: 'YY-RRR-', u10: 'RRR---R', u11: 'BB---BB', u12: '--BBB--', u13: '---x---', u14: 'KK-Kkk-', u15: '--K---K' };
   let shifts = [], wishes = [], n = 0;
   const weeks = {};
   [-7, 0, 7].forEach(off => {
@@ -1971,11 +2699,11 @@ const MOCK = (function () {
     { id: 'v3', tg_id: 'u12', from: '2027-02-15', to: '2027-02-28', status: 'approved', comment: '', answer: '' },
     { id: 'v4', tg_id: 'u3', from: '2026-12-21', to: '2026-12-27', status: 'pending', comment: 'Хочу к родителям на праздники', answer: '' },
     { id: 'v5', tg_id: 'u9', from: '2027-02-17', to: '2027-02-23', status: 'pending', comment: '', answer: '' },
-    { id: 'v6', tg_id: 'u1', from: addDays(t0, 10), to: addDays(t0, 16), status: 'pending', comment: '', answer: '' }
+    { id: 'v6', tg_id: 'u1', from: addDays(t0, 10), to: addDays(t0, 16), status: 'approved', comment: '', answer: '' }
   ];
   let blackouts = [['2026-10-26', '2026-10-26', ''], ['2026-11-30', '2026-12-05', 'Инвентаризация'], ['2026-12-20', '2027-01-10', 'Новый год'], ['2027-01-25', '2027-01-31', ''], ['2027-05-01', '2027-05-09', 'Майские'], ['2027-06-01', '2027-06-06', ''], ['2027-07-26', '2027-07-31', ''], ['2027-08-30', '2027-08-31', '']]
     .map((b, i) => ({ id: 'bl' + i, from: b[0], to: b[1], comment: b[2] }));
-  let swaps = [{ id: 'sw1', shift_id: (shifts.find(s => s.tg_id === 'u4' && s.date === addDays(w0, 11)) || {}).id, from_tg: 'u4', to_tg: '', status: 'pending', comment: 'Сессия в универе', created: '' }];
+  let swaps = [{ id: 'sw1', shift_id: (shifts.find(s => s.tg_id === 'u4' && s.date === addDays(w0, 11)) || {}).id, from_tg: 'u4', to_tg: 'u6', status: 'pending', comment: 'Сессия в универе', created: '' }];
   const methods = {};
   const settings = { wish_deadline_weekday: 3, wish_deadline_hour: 23, wish_max_per_week: 3, tk_visible_archive: [], tk_updated: t0 + ' 09:15', tk_rev: 'r1' };
   const meId = () => ({ admin: 'u1', staff: 'u3', guest: 'u17' })[S.demoRole];
@@ -2010,6 +2738,23 @@ const MOCK = (function () {
       wishes: guest() ? [] : wishes.filter(x => x.date >= w && x.date <= e && (adm() || x.tg_id === meId())),
       notes: notes.filter(x => x.date >= w && x.date <= e), deadline: deadline(w), wishesOpen: st !== 'published' && nowS() <= deadline(w) };
   };
+  /** Чем занят сотрудник в этот день (как busyOn_ на сервере). */
+  function busyMock(tgId, d, except) {
+    const sh = shifts.find(x => x.tg_id === tgId && x.date === d && x.id !== except);
+    if (sh) { const b = BARS.find(x => x.id === sh.bar_id); return 'смена ' + (b ? b.name + ' ' : '') + sh.start + '–' + sh.end; }
+    return vacations.some(v => v.tg_id === tgId && v.status === 'approved' && v.from <= d && v.to >= d) ? 'отпуск' : '';
+  }
+  /** «Мой график» за месяц (как myMonth_ на сервере). */
+  function monthMock(month) {
+    const m = String(month || '').match(/^(\d{4})-(0[1-9]|1[0-2])$/); if (!m) err('Неверный месяц');
+    const from = month + '-01', to = D(Date.UTC(Number(m[1]), Number(m[2]), 0)), ws = {};
+    for (let w = monday(from); w <= to; w = addDays(w, 7)) ws[w] = weeks[w] || 'none';
+    const vis = d => ws[monday(d)] === 'published' || (adm() && ws[monday(d)] === 'draft');
+    return { month, from, to, weeks: ws,
+      shifts: shifts.filter(s => s.tg_id === meId() && s.date >= from && s.date <= to && vis(s.date)).sort((x, y) => x.date < y.date ? -1 : 1),
+      notes: notes.filter(n => n.date >= from && n.date <= to).map(n => ({ date: n.date, text: n.text })),
+      vacations: vacations.filter(v => v.tg_id === meId() && ['approved', 'pending'].includes(v.status) && v.from <= to && v.to >= from).map(v => ({ from: v.from, to: v.to, status: v.status })) };
+  }
   function call(a, p) {
     switch (a) {
       case 'bootstrap': {
@@ -2017,6 +2762,8 @@ const MOCK = (function () {
         return { me: meRec(), isAdmin: adm(), isGuest: guest(), version: APP_VERSION, today: t0, bars: BARS.slice().sort((x, y) => x.order - y.order), staff: team(), settings, pendingCount: adm() ? pending() : 0, week: weekData(w0),
           upcoming: guest() ? undefined : shifts.filter(s => s.tg_id === meId() && s.date >= t0 && s.date <= addDays(t0, 13) && weeks[monday(s.date)] === 'published').sort((x, y) => x.date < y.date ? -1 : 1),
           prefs: guest() ? undefined : { remind_hour: meRec().remind_hour, remind_wish: meRec().remind_wish },
+          plan: guest() ? undefined : { pattern: meRec().pattern, cycle_start: meRec().cycle_start, can_bars: meRec().can_bars, manual: meRec().manual },
+          month: guest() ? undefined : monthMock(t0.slice(0, 7)),
           tkUnread: u.length ? { total: u.length, upto: u[0].date, items: u.slice(0, 40) } : null };
       }
       case 'me_save': { const r = meRec(); if (p.remind_hour !== undefined) r.remind_hour = p.remind_hour === '' ? null : Number(p.remind_hour); if (p.remind_wish !== undefined) r.remind_wish = !!p.remind_wish; return { remind_hour: r.remind_hour, remind_wish: r.remind_wish }; }
@@ -2046,8 +2793,28 @@ const MOCK = (function () {
       case 'vac_add': { if (!p.from || !p.to || p.to < p.from) err('Проверьте даты'); const v = { id: 'v' + Date.now(), tg_id: p.tg_id, from: p.from, to: p.to, status: 'approved', comment: p.comment, answer: '' }; vacations.push(v); return v; }
       case 'vac_cancel': vacations.find(x => x.id === p.id).status = 'cancelled'; return { id: p.id };
       case 'blackouts_save': blackouts = p.items.map((b, i) => Object.assign({ id: 'bl' + Date.now() + i }, b)); return { blackouts };
-      case 'swap_request': { if (['admin', 'senior'].includes(meRec().role)) err('Подмены для вашей роли не используются'); if (swaps.some(s => s.shift_id === p.shift_id && s.status === 'pending')) err('Заявка уже отправлена'); const s = { id: 'sw' + Date.now(), shift_id: p.shift_id, from_tg: meId(), to_tg: p.to_tg, status: 'pending', comment: p.comment }; swaps.push(s); return s; }
-      case 'swap_decide': { const s = swaps.find(x => x.id === p.id); if (p.status === 'approved') { const to = p.to_tg || s.to_tg; if (!to) err('Выберите, кто выйдет'); const sh = shifts.find(x => x.id === s.shift_id); if (shifts.some(x => x.tg_id === to && x.date === sh.date)) err('У этого сотрудника уже есть смена в этот день'); sh.tg_id = to; s.to_tg = to; } s.status = p.status; return { status: s.status }; }
+      case 'swap_request': {
+        if (['admin', 'senior'].includes(meRec().role)) err('Подмены для вашей роли не используются');
+        const sh = shifts.find(x => x.id === p.shift_id); if (!sh || sh.tg_id !== meId()) err('Смена не найдена');
+        if (swaps.some(s => s.shift_id === p.shift_id && s.status === 'pending')) err('Заявка на подмену этой смены уже отправлена');
+        if (!p.to_tg) err('Выберите, кто выйдет вместо вас');
+        const to = staff.find(x => x.tg_id === p.to_tg && x.status === 'active' && x.role !== 'guest'); if (!to) err('Сотрудник не найден');
+        if (to.tg_id === meId()) err('Выберите другого сотрудника');
+        if (['admin', 'senior'].includes(to.role)) err('Этого сотрудника нельзя выбрать для подмены');
+        const busy = busyMock(to.tg_id, sh.date); if (busy) err(to.name + ': ' + busy + ' — выберите другого');
+        const s = { id: 'sw' + Date.now(), shift_id: p.shift_id, from_tg: meId(), to_tg: p.to_tg, status: 'pending', comment: p.comment }; swaps.push(s); return s;
+      }
+      case 'swap_decide': {
+        const s = swaps.find(x => x.id === p.id);
+        if (p.status === 'approved') {
+          const to = p.to_tg || s.to_tg; if (!to) err('Выберите, кто выйдет вместо сотрудника');
+          const sh = shifts.find(x => x.id === s.shift_id), busy = busyMock(to, sh.date, sh.id);
+          if (busy && !p.force) err('У этого сотрудника в этот день: ' + busy);
+          sh.tg_id = to; s.to_tg = to;
+        }
+        s.status = p.status; return { status: s.status };
+      }
+      case 'my_month': return monthMock(p.month);
       case 'swap_cancel': swaps.find(x => x.id === p.id).status = 'cancelled'; return { id: p.id };
       case 'my_swaps': return swaps.filter(s => s.from_tg === meId() && s.status === 'pending');
       case 'requests_get': return { staff: staff.filter(s => s.status === 'pending'), vacations: vacations.filter(v => v.status === 'pending').map(v => Object.assign({ flags: flags(v, true) }, v)), swaps: swaps.filter(s => s.status === 'pending').map(s => Object.assign({ shift: shifts.find(x => x.id === s.shift_id) || null }, s)) };
@@ -2081,7 +2848,7 @@ const SAMPLE_TK = {
 };
 
 viewWishes.after = enforceWishLimit;
-viewBuilder.after = fillHours;
+viewBuilder.after = () => { initCarousels(); fillHours(); };
 boot();
 </script>
 </body>
