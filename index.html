@@ -339,6 +339,48 @@ ol.steps li{margin:4px 0}
 .photo .ph svg{width:104px;height:104px}
 .sk{background:linear-gradient(90deg,rgba(118,118,128,.10) 25%,rgba(118,118,128,.2) 37%,rgba(118,118,128,.10) 63%);background-size:400% 100%;animation:shim 1.3s ease infinite;border-radius:12px}
 @keyframes shim{0%{background-position:100% 50%}100%{background-position:0 50%}}
+/* ---------- 1.5: отдача напитков, факт, отметки, табель ---------- */
+.dsp{background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:8px;cursor:default;text-transform:none;letter-spacing:0}
+.dsp .h{font-size:15px;font-weight:700;line-height:1.3}
+.dsp .g{font-size:13px;color:var(--hint);margin-top:1px;display:flex;align-items:center}
+.dsp .it2{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:3px 0;line-height:1.3}
+.dsp .it2 b{font-weight:600;white-space:nowrap}
+.dsp .ft{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:8px;min-height:32px}
+.dsp .done{color:var(--ok);font-size:13px;font-weight:600}
+.dsp .wait{color:var(--warn);font-size:13px;font-weight:600}
+.gbtn{border:0;background:var(--ok-bg);color:var(--ok);border-radius:10px;padding:7px 16px;font-size:14px;font-weight:700;cursor:pointer}
+.gbtn:active{transform:scale(.96);opacity:.75}
+.sub2{font-size:12px;color:var(--hint);text-transform:uppercase;letter-spacing:.03em;margin:14px 2px 2px}
+.mcal .ms.code{background:rgba(118,118,128,.2);color:var(--text)}
+.mcal .ms.code.r{background:var(--bad-bg);color:var(--danger)}
+.tc{position:relative}
+.tc .fx{position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;box-shadow:0 0 0 1.5px #fff}
+.tc .fx.g{background:#1a7f37}.tc .fx.o{background:#f08c00}
+.tc.unap{opacity:.5}
+.tc.mk{background:rgba(118,118,128,.2);color:var(--text);font-size:12px}
+.tc.mk.r{background:var(--bad-bg);color:var(--danger)}
+.blg i.fxl{width:10px;height:10px;border-radius:50%}
+.blg i.fxl.g{background:#1a7f37}.blg i.fxl.o{background:#f08c00}
+.chip.pick{border:0;cursor:pointer;background:rgba(118,118,128,.14);font-size:14px;padding:6px 12px}
+.chip.pick.on{background:var(--btn);color:var(--btn-text);font-weight:600}
+.ferow{display:flex;gap:6px;align-items:center;margin-top:6px}
+.ferow input{flex:1;min-width:0;padding:9px 6px;text-align:center}
+.ferow select{flex:1.5;min-width:0;padding:9px 8px;font-weight:600}
+.x3{border:0;background:none;color:var(--hint);font-size:15px;width:28px;cursor:pointer;flex:none}
+.addl{color:var(--link);font-size:15px;margin:10px 2px 0;cursor:pointer;display:inline-block}
+.list.dim .row{opacity:.62}
+.nfcc{text-align:center;padding:18px 14px;cursor:default}
+.nfct{font-size:46px;font-weight:700;margin:6px 0 2px;line-height:1.1;letter-spacing:.5px}
+.nfcb{margin-top:16px;padding:15px;font-size:17px}
+.nfcb.out{background:var(--bad-bg);color:var(--danger)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.tiles div{background:var(--card);border-radius:14px;padding:10px 12px}
+.tiles b{display:block;font-size:24px;font-weight:700;line-height:1.2}
+.tiles span{font-size:12px;color:var(--hint)}
+.tbl{border-collapse:collapse;font-size:12px;margin-top:4px;background:#fff;color:#111}
+.tbl td{border:1px solid #c8c8c8;padding:3px 6px;text-align:center;min-width:34px;height:20px}
+.tbl td.l{text-align:left;min-width:110px}
+.tbl td.hl{background:#fff3b0;font-weight:700}
 </style>
 </head>
 <body>
@@ -357,7 +399,7 @@ const CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbyxebY7yMBVDY0gbbF0aH4ZvBBeNwTPr6kEmHYCxNv9CX6rqLZqDXIrOIjSl4EVB8nj/exec',
   PHOTO_DIR: 'photos/'   // папка с фото коктейлей рядом с index.html: photos/Coc005.png
 };
-const APP_VERSION = '1.4';
+const APP_VERSION = '1.5';
 
 /* ======================= ОСНОВА ======================= */
 const tg = window.Telegram && window.Telegram.WebApp;
@@ -428,7 +470,7 @@ function payCfg() {
  * Ночные: 22:00–00:00 — надбавка n1 %, 00:00–06:00 — n2 %. «Повышать ставку»: если половина смены
  * или больше приходится на ночь, часы 22:00–00:00 тоже оплачиваются по n2.
  */
-function payCalc(start, end, brk, c) {
+function payCalc(start, end, brk, c, force) {
   const a = toMin(start); let b = toMin(end); if (b <= a) b += 1440;
   const dur = b - a, ov = (lo, hi) => Math.max(0, Math.min(b, hi) - Math.max(a, lo));
   let day = 0, n1 = 0, n2 = 0; const w1 = [], w2 = [];
@@ -439,7 +481,7 @@ function payCalc(start, end, brk, c) {
     if (x1) w1.push(fmtT(Math.max(a, k + 1320)) + '–' + fmtT(Math.min(b, k + 1440)));
   }
   const p1 = c.night ? (c.boost && (n1 + n2) * 2 >= dur ? c.n2 : c.n1) / 100 : 0, p2 = c.night ? c.n2 / 100 : 0;
-  let left = dur > BRK_MIN_SHIFT ? Math.min(Math.max(0, Number(brk) || 0), dur) : 0;
+  let left = force || dur > BRK_MIN_SHIFT ? Math.min(Math.max(0, Number(brk) || 0), dur) : 0;
   const used = left;
   let t = Math.min(day, left); day -= t; left -= t;
   t = Math.min(n1, left); n1 -= t; left -= t;
@@ -691,7 +733,14 @@ const ROUTES = [
   [/^\/admin\/bars$/, viewBars, 'admin'],
   [/^\/admin\/blackouts$/, viewBlackouts, 'admin'],
   [/^\/admin\/wishes$/, viewWishSettings, 'admin'],
-  [/^\/admin\/tk$/, viewTkSettings, 'admin']
+  [/^\/admin\/tk$/, viewTkSettings, 'admin'],
+  [/^\/nfc$/, viewNfcMark],
+  [/^\/admin\/drinks$/, viewDrinks, 'admin'],
+  [/^\/admin\/bm$/, viewBm, 'admin'],
+  [/^\/admin\/marks$/, viewMarks, 'admin'],
+  [/^\/admin\/tabel$/, viewTabel, 'admin'],
+  [/^\/admin\/nfc$/, viewNfc, 'admin'],
+  [/^\/admin\/disc$/, viewDisc, 'admin']
 ];
 
 let renderSeq = 0;
@@ -886,7 +935,7 @@ function fallbackMonth(month) {
 /** Прогноз по циклу (2/2, 5/2…) для недель, где графика ещё нет: основной бар, его первое время смены. */
 function foreOn(d, md) {
   const plan = S.boot.plan || {};
-  if (!plan.pattern || !plan.cycle_start) return null;
+  if (!plan.pattern || !plan.cycle_start || d < today()) return null;   // за прошедшие дни прогноза нет
   const st = (md.weeks || {})[monday(d)] || 'none';
   if (st === 'published' || (isAdmin() && st === 'draft')) return null;
   if (!cycleWork(plan, d)) return null;
@@ -898,6 +947,13 @@ function foreOn(d, md) {
  * своя смена для подсчёта (own), заявка на отпуск (vacp), прогноз по циклу (fore) или выходной (off).
  */
 function dayEntry(d, md, withOwn) {
+  const f = d <= today() ? (md.facts || []).find(x => x.date === d) : null;   // 1.5: прошедшие дни — по факту
+  if (f) {
+    if (f.code === 'ВЫХ') return { kind: 'off', fact: f };
+    if (f.code) return { kind: 'code', fact: f };
+    const sp = factSpan(f);
+    if (sp) return { kind: 'fact', s: Object.assign({ date: d }, sp), fact: f };
+  }
   const sh = (md.shifts || []).find(s => s.date === d);
   if (sh) return { kind: ((md.weeks || {})[monday(d)] || 'published') === 'published' ? 'shift' : 'draft', s: sh };
   const vacs = md.vacations || [];
@@ -906,8 +962,8 @@ function dayEntry(d, md, withOwn) {
   if (withOwn) { const o = ownOn(d); if (o) return { kind: 'own', s: { date: d, start: o.s, end: o.e, brk: o.b } }; }
   const vp = vacs.find(x => x.status === 'pending' && x.from <= d && x.to >= d);
   if (vp) return { kind: 'vacp', v: vp };
-  const f = foreOn(d, md);
-  return f ? { kind: 'fore', s: f } : { kind: 'off' };
+  const fo = foreOn(d, md);
+  return fo ? { kind: 'fore', s: fo } : { kind: 'off' };
 }
 const entryBrk = (e, c) => e.kind === 'own' && e.s.brk != null ? e.s.brk : c.brk;
 function nextShift() { const t = today(); return (S.boot.upcoming || []).find(s => s.date > t); }
@@ -919,6 +975,10 @@ async function viewHome() {
   const c = payCfg();
   let h = `<div class="screen">${hdr('Привет, ' + firstName())}<div class="sub" style="margin:-8px 2px 14px">${WD_FULL[dow(t)]}, ${fmtLong(t)}</div>`;
   if (isAdmin() && S.boot.pendingCount) h += `<div class="list"><div class="row" data-go="/admin/requests"><div class="main"><div class="t">Заявки</div><div class="s">ждут решения: доступ, отпуска, подмены</div></div><span class="badge">${S.boot.pendingCount}</span><span class="chev">›</span></div></div>`;
+  if (isAdmin()) {
+    const dr = ((S.boot.week || {}).drinks || []).filter(x => x.date === t);
+    if (dr.length) h += `<div class="list"><div class="row" data-go="/admin/drinks"><div class="main"><div class="t">🥂 Отдача напитков сегодня</div><div class="s">отдано ${dr.filter(x => x.done).length} из ${dr.length}</div></div><span class="chev">›</span></div></div>`;
+  }
   h += todayCard(mdNow, c);
   h += monthCard(month, md, c, 'home');
   h += `<div class="list">${usesWishes() ? '<div class="row" data-go="/wishes"><div class="main"><div class="t">Пожелания на неделю</div><div class="s">отметить дни, когда не сможете выйти</div></div><span class="chev">›</span></div>' : ''}
@@ -933,35 +993,42 @@ function todayCard(md, c) {
   if (e.s) {
     const bar = e.kind === 'own' ? null : barById(e.s.bar_id);
     col = e.kind === 'own' ? 'var(--btn)' : esc((bar && bar.color) || '#8e8e93');
-    lb = { shift: 'Сегодня смена', draft: 'Сегодня смена · черновик', fore: 'Сегодня по циклу', own: 'Сегодня своя смена' }[e.kind];
+    lb = { shift: 'Сегодня смена', draft: 'Сегодня смена · черновик', fore: 'Сегодня по циклу', own: 'Сегодня своя смена', fact: 'Сегодня · по факту' }[e.kind];
     tt = (bar ? esc(bar.name) + ' · ' : '') + e.s.start + ' – ' + e.s.end;
-    const p = payCalc(e.s.start, e.s.end, entryBrk(e, c), c);
+    const p = e.kind === 'fact' ? factPay(e.fact.segs, c) : payCalc(e.s.start, e.s.end, entryBrk(e, c), c);
     sub = fmtH(p.paid) + ' ч к оплате' + (p.brk ? ' (перерыв ' + fmtBrk(p.brk * 60) + ')' : '') + (p.money ? ' · ≈ ' + rub(p.money) : '');
     if (e.kind === 'fore') sub += '<br>график на эту неделю ещё не опубликован';
     if (e.kind === 'own') sub += '<br>для подсчёта — в общем графике её нет';
     work = true;
   } else if (e.kind === 'vac') { col = '#f0aa00'; tt = 'Отпуск'; sub = 'до ' + fmtLong(e.v.to); }
+  else if (e.kind === 'code') { col = e.fact.code === 'ОТ' ? '#f0aa00' : 'var(--danger)'; tt = FACT_NAME[e.fact.code]; sub = 'по факту'; }
   else {
     const nx = nextShift();
     if (e.kind === 'vacp') sub = 'заявка на отпуск ждёт решения';
     else if (nx) sub = 'Ближайшая смена: ' + fmtDay(nx.date) + ' · ' + esc((barById(nx.bar_id) || {}).name || '') + ' ' + nx.start + '–' + nx.end;
   }
   return `<div class="tcard" style="--c:${col}" data-act="dayOpen" data-d="${t}" data-m="home"><div class="lb">${lb}</div><div class="tt${e.kind === 'fore' ? ' fore' : ''}">${tt}</div>${sub ? `<div class="sub">${sub}</div>` : ''}
-    ${note ? `<div class="dnote" style="margin:8px 0 0">📌 ${esc(note.text)}</div>` : ''}${work || isAdmin() ? '<div class="phold">Здесь появится отдача напитков на мероприятия и банкеты</div>' : ''}</div>`;
+    ${note ? `<div class="dnote" style="margin:8px 0 0">📌 ${esc(note.text)}</div>` : ''}${drinksBlock((md.drinks || []).filter(x => x.date === t), 'Отдача напитков сегодня')}</div>`;
 }
 
+/** Отдача напитков дня: заголовок с баром и карточки с кнопкой «Отдал». */
+function drinksBlock(list, title) {
+  if (!list.length) return '';
+  const many = new Set(list.map(x => x.bar_id)).size > 1;
+  return `<div class="sub2">🥂 ${title}${many ? '' : ' · ' + esc(barName(list[0].bar_id))}</div>${list.map(x => dspHtml(x, { undo: true, bar: many })).join('')}`;
+}
 /** Месяц календарём. mode 'home' — со своими сменами, заметками и деньгами; 'sched' — только график (вкладка «График»). */
 function monthCard(month, md, c, mode) {
   const own = mode === 'home', t = today();
   const [y, m] = month.split('-').map(Number);
   const days = monthDays(month), ents = days.map(d => dayEntry(d, md, own));
-  const st = { shift: 0, draft: 0, fore: 0, own: 0, paid: 0, night: 0, money: 0 };
+  const st = { shift: 0, draft: 0, fore: 0, own: 0, fact: 0, paid: 0, night: 0, money: 0 };
   ents.forEach(e => {
     if (!e.s) return;
-    const p = payCalc(e.s.start, e.s.end, entryBrk(e, c), c);
+    const p = e.kind === 'fact' ? factPay(e.fact.segs, c) : payCalc(e.s.start, e.s.end, entryBrk(e, c), c);
     st[e.kind]++; st.paid += p.paid; st.night += p.night; st.money += p.money;
   });
-  const n = st.shift + st.draft + st.fore + st.own;
+  const n = st.shift + st.draft + st.fore + st.own + st.fact;
   let h = `<div class="card mcard"><div class="mhead"><button data-act="monthNav" data-k="${mode}" data-n="-1" aria-label="Предыдущий месяц">‹</button>
     <div class="lbl" data-act="monthToday" data-k="${mode}">Мои смены · ${MON_NOM[m - 1].toLowerCase()}${y !== dParts(t).y ? ' ' + y : ''}</div>
     <button data-act="monthNav" data-k="${mode}" data-n="1" aria-label="Следующий месяц">›</button></div>`;
@@ -971,6 +1038,7 @@ function monthCard(month, md, c, mode) {
       : `<div class="sub">заработок</div><div class="setlink" data-go="/me">Укажите ставку ›</div>`;
     h += `<div class="stat"><div>${left}</div><div style="text-align:right"><div class="mid">${fmtH(st.paid)} ч</div><div class="sub">${showNight(c) && st.night > 0 ? 'из них ночных ' + fmtH(st.night) + ' ч' : plural(n, 'смена', 'смены', 'смен')}</div></div></div>`;
     const parts = [];
+    if (st.fact) parts.push('по факту ' + st.fact + ' см.');
     if (st.shift) parts.push('по графику ' + st.shift + ' см.');
     if (st.draft) parts.push('черновик ' + st.draft + ' см.');
     if (st.fore) parts.push('по циклу ' + st.fore + ' см.');
@@ -988,26 +1056,30 @@ function monthCard(month, md, c, mode) {
   const col = fs ? esc((barById(fs.s.bar_id) || {}).color || '#8e8e93') : 'var(--btn)';
   const lg = [];
   if (has('shift')) lg.push(`<span><i style="background:${col}"></i>по графику</span>`);
+  if (has('fact')) lg.push('<span>✓ по факту (отметки)</span>');
+  if (has('code') || ents.some(e => e.kind === 'off' && e.fact)) lg.push('<span><i style="background:rgba(118,118,128,.25)"></i>ВЫХ / Б / НН — по факту</span>');
   if (has('draft')) lg.push(`<span><i style="background:${col};opacity:.8;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.3) 0 3px,transparent 3px 6px)"></i>черновик</span>`);
   if (has('fore')) lg.push(`<span><i style="background:${col};opacity:.42"></i>прогноз по циклу ${esc((S.boot.plan || {}).pattern || '')}</span>`);
   if (has('own')) lg.push('<span><i class="own"></i>мои, для подсчёта</span>');
   if (has('vac')) lg.push('<span><i class="vacsw"></i>отпуск</span>');
   if (has('vacp')) lg.push('<span><i class="vacpsw"></i>заявка на отпуск</span>');
+  if ((md.drinks || []).some(x => x.date.slice(0, 7) === month)) lg.push('<span>🥂 отдача с моего бара</span>');
   if ((md.notes || []).some(x => x.date.slice(0, 7) === month)) lg.push('<span>📌 заметка в графике</span>');
   if (own && days.some(d => noteOn(d))) lg.push('<span>📝 моя заметка</span>');
   if (lg.length) h += `<div class="mlg">${lg.join('')}</div>`;
   return h + '</div>';
 }
 function mcalCell(d, e, md, own, mode) {
-  const t = today(), note = (md.notes || []).some(x => x.date === d), my = own && noteOn(d);
+  const t = today(), note = (md.notes || []).some(x => x.date === d), my = own && noteOn(d), dk = (md.drinks || []).some(x => x.date === d);
   let tile = '';
   if (e.kind === 'vac' || e.kind === 'vacp') tile = `<i class="mv${e.kind === 'vacp' ? ' p' : ''}"></i>`;
+  else if (e.fact && (e.kind === 'code' || e.kind === 'off')) tile = `<div class="ms code${e.fact.code === 'Б' || e.fact.code === 'НН' ? ' r' : ''}"><b>${esc(e.fact.code)}</b>${FACT_SHORT[e.fact.code] || 'факт'}</div>`;
   else if (e.kind === 'own') tile = `<div class="ms own"><b>МОЯ</b>${e.s.start}</div>`;
   else if (e.s) {
     const bar = barById(e.s.bar_id) || { short: '?', color: '#8e8e93' };
-    tile = `<div class="ms ${e.kind}" style="--c:${esc(bar.color)};color:${ink(bar.color)}"><b>${esc(String(bar.short || bar.name || '?').toUpperCase())}</b>${e.s.start}</div>`;
+    tile = `<div class="ms ${e.kind}" style="--c:${esc(bar.color)};color:${ink(bar.color)}"><b>${esc(String(bar.short || bar.name || '?').toUpperCase())}</b>${e.s.start}${e.kind === 'fact' ? ' ✓' : ''}</div>`;
   }
-  return `<div class="md${d < t ? ' past' : ''}${d === t ? ' now' : ''}" data-act="dayOpen" data-d="${d}" data-m="${mode}"><span class="dn">${dParts(d).d}</span>${note || my ? `<span class="mk">${note ? '📌' : ''}${my ? '📝' : ''}</span>` : ''}${tile}</div>`;
+  return `<div class="md${d < t ? ' past' : ''}${d === t ? ' now' : ''}" data-act="dayOpen" data-d="${d}" data-m="${mode}"><span class="dn">${dParts(d).d}</span>${note || my || dk ? `<span class="mk">${dk ? '🥂' : ''}${note ? '📌' : ''}${my ? '📝' : ''}</span>` : ''}${tile}</div>`;
 }
 
 /* ---------- Шторка дня ---------- */
@@ -1078,6 +1150,7 @@ async function openDaySheet(d, mode) {
   let h = `<h2>${cap(WD_FULL[dow(d)])}, ${fmtLong(d)}${dParts(d).y !== dParts(t).y ? ' ' + dParts(d).y : ''}</h2>${rel ? `<div class="sub">${rel}</div>` : ''}`;
   if (e.kind === 'vac') h += `<div class="note warn">🏖 Отпуск ${rangeLabel(e.v.from, e.v.to)}</div>`;
   if (e.kind === 'vacp') h += `<div class="note warn">⏳ Заявка на отпуск ${rangeLabel(e.v.from, e.v.to)} ждёт решения</div>`;
+  if (e.fact) h += factBlockHtml(e.fact, md, d, home, c);
   if (e.kind === 'shift' || e.kind === 'draft' || e.kind === 'fore') {
     h += shiftBlock(e);
     if (home) h += calcHtml(e.s.start, e.s.end, c.brk, c);
@@ -1087,20 +1160,33 @@ async function openDaySheet(d, mode) {
     h += `<div class="sblk own"><div class="t">Своя смена · ${e.s.start} – ${e.s.end}</div><div class="sub">для подсчёта — в общий график не попадает</div></div>${calcHtml(e.s.start, e.s.end, entryBrk(e, c), c)}
       <div class="btns"><button class="btn danger" data-act="odDel" data-d="${d}">Удалить</button><button class="btn" data-act="odEdit" data-d="${d}">Изменить</button></div><div id="odform"></div>`;
   }
-  if (!home && (e.kind === 'off' || e.kind === 'vacp')) h += `<div class="sub" style="margin-top:8px">Выходной по графику</div>`;
+  if (!home && (e.kind === 'off' || e.kind === 'vacp') && !e.fact) h += `<div class="sub" style="margin-top:8px">Выходной по графику</div>`;
   if (note) h += `<div class="dnote" style="margin:10px 0 0">📌 ${esc(note.text)}</div>`;
-  if (home && (e.kind === 'off' || e.kind === 'vacp')) {
+  if (home && (e.kind === 'off' || e.kind === 'vacp') && !e.fact) {
     odInit(d);
     h += `<div class="sub" style="margin-top:10px">Выходной по графику. Смену можно поставить только себе — для подсчёта, в общий график она не попадает.</div><div id="odform">${odHtml()}</div>`;
   }
   if (home && e.kind === 'fore') h += `<div id="odform"><button class="btn block" data-act="odStart" data-d="${d}" style="margin-top:10px">Поставить свою смену вместо прогноза</button></div>`;
   if (home) h += `<label class="f">📝 Моя заметка — видна только вам</label><textarea id="dnt" maxlength="300" data-input="myNote" data-d="${d}" placeholder="Например: взять форму из химчистки" style="min-height:46px">${esc(noteOn(d))}</textarea>`;
-  if (home && (e.s || isAdmin())) h += '<div class="phold">Здесь появится отдача напитков на этот день</div>';
+  h += drinksBlock((md.drinks || []).filter(x => x.date === d), 'Отдача напитков');
   if (e.kind === 'shift' && d >= t && usesSwaps()) h += `<div id="dswap"></div>`;
   h += '<div id="dwho"></div>';
   openSheet(h);
   fillWho(d);
   if (e.kind === 'shift' && d >= t && usesSwaps()) fillSwap(e.s);
+}
+/** Факт за прошедший день: где и сколько отработал (по отметкам или по графику), ВЫХ / Б / НН / ОТ. */
+function factBlockHtml(f, md, d, home, c) {
+  const plan = (md.shifts || []).filter(s => s.date === d);
+  if (f.code) return `<div class="sblk" style="--c:${f.code === 'Б' || f.code === 'НН' ? 'var(--danger)' : '#9a9aa0'}"><div class="t">${FACT_NAME[f.code]}</div><div class="sub">по факту${plan.length ? ' · по графику была смена ' + plan.map(s => esc(barName(s.bar_id)) + ' ' + s.start + '–' + s.end).join(', ') : ''}</div></div>`;
+  const segs = f.segs || [];
+  let h = segs.map(g => { const b = barById(g.b) || { name: 'Бар', color: '#8e8e93' }; return `<div class="sblk" style="--c:${esc(b.color)}"><div class="t">${esc(b.name)} · ${g.s} – ${g.e}</div><div class="sub">${f.by === 'plan' ? 'по графику — подтверждено' : 'по факту — по отметкам'}</div></div>`; }).join('');
+  if (plan.length && !factMatchesPlan(f, plan)) h += `<div class="sub" style="margin:6px 2px 0">по графику было: ${plan.map(s => esc(barName(s.bar_id)) + ' ' + s.start + '–' + s.end).join(', ')}</div>`;
+  if (home) {
+    const fp = factParts(segs, c.brk), p = factPay(segs, c);
+    h += `<div class="calc"><div class="r"><span>Отработано (вниз до ${roundStep()} мин)</span><b>${fmtH(fp.dur / 60)} ч</b></div>${fp.brk ? `<div class="r"><span>Перерыв (не оплачивается)</span><b>− ${fmtBrk(fp.brk)}</b></div>` : ''}${showNight(c) && p.night > 0 ? `<div class="r"><span>Из них ночных</span><b>${fmtH(p.night)} ч</b></div>` : ''}<div class="tot"><span>${fmtH(p.paid)} ч к оплате</span>${p.money ? `<span>≈ ${rub(p.money)}</span>` : ''}</div></div>`;
+  } else h += `<div class="sub" style="margin:6px 2px 0">к оплате ${fmtH(factPay(segs, c).paid)} ч</div>`;
+  return h;
 }
 /** Подмена в шторке дня: кнопка «Попросить подмену» или статус уже отправленной заявки. */
 async function fillSwap(s) {
@@ -1437,12 +1523,13 @@ function teamGridHtml(o) {
   if (!list.length) return '<div class="card empty">В команде пока никого — сотрудники появятся, когда откроют бота</div>';
   let names = '<div class="tnames"><div class="th0"></div>', tr = '';
   days.forEach((d, i) => {
-    const n = notes.find(x => x.date === d), click = isAdmin() || n;
-    tr += `<div class="thd${d === t ? ' now' : ''}"${click ? ` data-act="dayNote" data-d="${d}" style="cursor:pointer"` : ''}>${WD[i]}<b>${dParts(d).d}</b>${n ? '<i class="pin">📌</i>' : ''}</div>`;
+    const n = notes.find(x => x.date === d), dk = (o.drinks || []).some(x => x.date === d);
+    const act = o.editable ? (isAdmin() ? 'dayNote' : '') : 'teamDay';
+    tr += `<div class="thd${d === t ? ' now' : ''}"${act ? ` data-act="${act}" data-d="${d}" style="cursor:pointer"` : ''}>${WD[i]}<b>${dParts(d).d}</b>${n || dk ? `<i class="pin">${n ? '📌' : ''}${dk ? '🥂' : ''}</i>` : ''}</div>`;
   });
   list.forEach(p => {
     const mine = p.tg_id === me().tg_id, nl = nameLines(p.name);
-    const third = o.editable ? fmtH(o.shifts.filter(s => s.tg_id === p.tg_id).reduce((a, s) => a + teamPaid(s.start, s.end), 0)) + ' ч' : esc(p.position || '');
+    const third = o.editable ? fmtH(weekPaid(o, p.tg_id)) + ' ч' : esc(p.position || '');
     names += `<div class="tnm${mine ? ' me' : ''}"><b>${esc(nl[0])}</b>${nl[1] ? `<span>${esc(nl[1])}</span>` : ''}<small>${third}</small></div>`;
     for (let i = 0; i < 7; i++) {
       const d = days[i], now = d === t ? ' now' : '';
@@ -1453,6 +1540,7 @@ function teamGridHtml(o) {
         tr += `<div class="tc vac" style="grid-column:span ${n}" data-act="vacInfo" data-tg="${p.tg_id}" data-d="${d}">${n >= 3 ? 'Отпуск до ' + fmtDM(last.to) : n === 2 ? 'Отпуск' : 'Отп.'}</div>`;
         i += n - 1; continue;
       }
+      if (o.editable && d < t) { tr += pastCell(o, p, d); continue; }   // прошедшие дни — факт
       const s = o.shifts.find(x => x.tg_id === p.tg_id && x.date === d);
       const wish = o.wishes && o.wishes.find(w => w.tg_id === p.tg_id && w.date === d);
       if (s) {
@@ -1475,6 +1563,27 @@ function teamGridHtml(o) {
   }
   const key = (o.editable ? 'ed:' : 'tm:') + o.week;
   return `<div class="tg">${names}</div><div class="tvw"><div class="tvp" data-key="${key}"${days.includes(t) ? ` data-now="${dow(t)}"` : ''}><div class="ttrack" style="grid-template-columns:repeat(7,${COLW}px)">${tr}</div></div></div></div><div class="tsb"><i></i></div>`;
+}
+/** Прошедший день в «Составлении графика»: факт (зелёная точка — как по графику, оранжевая — отличается), ВЫХ/Б/НН, неутверждённый план. */
+function pastCell(o, p, d) {
+  const f = (o.facts || []).find(x => x.tg_id === p.tg_id && x.date === d);
+  const plan = o.shifts.filter(x => x.tg_id === p.tg_id && x.date === d);
+  const at = `data-act="factCell" data-tg="${p.tg_id}" data-d="${d}"`;
+  if (f && f.code) return `<div class="tc mk${f.code === 'Б' || f.code === 'НН' ? ' r' : ''}" ${at}>${esc(f.code)}${FACT_SHORT[f.code] ? `<span>${FACT_SHORT[f.code]}</span>` : ''}</div>`;
+  if (f) { const sp = factSpan(f), bar = barById(sp.bar_id) || { color: '#8e8e93' }; return `<div class="tc" style="--c:${esc(bar.color)};color:${ink(bar.color)}" ${at}>${sp.start}<span>${sp.end}</span><i class="fx ${factMatchesPlan(f, plan) ? 'g' : 'o'}"></i></div>`; }
+  if (plan.length) { const s = plan[0], bar = barById(s.bar_id) || { color: '#8e8e93' }; return `<div class="tc unap" style="--c:${esc(bar.color)};color:${ink(bar.color)}" ${at}>${s.start}<span>${s.end}</span></div>`; }
+  return `<div class="tc add" ${at}>+</div>`;
+}
+/** Часы недели у имени: за прошедшие дни — по факту, дальше — по графику. */
+function weekPaid(o, tg) {
+  const t = today();
+  let h = 0;
+  for (let i = 0; i < 7; i++) {
+    const d = addDays(o.week, i), f = d < t ? (o.facts || []).find(x => x.tg_id === tg && x.date === d) : null;
+    if (f) { if (!f.code) h += factParts(f.segs).paid / 60; }
+    else o.shifts.filter(s => s.tg_id === tg && s.date === d).forEach(s => { h += teamPaid(s.start, s.end); });
+  }
+  return h;
 }
 /** Карусель: полоска-указатель, затенение краёв, запоминание места; мышью — перетаскиванием. */
 const CAR = { drag: null };
@@ -1545,10 +1654,10 @@ async function viewSchedule() {
     h += `<div class="note info">График на эту неделю ещё не опубликован.${wk.wishesOpen && usesWishes() ? ' Пока можно отметить пожелания.' : ''}</div>`;
     if (wk.wishesOpen && usesWishes()) h += `<button class="btn block" data-go="/wishes" style="margin-bottom:12px">Отметить пожелания</button>`;
   }
-  h += teamGridHtml({ week: S.week, shifts: visShifts(wk.shifts), vacations: wk.vacations, wishes: wk.wishes, notes: wk.notes, editable: false });
+  h += teamGridHtml({ week: S.week, shifts: visShifts(wk.shifts), vacations: wk.vacations, wishes: wk.wishes, notes: wk.notes, drinks: wk.drinks, editable: false });
   h += barsLegend('<span><i class="vacsw"></i>Отпуск</span>');
   h += notesHtml(wk.notes, S.week);
-  if (isAdmin()) h += `<div class="sub" style="margin:-4px 4px 12px">Нажмите на день в шапке, чтобы добавить заметку.</div>`;
+  h += `<div class="sub" style="margin:-4px 4px 12px">Нажмите на день в шапке — заметка, отдача напитков (🥂) и кто работает${isAdmin() ? '; там же — добавить заметку' : ''}.</div>`;
   return h + '</div>';
 }
 viewSchedule.after = initCarousels;
@@ -1811,6 +1920,16 @@ async function viewAdmin() {
       ${row('data-act="openBuilder"', 'Составить график', 'автосборка по циклам, правки, часы, публикация')}
       ${row('data-go="/admin/wishes"', 'Приём пожеланий', esc(wishSub))}
     </div>
+    <div class="list"><h3>🕘 Отметки и табель</h3>
+      ${row('data-go="/admin/marks"', 'Отметки', 'приход и уход по NFC, утверждение факта')}
+      ${row('data-go="/admin/tabel"', 'Табель', 'каждый день в 7:00, стоп в конце месяца')}
+      ${row('data-go="/admin/nfc"', 'Метки NFC', 'ссылки для записи меток на барах')}
+      ${row('data-go="/admin/disc"', 'Дисциплина', 'опоздания, без отметки, неявки')}
+    </div>
+    <div class="list"><h3>🥂 Отдача и таблицы</h3>
+      ${row('data-go="/admin/drinks"', 'Отдача напитков', 'из таблицы «Напитки» по кнопке, кто отдал')}
+      ${row('data-go="/admin/bm"', 'Таблица «Бармены»', 'копия графика в ваш лист')}
+    </div>
     <div class="list"><h3>🏖 Отпуска</h3>
       ${row('data-act="vacAddForm"', 'Добавить отпуск сотруднику', 'сразу согласован')}
       ${row('data-go="/admin/blackouts"', 'Запретные даты', 'когда отпуск нежелателен')}
@@ -1831,7 +1950,8 @@ async function viewBuilder() {
   if (!S.builder || S.builder.week !== S.week) {
     const wk = await getWeek(S.week, true);
     const vis = visShifts(wk.shifts);
-    S.builder = { week: S.week, status: wk.status, shifts: vis.map(s => Object.assign({}, s)), hidden: wk.shifts.filter(s => !vis.includes(s)), vacations: wk.vacations, wishes: wk.wishes, notes: wk.notes || [], dirty: false };
+    S.builder = { week: S.week, status: wk.status, shifts: vis.map(s => Object.assign({}, s)), hidden: wk.shifts.filter(s => !vis.includes(s)), vacations: wk.vacations, wishes: wk.wishes, notes: wk.notes || [], dirty: false,
+      facts: wk.facts || [], marks: wk.marks || [], drinks: wk.drinks || [] };
   }
   const B = S.builder;
   const st = { published: ['ok', 'Опубликован'], draft: ['warn', 'Черновик'], none: ['bad', 'Новый'] }[B.status];
@@ -1841,10 +1961,10 @@ async function viewBuilder() {
     <button class="btn block primary" data-act="builderAuto" style="margin-bottom:8px">⚡ Собрать по циклам</button>
     <div class="btns" style="margin:0 0 10px"><button class="btn small" data-act="builderCopy">Скопировать прошлую неделю</button><button class="btn small" data-act="builderClear">Очистить</button></div>
     ${autoSummaryHtml(B)}
-    ${teamGridHtml({ week: B.week, shifts: B.shifts, vacations: B.vacations, wishes: B.wishes, notes: B.notes, editable: true })}
-    ${barsLegend('<span><i class="vacsw"></i>Отпуск</span><span><i class="wishsw"></i>не может</span>')}
+    ${teamGridHtml({ week: B.week, shifts: B.shifts, vacations: B.vacations, wishes: B.wishes, notes: B.notes, facts: B.facts, drinks: B.drinks, editable: true })}
+    ${barsLegend('<span><i class="vacsw"></i>Отпуск</span><span><i class="wishsw"></i>не может</span>' + (B.week <= today() ? '<span><i class="fxl g"></i>факт утверждён</span><span><i class="fxl o"></i>факт ≠ план</span><span><i style="background:rgba(118,118,128,.25)"></i>ВЫХ · Б · НН</span>' : ''))}
     ${notesHtml(B.notes, B.week)}
-    <div class="sub" style="margin:0 4px 12px">Нажмите на клетку — поставить смену, на день в шапке — заметка, на красную цифру «не закрыто» — кого можно поставить. «Не может» — сотрудник просил выходной; красная рамка — смена стоит на такой день. Отпуска подставляются сами. Часы у имени — к оплате: из смен длиннее 4 ч вычтен 1 ч перерыва.</div>
+    <div class="sub" style="margin:0 4px 12px">Нажмите на клетку — поставить смену, на день в шапке — заметка, на красную цифру «не закрыто» — кого можно поставить. «Не может» — сотрудник просил выходной; красная рамка — смена стоит на такой день. Отпуска подставляются сами. Часы у имени — к оплате: из смен длиннее 4 ч вычтен 1 ч перерыва.${B.week <= today() ? ' Прошедшие дни — это факт: с метками он подставляется сам после утверждения (бледные клетки — ещё не утверждено), без меток — нажмите на клетку и поставьте время или ВЫХ/Б/НН. Прогноз по циклу — только с сегодняшнего дня.' : ''}</div>
     <div class="card" id="hourscard"><h3>Часы</h3><div class="sub">Считаю…</div></div>
     <div class="sticky"><div class="btns" style="margin:0"><button class="btn ${B.dirty ? 'primary' : ''}" data-act="builderSave" ${B.dirty ? '' : 'disabled'}>Сохранить</button>
     ${B.status === 'published' ? '<button class="btn danger" data-act="builderUnpublish">В черновик</button>' : '<button class="btn primary" data-act="builderPublish">Опубликовать</button>'}</div></div></div>`;
@@ -1943,12 +2063,23 @@ async function viewStaff() {
   return h + `<datalist id="poslist">${POSITIONS.map(p => `<option value="${p}">`).join('')}</datalist><datalist id="ptlist">${['2/2', '3/3', '5/2', '4/3', '4/4', '6/1', '1/1', '7/7'].map(p => `<option value="${p}">`).join('')}</datalist></div>`;
 }
 
+/** Карточка сотрудника: как он записан в листе «Бармены» и в табеле, личное исключение для табеля. */
+function staffTablesHtml(s) {
+  const sheets = (S.int && S.int.tabel.sheets) || ['Арена', 'Банкетная служба', 'Изба', 'Саппоро', 'Паб', 'Сезоны'];
+  const def = String((s.tabel || {}).def || '').split('|');
+  const open = s.bm_name || s.tabel_name || def[0];
+  return `<div class="card coll${open ? ' open' : ''}" style="background:var(--bg);margin:12px 0 0"><div class="ch" data-act="toggleColl"><h3>Таблицы и табель</h3><span class="arr">▾</span></div><div class="cb" style="margin-top:14px">
+    <label class="f" style="margin-top:0">Имя в листе «Бармены», если другое</label><input id="sbm" value="${esc(s.bm_name || '')}" placeholder="как в листе">
+    <label class="f">Имя в табеле, если другое</label><input id="stn" value="${esc(s.tabel_name || '')}" placeholder="Фамилия Имя">
+    <label class="f">Табель: всегда писать на лист</label><div style="display:flex;gap:6px"><select id="std" style="flex:1"><option value="">по бару смены</option>${sheets.map(x => `<option value="${esc(x)}" ${x === def[0] ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select><input id="stdp" placeholder="должность" value="${esc(def[1] || '')}" style="flex:1"></div>
+    <div class="sub" style="margin-top:4px">Исключение для этого человека — например, кальянный мастер, который пишется на другую точку.</div></div></div>`;
+}
 async function viewBars() {
   await loadTk();
-  S.barsDraft = S.barsDraft || bars().map(b => Object.assign({}, b, { templates: b.templates.slice(), tk_menus: (b.tk_menus || []).slice(), need: (b.need || [1, 1, 1, 1, 1, 1, 1]).slice() }));
+  S.barsDraft = S.barsDraft || bars().map(b => Object.assign({}, b, { templates: b.templates.slice(), tk_menus: (b.tk_menus || []).slice(), need: (b.need || [1, 1, 1, 1, 1, 1, 1]).slice(), aliases: (b.aliases || []).slice() }));
   let h = `<div class="screen">${hdr('Бары и смены')}<div class="sub" style="margin:-6px 2px 10px">Цвет бара — цвет ячеек в графике. Смены — шаблоны времени (первое — основное для автосборки). Людей — сколько человек нужно на баре по дням. Разделы ТК — что показывать сверху сотрудникам этого бара.</div><div class="list">`;
   S.barsDraft.forEach((b, i) => {
-    h += `<div class="row" data-act="barEdit" data-i="${i}"><i class="sw" style="width:22px;height:22px;border-radius:6px;background:${esc(b.color)}"></i><div class="main"><div class="t">${esc(b.name)} <span class="sub">· ${esc(b.short)}</span>${b.active ? '' : ' <span class="tag gray">выкл</span>'}</div><div class="s">${b.templates.map(t => t.start + '–' + t.end).join(', ') || 'нет шаблонов'} · ${needLabel(b.need)}</div><div class="s">ТК: ${esc((b.tk_menus || []).join(', ') || 'не выбраны')}</div></div>
+    h += `<div class="row" data-act="barEdit" data-i="${i}"><i class="sw" style="width:22px;height:22px;border-radius:6px;background:${esc(b.color)}"></i><div class="main"><div class="t">${esc(b.name)} <span class="sub">· ${esc(b.short)}</span>${b.active ? '' : ' <span class="tag gray">выкл</span>'}</div><div class="s">${b.kind === 'event' ? 'мероприятия и банкеты · ' : ''}${b.templates.map(t => t.start + '–' + t.end).join(', ') || 'нет шаблонов'} · ${needLabel(b.need)}</div><div class="s">ТК: ${esc((b.tk_menus || []).join(', ') || 'не выбраны')}${(b.aliases || []).length ? ' · в таблицах: ' + esc(b.aliases.join(', ')) : ''}</div></div>
       <div class="order"><button data-act="barMove" data-i="${i}" data-n="-1" ${i === 0 ? 'disabled' : ''}>↑</button><button data-act="barMove" data-i="${i}" data-n="1" ${i === S.barsDraft.length - 1 ? 'disabled' : ''}>↓</button></div></div>`;
   });
   if (!S.barsDraft.length) h += `<div class="empty">Баров пока нет — добавьте первый</div>`;
@@ -2035,7 +2166,12 @@ async function viewMe() {
     <div class="it"><div style="flex:1;min-width:0"><div>О смене накануне</div><div class="sub">«Завтра смена: Паб 08:30–23:30»</div></div><label class="switch green"><input type="checkbox" id="rs" data-input="remChange" ${on ? 'checked' : ''}><span></span></label></div>
     ${on ? `<div class="it"><span>Во сколько присылать</span><select class="inl" id="rh" data-input="remChange">${Array.from({ length: 24 }, (_, i) => `<option value="${i}" ${pr.remind_hour === i ? 'selected' : ''}>${pad(i)}:00</option>`).join('')}</select></div>` : ''}
     ${usesWishes() ? `<div class="it"><div style="flex:1;min-width:0"><div>О пожеланиях</div><div class="sub">за день до конца приёма «не могу», если вы ещё ничего не отметили</div></div><label class="switch green"><input type="checkbox" id="rw" data-input="remChange" ${pr.remind_wish ? 'checked' : ''}><span></span></label></div>` : ''}
-    </div><div class="foot">Бот пишет только то, что вы здесь включили. Сообщение приходит в течение выбранного часа.${usesWishes() ? ' О пожеланиях — в тот же час, а если напоминание о смене выключено — около 12:00.' : ''}</div></div>`;
+    </div><div class="foot">Бот пишет только то, что вы здесь включили. Сообщение приходит в течение выбранного часа.${usesWishes() ? ' О пожеланиях — в тот же час, а если напоминание о смене выключено — около 12:00.' : ''}</div>`;
+  const dOn = pr.remind_drinks !== null && pr.remind_drinks !== undefined;
+  h += `<div class="sec">Об отдаче напитков</div><div class="grp">
+    <div class="it"><div style="flex:1;min-width:0"><div>Сообщать в Telegram</div><div class="sub">утром — что отдаёт ваш бар сегодня, с кнопкой «Отдал»; изменения на сегодня и завтра — сразу</div></div><label class="switch green"><input type="checkbox" id="rd" data-input="remDrinks" ${dOn ? 'checked' : ''}><span></span></label></div>
+    ${dOn ? `<div class="it"><span>Утром во сколько</span><select class="inl" id="rdh" data-input="remDrinks">${Array.from({ length: 24 }, (_, i) => `<option value="${i}" ${pr.remind_drinks === i ? 'selected' : ''}>${pad(i)}:00</option>`).join('')}</select></div>` : ''}
+    </div><div class="foot">Приходит, только если в этот день у вас смена на баре с отдачей. «Отдал» можно нажать прямо в сообщении — открывать приложение не нужно.</div></div>`;
   return h;
 }
 function paySave(patch, rerender) {
@@ -2064,6 +2200,454 @@ function maybeTkPopup() {
     <div class="list" style="background:var(--bg);margin:10px 0 0">${u.items.map(l => `<div class="row static"><div class="main"><div class="s">${esc(l.date)}${l.bars ? ' · ' + esc(l.bars) : ''}</div><div class="text small" style="margin-top:3px">${esc(l.text)}</div></div></div>`).join('')}</div>
     ${u.total > u.items.length ? `<div class="sub" style="margin-top:8px">И ещё ${u.total - u.items.length} — в «ТК → Последние изменения».</div>` : ''}
     <div class="ackbar"><button class="btn primary block" data-act="tkAck">Ознакомлен</button></div>`, { locked: true });
+}
+
+/* ======================= 1.5: ОТДАЧА НАПИТКОВ, ФАКТ — ПОМОЩНИКИ ======================= */
+const FACT_NAME = { 'ВЫХ': 'ВЫХ', 'Б': 'Больничный', 'НН': 'Неявка', 'ОТ': 'Отпуск' };
+const FACT_SHORT = { 'ВЫХ': '', 'Б': 'больн.', 'НН': 'неявка', 'ОТ': 'отпуск' };
+const roundStep = () => Number((S.boot && S.boot.settings && S.boot.settings.marks_round) || 30);
+const nightOv = (a, e) => [[-120, 360], [1320, 1800], [2760, 3240]].reduce((n, w) => n + Math.max(0, Math.min(e, w[1]) - Math.max(a, w[0])), 0);
+const nowLocal = () => { const d = new Date(); return localToday() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const barName = id => ((barById(id) || {}).name || '');
+/**
+ * Часы по факту — как в табеле: длительность каждой части вниз до кратного 30 мин (8:40–18:20 = 9 ч 40 мин → 9 ч 30 мин),
+ * перерыв — если за день больше 4 ч, из самой длинной части и сначала из дневных; ночные 22–06 — по фактическому времени. Минуты.
+ */
+function factParts(segs, brk) {
+  const rnd = roundStep(), b = brk == null ? TEAM_BRK : Number(brk) || 0;
+  const parts = (segs || []).map(g => { const a = toMin(g.s); let e = toMin(g.e); if (e <= a) e += 1440; return { g, a, dur: Math.floor((e - a) / rnd) * rnd, nightRaw: Math.floor(nightOv(a, e) / rnd) * rnd }; });
+  const total = parts.reduce((x, p) => x + p.dur, 0);
+  let li = -1;
+  if (b && total > BRK_MIN_SHIFT) parts.forEach((p, i) => { if (li < 0 || p.dur > parts[li].dur) li = i; });
+  parts.forEach((p, i) => { p.brk = i === li ? Math.min(b, p.dur) : 0; p.paid = p.dur - p.brk; p.night = Math.min(p.nightRaw, p.paid); p.day = p.paid - p.night; });
+  const sum = k => parts.reduce((x, p) => x + p[k], 0);
+  return { parts, dur: total, brk: sum('brk'), paid: sum('paid'), night: sum('night'), day: sum('day') };
+}
+/** Деньги за день по факту: каждая часть — как смена со своими ночными, перерыв — из самой длинной. */
+function factPay(segs, c) {
+  const fp = factParts(segs, c.brk), r = { dur: fp.dur / 60, brk: fp.brk / 60, paid: 0, night: 0, money: 0 };
+  fp.parts.forEach(p => { if (!p.dur) return; const x = payCalc(fmtT(p.a), fmtT(p.a + p.dur), p.brk, c, true); r.paid += x.paid; r.night += x.night; r.money += x.money; });
+  return r;
+}
+const factSpan = f => { const g = f.segs || []; return g.length ? { bar_id: g[0].b, start: g[0].s, end: g[g.length - 1].e } : null; };
+/** Тот же ли день по факту, что и по графику (бар и время). */
+function factMatchesPlan(f, plan) {
+  if (!f || f.code) return false;
+  const a = (f.segs || []).map(g => g.b + g.s + g.e).sort().join(), b = (plan || []).map(p => p.bar_id + p.start + p.end).sort().join();
+  return a === b;
+}
+
+/* ---------- отдача: карточка ---------- */
+function dspHtml(x, o) {
+  o = o || {};
+  const its = (x.items || []).map(i => `<div class="it2"><span>${esc(i.n)}</span>${i.q ? `<b>${esc(i.q)}</b>` : ''}</div>`).join('');
+  const head = [x.time, x.fmt, x.loc].filter(Boolean).map(esc).join(' · ') || 'Отдача напитков';
+  const st = x.done ? `<span class="done">✓ Отдано ${esc(String(x.done.at).slice(11, 16))}${x.done.name ? ' · ' + esc(x.done.name) : ''}</span>` : '<span class="wait">ещё не отдано</span>';
+  const canDo = !isGuest() && x.date <= today();
+  const btn = !x.done ? (canDo ? `<button class="gbtn" data-act="drinkDone" data-id="${x.id}">Отдал</button>` : '')
+    : (canDo && (isAdmin() || x.done.by === me().tg_id) && o.undo ? `<button class="btn small" data-act="drinkUndo" data-id="${x.id}">Отменить</button>` : '');
+  return `<div class="dsp" data-dsp="${x.id}">${o.bar ? `<div class="g" style="margin:0 0 2px"><span class="dot" style="background:${esc((barById(x.bar_id) || {}).color || '#8e8e93')};width:8px;height:8px;margin-right:5px"></span>${esc(barName(x.bar_id) || x.give || '')}</div>` : ''}<div class="h">${head}</div>${x.grp ? `<div class="g">${esc(x.grp)}</div>` : ''}${its ? `<div style="margin-top:6px">${its}</div>` : ''}<div class="ft">${st}${btn}</div></div>`;
+}
+/** Строка отдачи в списке: бар, время, кратко позиции, статус справа. */
+function dspRow(x, act) {
+  const bar = barById(x.bar_id) || { color: '#8e8e93', name: x.give || 'бар?' };
+  const items = (x.items || []);
+  const brief = items.length > 2 ? plural(items.length, 'позиция', 'позиции', 'позиций') : items.map(i => i.n + (i.q ? ' — ' + i.q : '')).join(' · ');
+  const right = x.done ? `<span style="color:var(--ok);font-weight:600">✓ ${esc(String(x.done.at).slice(11, 16))}</span><br><span class="sub">${esc(shortName(x.done.name || ''))}</span>` : (x.date < today() ? '<span style="color:var(--danger);font-weight:600">не отмечено</span>' : '<span style="color:var(--warn);font-weight:600">ждёт</span>');
+  return `<div class="row" data-act="${act || 'drinkOpen'}" data-id="${x.id}"><span class="dot" style="background:${esc(bar.color)}"></span><div class="main"><div class="t">${esc(bar.name)} · ${esc([x.time, x.fmt].filter(Boolean).join(' '))}</div><div class="s">${esc([x.grp, brief].filter(Boolean).join(' · '))}</div></div><div class="r" style="font-size:13px;line-height:1.3">${right}</div></div>`;
+}
+/** Найти отдачу в сохранённых данных. */
+function findDrink(id) {
+  const lists = [S.boot && S.boot.month && S.boot.month.drinks, S.boot && S.boot.week && S.boot.week.drinks, S.curWeek && S.curWeek.drinks, S.drinks && S.drinks.items];
+  Object.keys(mem).forEach(k => { const v = mem[k] && mem[k].d; if (v && (k.startsWith('week_get:') || k.startsWith('my_month:'))) lists.push(v.drinks); });
+  for (const l of lists) { const x = (l || []).find(d => d.id === id); if (x) return x; }
+  return null;
+}
+/** Отметка «Отдал» — сразу во всех сохранённых неделях и месяцах. */
+function patchDrink(id, done) {
+  const upd = list => (list || []).forEach(x => { if (x.id === id) x.done = done ? Object.assign({}, done) : null; });
+  Object.keys(mem).forEach(k => {
+    const v = mem[k] && mem[k].d; if (!v) return;
+    if (k.startsWith('week_get:') || k.startsWith('my_month:')) { upd(v.drinks); cacheSet(k, v, true); }
+  });
+  [S.boot.month, S.boot.week, S.curWeek].forEach(o => { if (o) upd(o.drinks); });
+  if (S.drinks) upd(S.drinks.items);
+  cacheSet('boot', S.boot, true);
+}
+function refreshDsp(id) {
+  const x = findDrink(id);
+  document.querySelectorAll(`[data-dsp="${id}"]`).forEach(el => { if (x) el.outerHTML = dspHtml(x, { undo: true, bar: !!el.querySelector('.dot') }); });
+}
+
+/* ---------- куда в табель (то же правило, что на сервере) ---------- */
+function tabelTargetOf(p, g) {
+  if (g && g.t) { const t = g.t.split('|'); return t[0] + (t[1] ? ' «' + t[1] + '»' : ''); }
+  const map = (p && p.tabel) || {};
+  if (map.def) { const t = String(map.def).split('|'); return t[0] + ' «' + (t[1] || p.position || '') + '»'; }
+  const pm = ((S.int && S.int.tabel.pos_map) || []).find(x => x.pos && x.sheet && String(x.pos).toLowerCase().replace(/ё/g, 'е') === String((p && p.position) || '').toLowerCase().replace(/ё/g, 'е'));
+  if (pm) return pm.sheet + ' «' + (pm.tpos || pm.pos) + '»';
+  const b = g && barById(g.b);
+  if (b && b.tabel_sheet) return b.tabel_sheet + ' «' + (b.tabel_pos || 'Бармен') + '»';
+  return b ? b.name + ' — лист табеля не указан' : '—';
+}
+
+/* ======================= 1.5: ШТОРКА ФАКТА (перенести, разделить, ВЫХ/Б/НН/ОТ) ======================= */
+/** o: { tg, d, fact, marks, plan, prop } */
+function feOpen(o) {
+  const p = staffById(o.tg) || (S.staffAll || []).find(x => x.tg_id === o.tg) || {};
+  let segs;
+  if (o.fact && !o.fact.code) segs = o.fact.segs.map(g => Object.assign({}, g));
+  else if (o.prop && o.prop.segs && o.prop.segs.length) segs = o.prop.segs.map(g => Object.assign({}, g));
+  else segs = (o.plan || []).map(x => ({ b: x.bar_id, s: x.start, e: x.end }));
+  if (!segs.length) { const b = barById(p.main_bar) || bars().find(x => x.active && x.kind !== 'event') || bars()[0] || {}; const t = firstTpl(b) || { start: '09:00', end: '21:00' }; segs = [{ b: b.id, s: t.start, e: t.end }]; }
+  S.fe = { tg: o.tg, d: o.d, code: o.fact ? o.fact.code : '', segs, o, p };
+  openSheet(`<div id="feform">${feHtml()}</div>`);
+}
+function feHtml() {
+  const f = S.fe, o = f.o, p = f.p;
+  const mk = (o.marks || []).map(m => 'метка ' + esc(barName(m.in_bar || m.out_bar)) + ' ' + (m.in_at ? m.in_at.slice(11, 16) : '—') + ' → ' + (m.out_at ? m.out_at.slice(11, 16) : '—')).join(', ');
+  const pl = (o.plan || []).map(x => esc(barName(x.bar_id)) + ' ' + x.start + '–' + x.end).join(', ');
+  let h = `<h2>${esc(p.name || '')} · ${fmtDay(f.d)}</h2><div class="sub">${mk ? 'отметки: ' + mk : 'отметок нет'} · по графику ${pl || 'выходной'}</div>`;
+  h += `<div class="sub" style="margin:12px 2px 6px">Это не смена</div><div class="chips" style="margin-bottom:6px">${['ВЫХ', 'Б', 'НН', 'ОТ'].map(c => `<button class="chip pick${f.code === c ? ' on' : ''}" data-act="feCode" data-c="${c}">${FACT_NAME[c]}</button>`).join('')}</div>`;
+  if (!f.code) {
+    h += `<div class="sub" style="margin:8px 2px 6px">Куда записать время</div>`;
+    const opts = g => bars().filter(b => b.active || b.id === g.b).map(b => `<option value="${b.id}" ${b.id === g.b ? 'selected' : ''}>${esc(b.name)}</option>`).join('');
+    f.segs.forEach((g, i) => {
+      h += `<div class="ferow"><input type="time" value="${g.s}" data-input="feTime" data-i="${i}" data-k="s"><span class="sub">–</span><input type="time" value="${g.e}" data-input="feTime" data-i="${i}" data-k="e"><select data-input="feBar" data-i="${i}" style="color:${esc((barById(g.b) || {}).color || 'inherit')}">${opts(g)}</select>${f.segs.length > 1 ? `<button class="x3" data-act="feDel" data-i="${i}" aria-label="Убрать">✕</button>` : ''}</div>`;
+    });
+    if (f.segs.length < 4) h += `<div class="addl" data-act="feAdd">+ Разделить ещё</div>`;
+    h += `<div id="fecalc">${feCalcHtml()}</div>`;
+  } else {
+    h += `<div class="note info small">В табель: «${f.code === 'ВЫХ' ? 'В' : esc(f.code)}» на основном листе, на других его листах — «В».${f.code === 'ВЫХ' ? '' : ' В «Бармены» — «' + FACT_NAME[f.code] + '».'}</div>`;
+  }
+  h += `<div class="btns">${o.fact ? '<button class="btn danger" data-act="feUnset">Снять факт</button>' : '<button class="btn" data-act="closeSheet">Отмена</button>'}<button class="btn primary" data-act="feSave">Утвердить</button></div>`;
+  return h;
+}
+function feCalcHtml() {
+  const f = S.fe, fp = factParts(f.segs);
+  if (!fp.dur) return '<div class="note bad small">Укажите время</div>';
+  let h = '<div class="calc"><div class="sub" style="margin-bottom:4px">В табель</div>';
+  fp.parts.forEach(x => { if (x.dur) h += `<div class="r"><span>${esc(tabelTargetOf(f.p, x.g))}</span><b>Я · ${fmtH(x.day / 60)} дн.${x.night ? ' + ' + fmtH(x.night / 60) + ' ноч.' : ''}</b></div>`; });
+  h += '<div class="r"><span>Другие его листы</span><b>В</b></div>';
+  if (fp.brk) h += `<div class="r"><span>Перерыв ${fmtBrk(fp.brk)}</span><b>${fp.parts.filter(x => x.dur).length > 1 ? 'из большей части' : 'вычтен'}</b></div>`;
+  h += `<div class="tot"><span>${fmtH(fp.paid / 60)} ч к оплате</span><span class="sub" style="font-weight:400">длительность — вниз до ${roundStep()} мин</span></div></div>`;
+  return h;
+}
+function feRefresh(calcOnly) {
+  if (!S.fe) return;
+  if (calcOnly) { const c = document.getElementById('fecalc'); if (c) c.innerHTML = feCalcHtml(); return; }
+  const f = document.getElementById('feform'); if (f) f.innerHTML = feHtml();
+}
+/** После утверждения: факт — в неделях, в «Отметках» и в редакторе графика. */
+function patchFact(tg, d, fact) {
+  const upd = list => { const rest = (list || []).filter(x => !(x.tg_id === tg && x.date === d)); if (fact) rest.push(fact); return rest; };
+  if (S.builder && S.builder.week === monday(d)) S.builder.facts = upd(S.builder.facts);
+  Object.keys(mem).forEach(k => { const v = mem[k] && mem[k].d; if (v && k.startsWith('week_get:') && v.week === monday(d) && v.facts) { v.facts = upd(v.facts); cacheSet(k, v, true); } });
+  if (S.marks) S.marks.days.forEach(day => { if (day.date !== d) return; day.items.forEach(it => { if (it.tg_id === tg) { it.fact = fact; it.st = fact ? 'done' : (it.marks.length ? (it.prop ? 'ok' : 'bad') : 'nomark'); } }); });
+  cacheDrop('my_month', 'disc_month', 'marks_list');
+}
+function afterNote(r) {
+  const bm = r && r._after && r._after.bm;
+  if (bm && bm.error) setTimeout(() => toast('В лист «Бармены» не выгрузилось: ' + bm.error), 2700);
+}
+
+/* ======================= 1.5: NFC — ОТМЕТКА ПРИХОДА И УХОДА ======================= */
+async function viewNfcMark() {
+  const n = S.nfc || {};
+  let h = `<div class="screen">${hdr('Отметка')}`;
+  if (n.error) return h + `<div class="note bad">${esc(n.error)}</div><button class="btn block" data-go="${homePath()}">На главную</button></div>`;
+  const st = n.state;
+  if (!st) return h + `<div class="note info">Поднесите телефон к NFC-метке на баре — приложение откроется само.</div><button class="btn block" data-go="${homePath()}">На главную</button></div>`;
+  const col = esc(st.bar.color || 'var(--btn)');
+  const plan = (st.plan || []).map(p => (barById(p.bar_id) ? barName(p.bar_id) + ' ' : '') + p.start + ' – ' + p.end).join(', ');
+  if (st.test) {
+    return h + `<div class="tcard nfcc" style="--c:${col}"><div class="lb">Метка · ${esc(st.bar.name)}</div><div class="nfct">${esc(st.now)}</div><div class="sub">✓ метка работает</div></div>
+      <div class="note info">Бар-менеджер не отмечается — так вы проверяете метку. Сотрудник на этом месте увидит кнопку «Начать смену».</div><button class="btn block" data-go="/admin/nfc">К меткам</button></div>`;
+  }
+  if (n.done) {
+    return h + `<div class="tcard nfcc" style="--c:${col}"><div class="lb">Метка · ${esc(st.bar.name)}</div><div class="nfct">${esc(n.done.at)}</div><div class="sub">${n.done.kind === 'in' ? '✓ Смена начата' : '✓ Смена закончена'}${n.done.kind === 'out' && n.done.mins ? ' · на смене ' + minText(n.done.mins) : ''}</div></div>
+      <div class="foot" style="margin:10px 8px 14px;text-align:center">Время — с сервера, не с телефона. ${n.done.kind === 'in' ? 'Уходя, поднесите телефон к метке ещё раз.' : 'Хорошего отдыха!'}</div><button class="btn block" data-act="nfcHome">На главную</button></div>`;
+  }
+  if (!st.fresh) h += '<div class="note warn">Поднесите телефон к метке ещё раз — эта отметка открыта давно.</div>';
+  if (st.open) {
+    h += `<div class="tcard nfcc" style="--c:${col}"><div class="lb">Метка · ${esc(st.bar.name)} · смена с ${esc(st.open.at)}</div><div class="nfct">${esc(st.now)}</div><div class="sub">на смене ${minText(st.open.mins)}</div>
+      <button class="btn block nfcb out" data-act="nfcMark" data-k="out" ${st.fresh ? '' : 'disabled'}>Закончить смену</button></div>`;
+  } else {
+    h += `<div class="tcard nfcc" style="--c:${col}"><div class="lb">Метка · ${esc(st.bar.name)}</div><div class="nfct">${esc(st.now)}</div><div class="sub">${plan ? 'по графику ' + esc(plan) : 'сегодня по графику смены нет'}</div>
+      <button class="btn block primary nfcb" data-act="nfcMark" data-k="in" ${st.fresh ? '' : 'disabled'}>Начать смену</button></div>`;
+    if ((st.done || []).length) h += `<div class="sub" style="text-align:center;margin-bottom:10px">Сегодня уже: ${st.done.map(x => x.in + '–' + x.out).join(', ')}</div>`;
+  }
+  h += `<div class="foot" style="margin:10px 8px 14px">Время берётся с сервера, а не с телефона.${st.any ? ' Вы отмечаетесь у любой метки — смена пишется на вашу должность, а не на бар метки.' : ''}</div>`;
+  return h + `<button class="btn block" data-act="nfcHome">На главную</button></div>`;
+}
+const minText = m => { m = Math.max(0, Math.round(m || 0)); return (Math.floor(m / 60) ? Math.floor(m / 60) + ' ч ' : '') + (m % 60) + ' мин'; };
+
+/* ======================= 1.5: УПРАВЛЕНИЕ → ОТДАЧА НАПИТКОВ ======================= */
+async function loadInt(force) { S.int = await getData('int_get', {}, { ttl: 15000, force }); return S.int; }
+const fmtAt = s => { if (!s) return ''; const d = s.slice(0, 10), t = s.slice(11, 16); return (d === today() ? 'сегодня' : d === addDays(today(), -1) ? 'вчера' : fmtDM(d)) + ' в ' + t; };
+/** Карточка подключения таблицы: ссылка и лист. */
+function srcCard(kind, title, src, sheet, hint) {
+  return `<div class="card"><h3>Таблица «${esc(title)}»</h3><div class="sub">${hint}</div>
+    <input id="src_${kind}" placeholder="Ссылка на Google-таблицу" value="${src ? 'https://docs.google.com/spreadsheets/d/' + esc(src) + '/edit' : ''}" style="margin-top:8px">
+    <input id="sh_${kind}" placeholder="Лист" value="${esc(sheet || '')}" style="margin-top:6px">
+    <div class="sub" style="margin-top:6px">Откройте доступ на редактирование для <b>${esc((S.int && S.int.owner) || 'владельца скрипта')}</b> (кнопка «Настройки доступа» в таблице).</div>
+    <div class="btns"><button class="btn primary" data-act="srcSave" data-k="${kind}">Сохранить</button></div></div>`;
+}
+async function viewDrinks() {
+  const [it, list] = await Promise.all([loadInt(), getData('drinks_list', {}, { ttl: 10000 })]);
+  S.drinks = list;
+  let h = `<div class="screen">${hdr('Отдача напитков')}`;
+  if (!it.drinks.src) {
+    return h + `<div class="sub" style="margin:-6px 6px 10px">Вы заполняете таблицу «Напитки» как сейчас, а в приложение она попадает по кнопке «Загрузить» — сначала видно, что изменилось.</div>` +
+      srcCard('drinks', 'Напитки', '', it.drinks.sheet || 'Напитки', 'Вставьте ссылку на таблицу с отдачей напитков.') + '</div>';
+  }
+  h += `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><div style="font-weight:600">Таблица «${esc(it.drinks.sheet)}»</div><div class="sub">${it.drinks.loaded ? 'загружено ' + fmtAt(it.drinks.loaded) : 'ещё не загружали'}</div></div><button class="btn small primary" data-act="drinksLoad">Загрузить</button></div></div>`;
+  const items = list.items || [];
+  const days = [...new Set(items.map(x => x.date))].sort();
+  if (!items.length) h += `<div class="card empty">На ближайшие две недели отдач нет. Нажмите «Загрузить», когда заполните таблицу.</div>`;
+  days.forEach(d => {
+    const rel = d === today() ? 'Сегодня, ' : d === addDays(today(), 1) ? 'Завтра, ' : d === addDays(today(), -1) ? 'Вчера, ' : WD[dow(d)] + ', ';
+    h += `<div class="sec">${rel}${fmtLong(d)}</div><div class="list">${items.filter(x => x.date === d).map(x => dspRow(x)).join('')}</div>`;
+  });
+  h += `<div class="list" style="margin-top:14px"><div class="row" data-act="srcEdit" data-k="drinks"><div class="main"><div class="t">Ссылка на таблицу</div><div class="s">лист «${esc(it.drinks.sheet)}»</div></div><span class="chev">›</span></div></div>
+    <div class="foot">«Отдаёт» из таблицы сопоставляется с баром по названию; «Изба/Рум» — как «Изба». Другие названия задаются в «Бары и смены». Сотрудники видят отдачу своего бара на главной и получают сообщение с кнопкой «Отдал», если включили это в «Мои настройки».</div>`;
+  return h + '</div>';
+}
+function drinksPreviewSheet(pv) {
+  const tag = { add: ['ok', 'новое'], chg: ['warn', 'изм.'], del: ['bad', 'убрано'] };
+  let h = `<h2>Что изменилось в таблице</h2><div class="sub" style="margin-bottom:10px">Пока вы не нажмёте «Применить», в приложении всё по-старому</div>`;
+  if (!pv.changes.length) h += `<div class="note ok">Изменений на сегодня и вперёд нет${pv.past ? ' · за прошедшие дни: ' + pv.past + ' (без уведомлений)' : ''}</div>`;
+  else {
+    h += '<div class="list" style="background:var(--bg);margin:0">';
+    pv.changes.forEach(x => {
+      const when = x.date2 && x.date2 !== x.date ? rangeLabel(x.date, x.date2) + ' · каждый день' : fmtDM(x.date);
+      const items = x.items || [];
+      const det = x.type === 'chg' ? x.lines.join(' · ') : items.map(i => i.n + (i.q ? ' — ' + i.q : '')).join(' · ');
+      const txt = x.type !== 'del' && items.some(i => !i.q) ? '<span class="chip info" style="padding:1px 7px;font-size:11px;margin-left:4px">без количества — как есть</span>' : '';
+      h += `<div class="row static" style="align-items:flex-start"><span class="chip ${tag[x.type][0]}" style="padding:2px 8px;font-size:12px;margin-top:2px">${tag[x.type][1]}</span><div class="main"><div class="t" style="white-space:normal">${esc(when)} · ${esc(x.bar)} · ${esc([x.time, x.fmt].filter(Boolean).join(' '))}${x.done ? ' <span class="sub">(уже отдано)</span>' : ''}</div><div class="s" style="white-space:normal">${esc([x.grp, det].filter(Boolean).join(' · '))}${txt}</div></div></div>`;
+    });
+    h += '</div>';
+  }
+  const mp = Object.keys(pv.mapped || {});
+  if (mp.length) h += `<div class="sub" style="margin:10px 2px 0">${mp.map(k => '«Отдаёт: ' + esc(k) + '» понял как ' + esc(pv.mapped[k])).join('; ')}.</div>`;
+  if ((pv.unknown || []).length) h += `<div class="note warn small">Нет такого бара: ${pv.unknown.map(esc).join(', ')} — отдача загрузится без бара (сотрудники её не увидят). Добавьте это название бару в «Бары и смены».</div>`;
+  if ((pv.bad || []).length) h += `<div class="note bad small">Не понял дату в строках: ${pv.bad.map(b => b.row + (b.raw ? ' («' + esc(b.raw) + '»)' : '')).join(', ')}</div>`;
+  if (pv.past && pv.changes.length) h += `<div class="sub" style="margin:8px 2px 0">За прошедшие дни: ${pv.past} — загрузятся без уведомлений.</div>`;
+  h += `<div class="btns"><button class="btn" data-act="closeSheet">Отмена</button><button class="btn primary" data-act="drinksApply" data-h="${esc(pv.hash)}">${pv.changes.length ? 'Применить и уведомить' : 'Применить'}</button></div>`;
+  openSheet(h);
+}
+
+/* ======================= 1.5: УПРАВЛЕНИЕ → ТАБЛИЦА «БАРМЕНЫ» ======================= */
+async function viewBm() {
+  const it = await loadInt();
+  let h = `<div class="screen">${hdr('Таблица «Бармены»')}<div class="sub" style="margin:-6px 6px 8px">Главный график — в приложении. Лист «Бармены» обновляется сам — как копия для всех, кто привык к таблице.</div>`;
+  if (!it.bm.src) return h + srcCard('bm', 'Бармены', '', it.bm.sheet || 'Бармены', 'Вставьте ссылку на таблицу, где лист «Бармены».') + '</div>';
+  let chk = null, err = '';
+  try { chk = S.bmChk = await getData('bm_check', {}, { ttl: 30000 }); } catch (e) { err = e.message; }
+  const last = it.bm.last;
+  const lastTxt = !last ? 'ещё не выгружали' : last.error ? 'ошибка: ' + last.error : (last.note ? last.note : (last.from ? rangeLabel(last.from, last.to) + ' · ' + plural(last.cells || 0, 'клетка', 'клетки', 'клеток') : ''));
+  h += `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="min-width:0"><div style="font-weight:600">${last && !last.error ? '<span class="chip ok" style="padding:1px 7px;margin-right:6px">✓</span>Выгружено ' + esc(fmtAt(last.at)) : last && last.error ? '<span class="chip bad" style="padding:1px 7px;margin-right:6px">!</span>Не выгрузилось' : 'Выгрузки ещё не было'}</div><div class="sub" style="margin-top:4px">${esc(lastTxt)}</div></div><button class="btn small" data-act="bmExport">Выгрузить</button></div></div>`;
+  if (err) h += `<div class="note bad">${esc(err)}</div>`;
+  const tg = (k, t, v) => `<div class="it"><span>${t}</span><label class="switch green"><input type="checkbox" data-input="intChk" data-k="${k}" ${v ? 'checked' : ''}><span></span></label></div>`;
+  h += `<div class="sec">Когда выгружать</div><div class="grp">${tg('bm_on_publish', 'При публикации и правке недели', it.bm.on_publish)}${tg('bm_on_swap', 'При подменах', it.bm.on_swap)}${tg('bm_on_fact', 'Факт за прошедшие дни', it.bm.on_fact)}</div>`;
+  if (chk) {
+    const c = chk.colors, row = (key, col, name, src) => `<div class="it" data-act="bmColor" data-k="${key}"><span style="display:flex;align-items:center;gap:8px;min-width:0"><i class="sw" style="width:16px;height:16px;border-radius:4px;background:${esc(col || '#ffffff')};box-shadow:inset 0 0 0 1px var(--sep)"></i>${esc(name)}</span><span class="v b">${col ? esc(col.toUpperCase()) : 'не найден'}${src === 'own' ? ' · свой' : ''} ›</span></div>`;
+    h += `<div class="sec">Цвет в таблице</div><div class="grp">`;
+    bars().filter(b => b.kind !== 'event').forEach(b => { h += row(b.id, c.bar[b.id], b.name, c.src[b.id]); });
+    h += row('km', c.km, 'Кальянный мастер', c.src.km) + row('resp', c.resp, 'Ответственный (вы, старший)', c.src.resp);
+    h += `<div class="it"><span>Мероприятие / банкет</span><span class="v">текст «Банкетка»</span></div></div>`;
+    h += `<div class="foot">Цвета взяты из вашей расшифровки (строки под сотрудниками).${c.src.km === 'cells' ? ' У кальянных мастеров в клетках другой оттенок, чем в расшифровке, — поставил тот, что в клетках.' : ''}</div>`;
+    h += `<div class="sec">Сотрудники</div><div class="grp"><div class="it"><span>Нашёл по «Фамилия Имя»</span><span class="v">${chk.matched} из ${chk.matched + chk.missing.length}</span></div>`;
+    chk.missing.forEach(m => { h += `<div class="it" data-act="bmPick" data-id="${m.tg_id}"><span style="color:var(--danger)">${esc(m.name)} — ${m.many ? 'несколько строк' : 'нет в листе'}</span><span class="v b">выбрать строку ›</span></div>`; });
+    h += '</div>';
+  }
+  h += `<div class="foot">Пишем только в клетки дат опубликованных недель: время «08:30-23:30» с цветом бара, ВЫХ — без выделения (красным — только если на этот день было пожелание «не могу»), «Отпуск до 19.12 вкл» — одной клеткой, «Банкетка», «Больничный», «Неявка». Новые недели — сами добавляем столбцы с датами. Строки мероприятий, расшифровку и другие листы не трогаем.</div>`;
+  h += `<div class="list" style="margin-top:14px"><div class="row" data-act="srcEdit" data-k="bm"><div class="main"><div class="t">Ссылка на таблицу</div><div class="s">лист «${esc(it.bm.sheet)}»</div></div><span class="chev">›</span></div></div>`;
+  return h + '</div>';
+}
+
+/* ======================= 1.5: УПРАВЛЕНИЕ → ОТМЕТКИ ======================= */
+async function viewMarks() {
+  const [it, ml] = await Promise.all([loadInt(), getData('marks_list', {}, { ttl: 10000 })]);
+  S.marks = ml;
+  let h = `<div class="screen">${hdr('Отметки')}`;
+  h += `<div class="grp"><div class="it"><span>Утверждать автоматически</span><label class="switch green"><input type="checkbox" data-input="intChk" data-k="marks_auto" ${it.marks.auto ? 'checked' : ''}><span></span></label></div>
+    <div class="it"><span>Округление</span><select class="inl" data-input="intSel" data-k="marks_round">${[15, 30, 60].map(x => `<option value="${x}" ${it.marks.round === x ? 'selected' : ''}>длительность вниз до ${x} мин</option>`).join('')}</select></div></div>
+    <div class="foot" style="margin-bottom:6px">${it.marks.auto ? 'Включено: по уходу факт ставится сам, если день без замечаний. Спорные — всё равно здесь.' : 'Пока выключено — в табель уходит только то, что вы утвердили. Включите, когда доверите проверку приложению.'} Пример: пришёл 8:40, ушёл 18:20 — 9 ч 40 мин → 9 ч 30 мин → минус 1 ч = 8 ч 30 мин.</div>`;
+  if (!ml.first) h += `<div class="note info">Отметок по меткам ещё не было. Повесьте метки (Управление → Метки NFC) — здесь появятся приход и уход. А пока прошедшие дни можно утвердить по графику.</div>`;
+  const label = d => d === ml.today ? 'Сегодня' : d === addDays(ml.today, -1) ? 'Вчера, ' + WD[dow(d)].toLowerCase() + ' ' + fmtLong(d) : cap(WD_FULL[dow(d)]) + ', ' + fmtLong(d);
+  let okAll = 0, planAll = 0;
+  ml.days.forEach(day => {
+    const open = day.items.filter(i => i.st === 'open');
+    const marked = day.items.filter(i => i.marks.length && i.st !== 'open' && i.st !== 'done');
+    const nom = day.items.filter(i => i.st === 'nomark' && !i.vac);
+    const done = day.items.filter(i => i.st === 'done');
+    if (!open.length && !marked.length && !nom.length && !done.length) return;
+    if (day.date === ml.today && !open.length && !marked.length && !done.length) return;
+    h += `<div class="sec">${label(day.date)}${marked.length + nom.length ? ' · ждут ' + (marked.length + nom.length) : ''}</div>`;
+    if (open.length) h += `<div class="list">${open.map(i => markRow(day.date, i)).join('')}</div>`;
+    if (marked.length) { h += `<div class="list">${marked.map(i => markRow(day.date, i)).join('')}</div>`; okAll += marked.filter(i => i.st === 'ok').length; }
+    if (nom.length) {
+      planAll += nom.filter(i => i.prop).length;
+      h += `<div class="list"><h4>${ml.first && day.date >= ml.first ? 'Не отметились, хотя по графику смена' : 'Без меток — по графику'}</h4>${nom.map(i => markRow(day.date, i)).join('')}</div>`;
+    }
+    if (done.length) h += `<div class="list dim"><h4>Утверждено · ${done.length}</h4>${done.map(i => markRow(day.date, i)).join('')}</div>`;
+  });
+  if (!ml.days.length) h += `<div class="card empty">За две недели отметок и смен нет</div>`;
+  h += `<div class="sub" style="margin:8px 4px 0">Показаны последние 2 недели. Нажмите на строку — поправить время, перенести на другой бар или мероприятие, разделить день, поставить ВЫХ / больничный / неявку.</div>`;
+  if (okAll || planAll) {
+    h += `<div class="sticky"><div class="btns" style="margin:0">${okAll ? `<button class="btn primary" data-act="marksApproveAll">Утвердить без замечаний · ${okAll}</button>` : ''}${planAll ? `<button class="btn${okAll ? '' : ' primary'}" data-act="marksApprovePlan">По графику · ${planAll}</button>` : ''}</div></div>`;
+  }
+  return h + '</div>';
+}
+function markRow(d, i) {
+  const bar = barById((i.plan[0] || {}).bar_id) || barById((i.marks[0] || {}).in_bar) || { color: '#9a9aa0', name: '' };
+  const pos = /кальян|старш/i.test(i.position || '') ? i.position : bar.name;
+  const mk = i.marks.map(m => (m.in_at ? m.in_at.slice(11, 16) : '—') + ' → ' + (m.out_at ? m.out_at.slice(11, 16) : '—')).join(', ');
+  const hrs = h => fmtH(h.paid / 60) + ' ч: ' + fmtH(h.day / 60) + ' дн.' + (h.night ? ' + ' + fmtH(h.night / 60) + ' ноч.' : '');
+  let sub = '';
+  if (i.st === 'open') sub = 'на смене с ' + i.marks.filter(m => m.in_at && !m.out_at).map(m => m.in_at.slice(11, 16)).join(', ');
+  else if (i.marks.length) sub = 'отметки ' + mk + (i.prop ? '<br>к оплате ' + hrs(i.prop.h) : '');
+  else sub = 'по графику ' + i.plan.map(p => barName(p.bar_id) + ' ' + p.start + '–' + p.end).join(', ') + (i.prop ? ' · ' + fmtH(i.prop.h.paid / 60) + ' ч' : '');
+  if (i.st === 'done') {
+    const f = i.fact;
+    sub = f.code ? FACT_NAME[f.code] : f.segs.map(g => barName(g.b) + ' ' + g.s + '–' + g.e).join(', ') + (f.h ? ' · ' + fmtH(f.h.paid / 60) + ' ч' : '');
+    sub += ' · ' + ({ admin: 'утвердили', auto: 'автоматически', plan: 'по графику' }[f.by] || '');
+  }
+  const tags = (i.tags || []).map(t => `<span class="chip ${t.k === 'b' ? 'bad' : t.k === 'w' ? 'warn' : 'info'}" style="padding:1px 8px;font-size:12px;margin:5px 4px 0 0">${esc(t.t)}</span>`).join('');
+  const btn = i.st === 'ok' || i.st === 'warn' ? `<button class="btn small primary" data-act="markApprove" data-tg="${i.tg_id}" data-d="${d}">Утвердить</button>`
+    : i.st === 'bad' ? `<button class="btn small" data-act="markOpen" data-tg="${i.tg_id}" data-d="${d}">Указать</button>`
+    : i.st === 'nomark' ? `<button class="btn small" data-act="markOpen" data-tg="${i.tg_id}" data-d="${d}">Решить</button>`
+    : i.st === 'done' ? '<span class="chip ok" style="padding:2px 8px">✓</span>' : '';
+  return `<div class="row" data-act="markOpen" data-tg="${i.tg_id}" data-d="${d}" style="align-items:flex-start"><span class="dot" style="background:${esc(bar.color)};margin-top:6px"></span><div class="main"><div class="t">${esc(i.name)}${pos ? ' <span class="sub" style="white-space:nowrap">· ' + esc(pos) + '</span>' : ''}</div><div class="s" style="white-space:normal;line-height:1.35">${sub}</div>${tags ? `<div>${tags}</div>` : ''}</div>${btn}</div>`;
+}
+function markItem(tg, d) { const day = S.marks && S.marks.days.find(x => x.date === d); return day && day.items.find(i => i.tg_id === tg); }
+
+/* ======================= 1.5: УПРАВЛЕНИЕ → ТАБЕЛЬ ======================= */
+async function viewTabel() {
+  const it = await loadInt(), t = it.tabel;
+  let h = `<div class="screen">${hdr('Табель')}`;
+  if (!t.src) return h + srcCard('tabel', 'Табель', '', '', 'Один файл на все точки. Пишем только на листы ' + esc(t.sheets.join(', ')) + ' — в строки наших сотрудников.').replace(/<input id="sh_tabel"[^>]*>/, '') + '</div>';
+  const cur = today().slice(0, 7), mName = m => MON_NOM[Number(m.slice(5)) - 1];
+  const last = t.last;
+  h += `<div class="card"><div style="font-weight:600">Файл «Табель»</div><div class="sub">один на все точки · листы ${esc(t.sheets.join(', '))}</div></div>`;
+  h += '<div class="card">';
+  if (t.month) {
+    h += `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><div style="font-weight:600"><span class="chip ok" style="padding:1px 8px;margin-right:6px">идёт</span>${mName(t.month)}</div><div class="sub" style="margin-top:4px">каждый день в 7:00 за вчера${last && last.month === t.month ? ' · последнее — ' + esc(fmtAt(last.at)) + (last.cells ? ', записано ' + plural(last.cells, 'клетка', 'клетки', 'клеток') : '') : ''}</div></div><button class="btn small" data-act="tabelPause">Пауза</button></div>`;
+    if (last && last.month === t.month && (last.pending || last.bad || last.manual)) h += `<div class="sub" style="margin-top:8px">${[last.pending ? 'не утверждено дней: ' + last.pending : '', last.bad ? 'вопросов по людям: ' + last.bad : '', last.manual ? 'ваших правок не тронули: ' + last.manual : ''].filter(Boolean).join(' · ')}</div>`;
+  } else {
+    const next = t.done && t.done >= cur ? shiftMonth(t.done, 1) : cur;
+    h += `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><div style="font-weight:600"><span class="chip" style="padding:1px 8px;margin-right:6px;background:rgba(118,118,128,.16)">стоп</span>${t.done ? mName(t.done) + ' — закончен' : 'Не запущено'}</div><div class="sub" style="margin-top:4px">${t.done ? 'месяц закончился — не трогаем, пока не дадите добро' : 'запустите — табель будет заполняться каждый день'}</div></div><button class="btn small primary" data-act="tabelStart" data-m="${next}">Запустить ${mName(next).toLowerCase()}</button></div>`;
+  }
+  h += '</div>';
+  if (t.month) h += `<div class="note info" style="margin:0 0 10px">1 ${MON_GEN[Number(shiftMonth(t.month, 1).slice(5)) - 1]} заполнение остановится само. Когда дадут добро — нажмёте «Запустить», и табель дозаполнится с 1-го числа.</div>`;
+  h += `<div class="sec">Куда писать</div><div class="grp">`;
+  bars().filter(b => b.active || b.kind === 'event').forEach(b => {
+    h += `<div class="it" data-act="tabelBar" data-id="${b.id}"><span style="display:flex;align-items:center;gap:8px;min-width:0"><i class="sw" style="width:14px;height:14px;background:${esc(b.color)}"></i>${esc(b.kind === 'event' ? b.name + ' (мероприятия)' : b.name)}</span><span class="v b" style="text-align:right">${b.tabel_sheet ? esc(b.tabel_sheet) + '<br><span class="sub">«' + esc(b.tabel_pos || 'Бармен') + '»</span>' : '<span style="color:var(--danger)">выбрать лист ›</span>'}</span></div>`;
+  });
+  (t.pos_map || []).forEach((x, i) => {
+    h += `<div class="it" data-act="tabelPos" data-i="${i}"><span>${esc(x.pos)}</span><span class="v b" style="text-align:right">${x.sheet ? esc(x.sheet) + '<br><span class="sub">«' + esc(x.tpos || x.pos) + '»</span>' : '<span style="color:var(--danger)">выбрать лист ›</span>'}</span></div>`;
+  });
+  h += `</div><div class="foot">Сотрудник ищется на листе по «Фамилия Имя» и строке должности. ${esc((t.pos_map || []).map(x => x.pos).join(' и ') || 'Кальянный мастер и старший бармен')} пишутся на свой лист, где бы ни отметились. Для отдельного человека можно задать исключение в карточке сотрудника.</div>`;
+  h += `<div class="sec">Как считать</div><div class="grp"><div class="it"><span>Длительность</span><span class="v">вниз до ${it.marks.round} мин</span></div><div class="it"><span>Перерыв</span><span class="v">${fmtBrk(it.marks.brk)}, из дневных</span></div><div class="it"><span>Дневные / ночные</span><span class="v">06–22 / 22–06</span></div><div class="it"><span>Работал на другой точке</span><span class="v">там — «В»</span></div><div class="it"><span>Ваши правки в табеле</span><span class="v">не трогаем</span></div></div>`;
+  h += `<div class="btns" style="margin-top:12px"><button class="btn" data-act="tabelCheck">Проверить</button><button class="btn" data-act="tabelFillAsk">Заполнить за период</button></div>`;
+  h += `<div class="list" style="margin-top:14px"><div class="row" data-act="srcEdit" data-k="tabel"><div class="main"><div class="t">Ссылка на файл табеля</div><div class="s">новый месяц в новом файле — поменяйте ссылку перед «Запустить»</div></div><span class="chev">›</span></div></div>`;
+  return h + '</div>';
+}
+function tabelReportSheet(rep, period) {
+  let h = `<h2>${rep.dry ? 'Проверка' : 'Записано'}: ${rangeLabel(rep.from, rep.to)}</h2><div class="sub" style="margin-bottom:10px">${rep.dry ? 'Ничего не записано — только показываю, что будет' : 'Клеток изменено: ' + rep.cells}${rep.note ? ' · ' + esc(rep.note) : ''}</div>`;
+  const bad = Object.keys(rep.sheets || {}).filter(n => rep.sheets[n] !== 'ок');
+  if (bad.length) h += `<div class="note warn small">${bad.map(n => '«' + esc(n) + '»: ' + esc(rep.sheets[n])).join('; ')}</div>`;
+  h += '<div class="list" style="background:var(--bg);margin:0">';
+  (rep.emps || []).forEach(e => {
+    const tag = e.st === 'ok' ? ['ok', '✓'] : e.st === 'ask' ? ['warn', '?'] : ['bad', '✗'];
+    let det = e.none ? 'не нашёл в табеле ни на одном листе — проверьте «Фамилия Имя»' : e.used.join(' · ') || 'дни без смен — «В»';
+    let acts = '';
+    e.ask.forEach(a => { det += `<br>на «${esc(a.sheet)}» найден с должностью «${esc(a.found.join('», «'))}», а нужна «${esc(a.need)}» — ${a.dates.length > 1 ? a.dates.length + ' дн.' : fmtDM(a.dates[0])}`; acts += `<button class="btn small" data-act="tabelAccept" data-tg="${e.tg_id}" data-sh="${esc(a.sheet)}" data-need="${esc(a.need)}" data-use="${esc(a.found[0])}" style="margin-top:6px">Писать в «${esc(a.found[0])}»</button>`; });
+    e.miss.forEach(m => { det += `<br>нет на «${esc(m.sheet || '?')}»${m.need ? ' с должностью «' + esc(m.need) + '»' : ''}, а ${m.dates.map(fmtDM).join(', ')} ${m.code ? '«' + esc(m.code) + '»' : 'он там работал'} — добавьте строку в табель, сами не создаём`; });
+    e.nobar.forEach(m => { det += `<br>у бара «${esc(m.bar)}» не указан лист табеля`; });
+    if (e.pending.length) det += `<br><span class="sub">ждут утверждения: ${e.pending.map(p => fmtDM(p.d)).join(', ')}</span>`;
+    if (e.manual.length) det += `<br><span class="sub">исправлено вручную — не трогаем: ${e.manual.map(p => fmtDM(p.d) + ' ' + p.sheet).join(', ')}</span>`;
+    h += `<div class="row static" style="align-items:flex-start"><span class="chip ${tag[0]}" style="padding:2px 8px;margin-top:2px">${tag[1]}</span><div class="main"><div class="t">${esc(e.name)}</div><div class="s" style="white-space:normal;line-height:1.35">${det}</div>${acts}</div></div>`;
+  });
+  h += '</div>';
+  if (rep.example) {
+    const ex = rep.example;
+    h += `<div class="sub" style="margin:12px 2px 4px">Пример: ${esc(ex.name)}, ${fmtDM(ex.date)} — ${esc(ex.label)}</div><div style="display:flex;gap:10px;overflow-x:auto">`;
+    ex.blocks.forEach(b => {
+      h += `<div><div class="sub" style="font-size:11px">лист «${esc(b.sheet)}»</div><table class="tbl"><tr><td class="l">${esc(b.name)}</td><td class="hl">${esc(fmtCell(b.vals[0]))}</td></tr><tr><td class="l">${esc(b.pat || '')}</td><td class="${b.vals[1] !== '' ? 'hl' : ''}">${esc(fmtCell(b.vals[1]))}</td></tr><tr><td class="l">${esc(b.pos)}</td><td class="${b.vals[2] !== '' ? 'hl' : ''}">${esc(fmtCell(b.vals[2]))}</td></tr><tr><td class="l"></td><td class="${b.vals[3] !== '' ? 'hl' : ''}">${esc(fmtCell(b.vals[3]))}</td></tr></table></div>`;
+    });
+    h += '</div>';
+  }
+  h += `<div class="btns"><button class="btn" data-act="closeSheet">Закрыть</button>${rep.dry ? `<button class="btn primary" data-act="tabelFill" data-f="${period.from}" data-t="${period.to}">Записать</button>` : ''}</div>`;
+  openSheet(h);
+}
+const fmtCell = v => typeof v === 'number' ? String(v).replace('.', ',') : String(v == null ? '' : v);
+
+/* ======================= 1.5: УПРАВЛЕНИЕ → МЕТКИ NFC ======================= */
+async function viewNfc() {
+  const [r] = await Promise.all([getData('nfc_links', {}, { ttl: 15000 })]);
+  let h = `<div class="screen">${hdr('Метки NFC')}<div class="sub" style="margin:-6px 6px 10px">Одна метка на бар. Сотрудник подносит телефон — открывается приложение с кнопками «Начать смену» / «Закончить смену». Кальянные мастера и старший бармен отмечаются у любой метки.</div>`;
+  if (!r.user) h += `<div class="note warn">Имя бота ещё не известно — закройте и откройте приложение, ссылки появятся.</div>`;
+  h += '<div class="list">';
+  r.bars.forEach(b => {
+    h += `<div class="row static" style="align-items:flex-start"><span class="dot" style="background:${esc(b.color)};margin-top:6px"></span><div class="main"><div class="t">${esc(b.name)}${b.kind === 'event' ? ' <span class="sub">· мероприятия</span>' : ''}</div><div class="s" style="white-space:normal;word-break:break-all;font-family:ui-monospace,Menlo,monospace;font-size:12px">${esc(b.link || '—')}</div>
+      <div class="btns" style="margin-top:6px">${b.link ? `<button class="btn small" data-act="nfcCopy" data-l="${esc(b.link)}">Скопировать</button>` : ''}<button class="btn small danger" data-act="nfcRegen" data-id="${b.id}">Новая ссылка</button></div></div></div>`;
+  });
+  h += `</div><div class="card"><h3>Как записать метку</h3><ol class="steps small"><li>Купите NFC-метки NTAG213/215 (на металл — с пометкой «on-metal» / антиметалл).</li><li>Установите «NFC Tools» (iPhone и Android) → «Записать» → «Добавить запись» → «Ссылка/URL».</li><li>Вставьте ссылку бара, нажмите «Записать» и поднесите метку к телефону.</li><li>Проверьте: поднесите свой телефон — откроется приложение и покажет «Метка работает».</li></ol>
+    <div class="sub" style="margin-top:6px">Один раз в @BotFather: /mybots → ваш бот → Bot Settings → Configure Mini App → Enable Mini App и укажите адрес приложения. Без этого ссылка откроет чат с ботом, а не приложение.</div>
+    <div class="sub" style="margin-top:6px">«Новая ссылка» — если ссылку переслали или метку потеряли: старая перестанет работать, метку нужно записать заново.</div></div>`;
+  if (DEMO) h += `<button class="btn block" data-act="nfcDemo">Как это выглядит у сотрудника</button>`;
+  return h + '</div>';
+}
+
+/* ======================= 1.5: УПРАВЛЕНИЕ → ДИСЦИПЛИНА ======================= */
+async function viewDisc() {
+  S.discMonth = S.discMonth || today().slice(0, 7);
+  const r = S.disc = await getData('disc_month', { month: S.discMonth }, { ttl: 15000 });
+  const [y, m] = S.discMonth.split('-').map(Number);
+  let h = `<div class="screen">${hdr('Дисциплина')}<div class="weeknav"><button data-act="discNav" data-n="-1">‹</button><div class="lbl">${MON_NOM[m - 1]}${y !== dParts(today()).y ? ' ' + y : ''}</div><button data-act="discNav" data-n="1">›</button></div>`;
+  if (!r.first) h += `<div class="note info">Появится, когда сотрудники начнут отмечаться по меткам. Пока считаются только неявки и переработка по факту.</div>`;
+  const t = { late: 0, lateMin: 0, noout: 0, nn: 0, overMin: 0 };   // считаем здесь — «уважительные» меняются без перезагрузки
+  r.people.forEach(p => p.cases.forEach(c => { if (c.ex) return; if (c.k === 'late') { t.late++; t.lateMin += c.min; } else if (c.k === 'over') t.overMin += c.min; else if (t[c.k] !== undefined) t[c.k]++; }));
+  h += `<div class="tiles"><div><b>${t.late}</b><span>${plural(t.late, 'опоздание', 'опоздания', 'опозданий').replace(/^\d+ /, '')}${t.lateMin ? ' · ' + minText(t.lateMin) : ''}</span></div><div><b>${t.noout}</b><span>без отметки ухода</span></div><div><b>${t.nn}</b><span>${plural(t.nn, 'неявка', 'неявки', 'неявок').replace(/^\d+ /, '')}</span></div><div><b>${t.overMin ? fmtH(t.overMin / 60) + ' ч' : '0'}</b><span>переработка</span></div></div>`;
+  const people = r.people.map(p => {
+    const c = p.cases.filter(x => !x.ex), cnt = k => c.filter(x => x.k === k), mins = k => cnt(k).reduce((a, x) => a + x.min, 0);
+    const parts = [];
+    if (cnt('late').length) parts.push('опозданий ' + cnt('late').length + ' · ' + minText(mins('late')));
+    if (cnt('early').length) parts.push('ранний уход ' + cnt('early').length);
+    if (cnt('noout').length) parts.push('без ухода ' + cnt('noout').length);
+    if (cnt('noin').length) parts.push('без прихода ' + cnt('noin').length);
+    if (cnt('nomark').length) parts.push('без отметки ' + cnt('nomark').length);
+    if (cnt('nn').length) parts.push('неявка ' + cnt('nn').length);
+    if (cnt('over').length) parts.push('переработка ' + minText(mins('over')));
+    return { p, c, parts, score: cnt('late').length * 2 + cnt('nn').length * 5 + cnt('noout').length + cnt('nomark').length + cnt('early').length };
+  }).sort((a, b) => b.score - a.score);
+  const maxLate = Math.max(0, ...people.map(x => x.c.filter(c => c.k === 'late').length));
+  h += '<div class="list">';
+  people.forEach(x => {
+    const tags = [];
+    if (maxLate >= 2 && x.c.filter(c => c.k === 'late').length === maxLate) tags.push(['warn', 'чаще всех опаздывает']);
+    x.c.filter(c => c.k === 'nn').forEach(c => tags.push(['bad', 'неявка ' + fmtDM(c.d)]));
+    if (!x.parts.length) tags.push(['ok', '✓']);
+    h += `<div class="row" data-act="discPerson" data-id="${x.p.tg_id}"><div class="main"><div class="t">${esc(x.p.name)}</div><div class="s">${x.parts.length ? x.parts.join(' · ') : 'без замечаний'}</div>${tags.length ? `<div>${tags.map(t => `<span class="chip ${t[0]}" style="padding:1px 8px;font-size:12px;margin:5px 4px 0 0">${esc(t[1])}</span>`).join('')}</div>` : ''}</div><span class="chev">›</span></div>`;
+  });
+  if (!people.length) h += '<div class="row static"><div class="main s">Сотрудников нет</div></div>';
+  const st = r.settings;
+  h += `</div><div class="sec">Сообщать мне в Telegram</div><div class="grp">
+    <div class="it"><span>Нет отметки через <select class="inl" style="max-width:none" data-input="intSel" data-k="disc_alert_min">${[10, 15, 20, 30, 45, 60].map(x => `<option value="${x}" ${st.alert_min === x ? 'selected' : ''}>${x} мин</option>`).join('')}</select> после начала</span><label class="switch green"><input type="checkbox" data-input="intChk" data-k="disc_alert" ${st.alert ? 'checked' : ''}><span></span></label></div>
+    <div class="it"><span>Сводка за неделю по понедельникам</span><label class="switch green"><input type="checkbox" data-input="intChk" data-k="disc_weekly" ${st.weekly ? 'checked' : ''}><span></span></label></div>
+    <div class="it"><span>Опоздание — позже начала больше чем на</span><select class="inl" data-input="intSel" data-k="disc_grace">${[0, 5, 10, 15].map(x => `<option value="${x}" ${st.grace === x ? 'selected' : ''}>${x} мин</option>`).join('')}</select></div></div>
+    <div class="foot">Внутри сотрудника — список случаев; любой можно отметить «уважительная», тогда он не считается. Сотрудники эту страницу не видят.</div></div>`;
+  return h;
+}
+const DISC_K = { late: 'опоздание', early: 'ранний уход', noout: 'нет отметки ухода', noin: 'нет отметки прихода', nomark: 'нет отметки', nn: 'неявка', over: 'переработка' };
+function discPersonSheet(id) {
+  const p = S.disc && S.disc.people.find(x => x.tg_id === id); if (!p) return;
+  let h = `<h2>${esc(p.name)}</h2><div class="sub">${MON_NOM[Number(S.discMonth.slice(5)) - 1].toLowerCase()} · случаев: ${p.cases.length}</div>`;
+  if (!p.cases.length) h += '<div class="note ok">Без замечаний 👍</div>';
+  else h += `<div class="list" style="background:var(--bg);margin:10px 0 0">${p.cases.map(c => `<div class="toggle" style="padding:10px 12px"><div style="flex:1;min-width:0"><div${c.ex ? ' style="text-decoration:line-through;color:var(--hint)"' : ''}>${fmtDay(c.d)} · ${esc(c.t || DISC_K[c.k])}</div><div class="sub">${c.ex ? 'уважительная — не считается' : ''}</div></div><label class="chk" style="border:0;padding:0;font-size:13px;color:var(--hint)"><input type="checkbox" data-input="discEx" data-id="${id}" data-d="${c.d}" data-k="${c.k}" ${c.ex ? 'checked' : ''}>уважит.</label></div>`).join('')}</div>`;
+  openSheet(h);
 }
 
 /* ======================= ДЕЙСТВИЯ ======================= */
@@ -2260,6 +2844,7 @@ const ACT = {
       <div id="cprev"></div>
       <label class="f">Может работать на барах (для перекрытий)</label><div class="card" style="background:var(--bg);padding:2px 12px;margin:0">${bars().filter(b => b.active).map(b => `<label class="chk"><input type="checkbox" class="scb" value="${b.id}" ${(s.can_bars || []).includes(b.id) ? 'checked' : ''}><span><span class="dot" style="background:${esc(b.color)};margin-right:6px"></span>${esc(b.name)}</span></label>`).join('')}</div>
       <div class="toggle" style="border:0"><div style="flex:1"><div class="t">Ставить только вручную</div><div class="sub">автосборка его не трогает: стажёр, старший, офис</div></div><label class="switch green"><input type="checkbox" id="smn" ${s.manual ? 'checked' : ''}><span></span></label></div>`}
+      ${s.role === 'guest' ? '' : staffTablesHtml(s)}
       ${adm ? '' : `<label class="f">Доступ</label><select id="ses" data-input="statusHint"><option value="active" ${s.status === 'active' ? 'selected' : ''}>Работает — доступ открыт</option>${s.status === 'pending' ? '<option value="pending" selected>Ждёт подтверждения</option>' : ''}<option value="blocked" ${s.status === 'blocked' ? 'selected' : ''}>Уволен — доступ закрыт</option></select>
       <div id="sesh"></div>`}
       <div class="btns"><button class="btn primary" data-act="staffSave" data-id="${s.tg_id}">Сохранить</button></div>`);
@@ -2278,6 +2863,12 @@ const ACT = {
       if (p.pattern && !p.cycle_start) { toast('Укажите первый рабочий день цикла'); return; }
       p.can_bars = [...document.querySelectorAll('.scb:checked')].map(x => x.value);
       p.manual = document.getElementById('smn').checked;
+    }
+    const sbm = document.getElementById('sbm');
+    if (sbm) {
+      p.bm_name = sbm.value.trim(); p.tabel_name = document.getElementById('stn').value.trim();
+      const sd = document.getElementById('std').value;
+      p.tabel_def = sd ? sd + '|' + (document.getElementById('stdp').value.trim() || p.position || '') : '';
     }
     const was = (S.staffAll.find(x => x.tg_id === p.tg_id) || {}).status;
     if (p.status === 'blocked' && was !== 'blocked' && !(await confirmAsk('Закрыть доступ? Сотрудник не сможет открыть приложение и пропадёт из графика.'))) return;
@@ -2307,6 +2898,9 @@ const ACT = {
       <label class="f">Смены (через точку с запятой, первая — основная)</label><input id="bt" value="${esc(b.templates.map(t => t.start + '-' + t.end).join('; '))}" placeholder="08:30-23:30; 16:00-02:00">
       <label class="f">Сколько человек нужно (для автосборки; 0 — не следить)</label><div class="needs">${WD.map((w, k) => `<label>${w}<input type="number" inputmode="numeric" min="0" max="9" class="bneed" value="${need[k]}"></label>`).join('')}</div>
       <label class="f">Разделы ТК этого бара</label><div class="card" style="background:var(--bg);padding:2px 12px;margin:0">${menus.length ? menus.map(m => `<label class="chk"><input type="checkbox" class="bmenu" value="${esc(m.name)}" ${(b.tk_menus || []).includes(m.name) ? 'checked' : ''}><span>${esc(m.name)}${m.sheetHidden ? ' <span class="tag gray">архив</span>' : ''}</span></label>`).join('') : '<div class="sub" style="padding:8px 0">ТК ещё не загружены</div>'}</div>
+      <label class="f">Другие названия в таблицах (через ;)</label><input id="bal" value="${esc((b.aliases || []).join('; '))}" placeholder="Паб/Рум; Белхэвен">
+      <div class="sub" style="margin-top:4px">Как бар записан в таблице «Напитки» в столбце «Отдаёт», если не совпадает с названием.</div>
+      <div class="toggle" style="border:0;margin-top:6px"><div style="flex:1"><div class="t">Мероприятия и банкеты</div><div class="sub">не бар: в «Бармены» — «Банкетка», в табель — «Банкетная служба»</div></div><label class="switch green"><input type="checkbox" id="bev" ${b.kind === 'event' ? 'checked' : ''}><span></span></label></div>
       <div class="toggle" style="border:0"><span>Бар работает</span><label class="switch green"><input type="checkbox" id="ba" ${b.active ? 'checked' : ''}><span></span></label></div>
       <div class="btns">${i >= 0 ? `<button class="btn danger" data-act="barDel" data-i="${i}">Удалить</button>` : ''}<button class="btn primary" data-act="barApply" data-i="${i}">Готово</button></div>`);
   },
@@ -2317,7 +2911,9 @@ const ACT = {
     const templates = document.getElementById('bt').value.split(/[;,]/).map(t => { const m = t.match(/(\d{1,2})[:.](\d{2})\s*[-–—]\s*(\d{1,2})[:.](\d{2})/); return m ? { start: pad(m[1]) + ':' + m[2], end: pad(m[3]) + ':' + m[4] } : null; }).filter(Boolean);
     const tk_menus = [...document.querySelectorAll('.bmenu:checked')].map(x => x.value);
     const need = [...document.querySelectorAll('.bneed')].map(x => Math.max(0, Math.min(9, parseInt(x.value, 10) || 0)));
-    const b = { id: i >= 0 ? S.barsDraft[i].id : '', name, short: document.getElementById('bs').value.trim() || name.slice(0, 4), color: document.getElementById('bc').value, templates, active: document.getElementById('ba').checked, tk_menus, need };
+    const b = { id: i >= 0 ? S.barsDraft[i].id : '', name, short: document.getElementById('bs').value.trim() || name.slice(0, 4), color: document.getElementById('bc').value, templates, active: document.getElementById('ba').checked, tk_menus, need,
+      aliases: document.getElementById('bal').value.split(/[;,]/).map(x => x.trim()).filter(Boolean), kind: document.getElementById('bev').checked ? 'event' : '',
+      tabel_sheet: i >= 0 ? S.barsDraft[i].tabel_sheet : undefined, tabel_pos: i >= 0 ? S.barsDraft[i].tabel_pos : undefined };
     if (i >= 0) S.barsDraft[i] = b; else S.barsDraft.push(b);
     closeSheet(); render({ keepScroll: true }); toast('Не забудьте нажать «Сохранить»');
   },
@@ -2521,10 +3117,10 @@ const INPUT = {
     const rs = document.getElementById('rs'), rh = document.getElementById('rh'), rw = document.getElementById('rw');
     const old = Object.assign({}, S.boot.prefs || {}), wasOn = old.remind_hour !== null && old.remind_hour !== undefined, on = !!(rs && rs.checked);
     const pr = { remind_hour: on ? (rh ? Number(rh.value) : (wasOn ? old.remind_hour : 18)) : null, remind_wish: rw ? rw.checked : !!old.remind_wish };
-    S.boot.prefs = pr; cacheSet('boot', S.boot, true);
+    S.boot.prefs = Object.assign({}, old, pr); cacheSet('boot', S.boot, true);
     if (on !== wasOn) render({ keepScroll: true });
     deb('rem', 500, () => api('me_save', { remind_hour: pr.remind_hour === null ? '' : pr.remind_hour, remind_wish: pr.remind_wish }, true)
-      .then(r => { S.boot.prefs = r; cacheSet('boot', S.boot, true); flashSaved(); })
+      .then(r => { S.boot.prefs = Object.assign({}, S.boot.prefs, r); cacheSet('boot', S.boot, true); flashSaved(); })
       .catch(e => { toast('Не сохранилось: ' + (e.message || e)); S.boot.prefs = old; cacheSet('boot', S.boot, true); render({ keepScroll: true }); }));
   },
   swPick() { const b = document.getElementById('swsend'); if (b) b.disabled = false; },
@@ -2545,6 +3141,284 @@ const INPUT = {
     box.innerHTML = `<div class="cyc">${Array.from({ length: 14 }, (_, i) => { const d = addDays(t, i); return `<span>${WD[dow(d)].slice(0, 2)}<br>${dParts(d).d}<i class="${cycleWork(p, d) ? 'w' : ''}"></i></span>`; }).join('')}</div><div class="sub" style="margin-top:4px">Синие — рабочие дни на ближайшие 2 недели</div>`;
   }
 };
+
+/* ---------- 1.5: действия ---------- */
+function teamDaySheet(d) {
+  const wk = S.curWeek && S.curWeek.week === monday(d) ? S.curWeek : null;
+  if (!wk) return;
+  const n = (wk.notes || []).find(x => x.date === d);
+  const dr = (wk.drinks || []).filter(x => x.date === d);
+  let h = `<h2>${cap(WD_FULL[dow(d)])}, ${fmtLong(d)}</h2>`;
+  if (n) h += `<div class="dnote" style="margin:10px 0 2px">📌 ${esc(n.text)}</div>`;
+  if (isAdmin()) h += `<button class="btn small" data-act="dayNote" data-d="${d}" style="margin-top:8px">${n ? 'Изменить заметку' : '+ Заметка дня'}</button>`;
+  if (dr.length) h += `<div class="sub2">🥂 Отдача напитков · ${dr.length}</div><div class="list" style="background:var(--bg);margin:0">${dr.map(x => dspRow(x)).join('')}</div>`;
+  const sh = visShifts(wk.shifts).filter(s => s.date === d);
+  if (wk.status === 'published' || isAdmin()) h += sh.length ? `<div class="sub2">Кто работает${wk.status !== 'published' ? ' · черновик' : ''}</div>${whoHtml(sh)}` : '<div class="sub" style="margin-top:12px">В этот день в графике никого</div>';
+  else h += '<div class="sub" style="margin-top:12px">График на эту неделю ещё не опубликован</div>';
+  openSheet(h);
+}
+function copyText(t) {
+  const ok = () => { toast('Скопировано'); haptic('success'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(ok, () => fallback()); return; }
+  fallback();
+  function fallback() { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); ok(); } catch (e) { toast(t); } a.remove(); }
+}
+/** Настройки интеграций: меняются сразу на экране, на сервер — в фоне. */
+function intPatch(p, rerender) {
+  api('int_save', p, true).then(r => {
+    S.int = r; cacheSet('int_get:{}', r); flashSaved();
+    if (p.marks_round !== undefined) { S.boot.settings.marks_round = p.marks_round; cacheSet('boot', S.boot, true); cacheDrop('marks_list'); }
+    if (rerender) render({ keepScroll: true });
+  }).catch(e => { toast('Не сохранилось: ' + (e.message || e)); haptic('error'); cacheDrop('int_get'); render({ keepScroll: true }); });
+}
+const monthEndOf = m => monthDays(m).pop();
+
+Object.assign(ACT, {
+  /* отдача напитков */
+  async drinkDone(el) {
+    const id = el.dataset.id, x = findDrink(id);
+    if (!x || x.done) return;
+    const inSheet = $sheet.classList.contains('open');
+    const upd = () => { if (inSheet && $sheet.classList.contains('open')) refreshDsp(id); else render({ keepScroll: true }); };
+    patchDrink(id, { at: nowLocal(), by: me().tg_id, name: me().name }); haptic('success'); upd();
+    try { const r = await api('drinks_done', { id }, true); patchDrink(id, r.done); upd(); toast('Отмечено: отдано'); }
+    catch (e) { patchDrink(id, null); upd(); toast('Не отметилось: ' + (e.message || e)); haptic('error'); }
+  },
+  async drinkUndo(el) {
+    const id = el.dataset.id, x = findDrink(id);
+    if (!x || !x.done || !(await confirmAsk('Снять отметку «Отдано»?'))) return;
+    const prev = x.done, inSheet = $sheet.classList.contains('open');
+    const upd = () => { if (inSheet && $sheet.classList.contains('open')) refreshDsp(id); else render({ keepScroll: true }); };
+    patchDrink(id, null); upd();
+    try { await api('drinks_done', { id, undo: true }, true); toast('Отметка снята'); }
+    catch (e) { patchDrink(id, prev); upd(); toast(e.message || String(e)); haptic('error'); }
+  },
+  drinkOpen(el) {
+    const x = findDrink(el.dataset.id); if (!x) return;
+    openSheet(`<h2>${esc(barName(x.bar_id) || x.give || 'Отдача напитков')}</h2><div class="sub">${fmtDay(x.date)}${x.give && barName(x.bar_id) !== x.give ? ' · в таблице: «' + esc(x.give) + '»' : ''}</div>${dspHtml(x, { undo: true })}`);
+  },
+  teamDay(el) { teamDaySheet(el.dataset.d); },
+  async drinksLoad() { const pv = await run(api('drinks_preview', {}), null); drinksPreviewSheet(pv); },
+  async drinksApply(el) {
+    const r = await run(api('drinks_apply', { hash: el.dataset.h }), null);
+    toast(r.added || r.changed || r.removed ? `Загружено: новых ${r.added}, изменено ${r.changed}, убрано ${r.removed}` : 'Изменений нет'); haptic('success');
+    cacheDrop('week_get', 'my_month', 'drinks_list', 'int_get'); closeSheet();
+    try { await refreshBoot(true); } catch (e) {}
+    render({ keepScroll: true });
+  },
+
+  /* подключение таблиц */
+  srcEdit(el) {
+    const k = el.dataset.k, it = S.int, c = { drinks: ['Напитки', it.drinks.src, it.drinks.sheet, 'Таблица с отдачей напитков'], bm: ['Бармены', it.bm.src, it.bm.sheet, 'Таблица с листом «Бармены»'], tabel: ['Табель', it.tabel.src, '', 'Один файл на все точки'] }[k];
+    let h = srcCard(k, c[0], c[1], c[2], c[3]).replace('<div class="card">', '<div>');
+    if (k === 'tabel') h = h.replace(/<input id="sh_tabel"[^>]*>/, '');
+    openSheet(h);
+  },
+  async srcSave(el) {
+    const k = el.dataset.k, src = document.getElementById('src_' + k).value.trim(), sh = document.getElementById('sh_' + k);
+    const p = { [k + '_src']: src };
+    if (sh) p[k + '_sheet'] = sh.value.trim();
+    S.int = await run(api('int_save', p), src ? 'Таблица подключена' : 'Отключено');
+    cacheSet('int_get:{}', S.int); cacheDrop('bm_check', 'drinks_list'); closeSheet(); render({ keepScroll: true });
+  },
+
+  /* лист «Бармены» */
+  async bmExport() {
+    const r = await run(api('bm_export', {}), null);
+    toast(r.note ? 'Выгрузка: ' + r.note : 'Выгружено: ' + plural(r.cells || 0, 'клетка', 'клетки', 'клеток') + (r.added ? ', новых дат: ' + r.added : '')); haptic('success');
+    await loadInt(true); render({ keepScroll: true });
+  },
+  bmColor(el) {
+    const k = el.dataset.k, chk = S.bmChk; if (!chk) return;
+    const cur = k === 'km' ? chk.colors.km : k === 'resp' ? chk.colors.resp : chk.colors.bar[k];
+    const name = k === 'km' ? 'Кальянный мастер' : k === 'resp' ? 'Ответственный' : barName(k);
+    openSheet(`<h2>${esc(name)}</h2><div class="sub">Цвет клетки в листе «Бармены»</div>
+      ${chk.legend.length ? `<div class="sub" style="margin:12px 2px 6px">Из вашей расшифровки</div><div class="chips">${chk.legend.map(l => `<button class="chip pick${l.color === cur ? ' on' : ''}" data-act="bmColorSet" data-k="${k}" data-c="${esc(l.color)}"><i class="sw" style="width:14px;height:14px;background:${esc(l.color)}"></i>${esc(l.name)}</button>`).join('')}</div>` : ''}
+      <label class="f">Свой цвет</label><div style="display:flex;gap:8px;align-items:center"><input type="color" id="bmcc" class="colorin" value="${esc(cur || '#ffffff')}"><button class="btn small" data-act="bmColorSet" data-k="${k}" data-own="1">Поставить</button></div>
+      <div class="btns"><button class="btn" data-act="bmColorSet" data-k="${k}" data-c="">Как в расшифровке</button></div>`);
+  },
+  async bmColorSet(el) {
+    const k = el.dataset.k, c = el.dataset.own ? document.getElementById('bmcc').value : el.dataset.c;
+    const colors = Object.assign({}, (S.int && S.int.bm.colors) || {});
+    if (c) colors[k] = c; else delete colors[k];
+    S.int = await run(api('int_save', { bm_colors: colors }), 'Цвет сохранён');
+    cacheSet('int_get:{}', S.int); cacheDrop('bm_check'); closeSheet(); render({ keepScroll: true });
+  },
+  bmPick(el) {
+    const id = el.dataset.id, chk = S.bmChk, m = chk && chk.missing.find(x => x.tg_id === id); if (!m) return;
+    openSheet(`<h2>${esc(m.name)}</h2><div class="sub">Выберите строку в листе «Бармены» — дальше буду писать туда</div>
+      <div class="list" style="background:var(--bg);margin-top:10px">${chk.free.length ? chk.free.map(n => `<div class="row" data-act="bmPickSet" data-id="${id}" data-n="${esc(n)}"><div class="main"><div class="t">${esc(n)}</div></div><span class="chev">›</span></div>`).join('') : '<div class="row static"><div class="main s">Свободных строк нет — добавьте строку в лист вручную</div></div>'}</div>`);
+  },
+  async bmPickSet(el) { await run(api('staff_save', { tg_id: el.dataset.id, bm_name: el.dataset.n }), 'Запомнил'); cacheDrop('bm_check', 'staff_list'); closeSheet(); render({ keepScroll: true }); },
+
+  /* факт и отметки */
+  factCell(el) {
+    const B = S.builder, tg = el.dataset.tg, d = el.dataset.d;
+    feOpen({ tg, d, fact: (B.facts || []).find(x => x.tg_id === tg && x.date === d) || null, marks: (B.marks || []).filter(x => x.tg_id === tg && x.date === d), plan: B.shifts.filter(x => x.tg_id === tg && x.date === d) });
+  },
+  markOpen(el) { const it = markItem(el.dataset.tg, el.dataset.d); if (it) feOpen({ tg: it.tg_id, d: el.dataset.d, fact: it.fact, marks: it.marks, plan: it.plan, prop: it.prop }); },
+  feCode(el) { const f = S.fe; if (!f) return; f.code = f.code === el.dataset.c ? '' : el.dataset.c; feRefresh(); },
+  feAdd() {
+    const f = S.fe; if (!f) return;
+    const last = f.segs[f.segs.length - 1] || {}, ev = bars().find(b => b.kind === 'event');
+    const mid = last.s && last.e ? fmtT(toMin(last.s) + Math.round(((toMin(last.e) - toMin(last.s) + 1440) % 1440) / 60 / 2) * 60) : '12:00';
+    if (last.e) { f.segs.push({ b: (ev || barById(last.b) || bars()[0]).id, s: mid, e: last.e }); last.e = mid; }
+    else f.segs.push({ b: (ev || bars()[0]).id, s: '12:00', e: '16:00' });
+    feRefresh();
+  },
+  feDel(el) { const f = S.fe; if (!f) return; f.segs.splice(Number(el.dataset.i), 1); feRefresh(); },
+  async feSave() {
+    const f = S.fe; if (!f) return;
+    if (!f.code && f.segs.some(g => !/^\d\d:\d\d$/.test(g.s || '') || !/^\d\d:\d\d$/.test(g.e || '') || g.s === g.e)) { toast('Проверьте время'); return; }
+    const r = await run(api('mark_save', { tg_id: f.tg, date: f.d, code: f.code, segs: f.code ? [] : f.segs }), 'Утверждено');
+    patchFact(f.tg, f.d, r.fact); afterNote(r); closeSheet(); render({ keepScroll: true });
+  },
+  async feUnset() {
+    const f = S.fe; if (!f || !(await confirmAsk('Снять факт за этот день? В табель он не пойдёт, пока не утвердите снова.'))) return;
+    const r = await run(api('fact_delete', { tg_id: f.tg, date: f.d }), 'Факт снят');
+    patchFact(f.tg, f.d, null); afterNote(r); closeSheet(); render({ keepScroll: true });
+  },
+  async markApprove(el) {
+    const r = await run(api('marks_approve', { items: [{ tg_id: el.dataset.tg, date: el.dataset.d }] }), 'Утверждено');
+    afterNote(r); cacheDrop('marks_list', 'week_get', 'my_month', 'disc_month'); render({ keepScroll: true });
+  },
+  async marksApproveAll() {
+    const items = [];
+    S.marks.days.forEach(d => d.items.forEach(i => { if (i.st === 'ok') items.push({ tg_id: i.tg_id, date: d.date }); }));
+    if (!items.length || !(await confirmAsk('Утвердить по отметкам ' + plural(items.length, 'день', 'дня', 'дней') + ' без замечаний?'))) return;
+    const r = await run(api('marks_approve', { items }), 'Утверждено: ' + items.length);
+    afterNote(r); cacheDrop('marks_list', 'week_get', 'my_month', 'disc_month'); render({ keepScroll: true });
+  },
+  async marksApprovePlan() {
+    const items = [];
+    S.marks.days.forEach(d => d.items.forEach(i => { if (i.st === 'nomark' && !i.vac && i.prop) items.push({ tg_id: i.tg_id, date: d.date }); }));
+    if (!items.length || !(await confirmAsk('Меток нет — утвердить ' + plural(items.length, 'день', 'дня', 'дней') + ' по графику?'))) return;
+    const r = await run(api('marks_approve', { items, plan: true }), 'Утверждено по графику: ' + items.length);
+    afterNote(r); cacheDrop('marks_list', 'week_get', 'my_month', 'disc_month'); render({ keepScroll: true });
+  },
+
+  /* NFC */
+  async nfcMark(el) {
+    const n = S.nfc, st = n && n.state; if (!st) return;
+    const k = el.dataset.k;
+    if (k === 'out' && st.open && st.open.mins < 3 && !(await confirmAsk('Вы только что начали смену. Закончить?'))) return;
+    try {
+      const r = DEMO ? nfcDemoMark(st, k) : await api('nfc_mark', { kind: k });
+      n.done = { kind: k, at: r.at || r.now, mins: k === 'out' && st.open ? st.open.mins : 0 };
+      n.state = r; haptic('success'); render();
+    } catch (e) { toast(e.message || String(e)); haptic('error'); }
+  },
+  nfcHome() { S.nfc = null; go(homePath()); },
+  nfcCopy(el) { copyText(el.dataset.l); },
+  async nfcRegen(el) {
+    if (!(await confirmAsk('Сделать новую ссылку? Старая перестанет работать — метку нужно будет записать заново.'))) return;
+    const r = await run(api('nfc_regen', { bar_id: el.dataset.id }), 'Новая ссылка готова');
+    cacheSet('nfc_links:{}', r); render({ keepScroll: true });
+  },
+  nfcDemo() {
+    const b = bars().find(x => x.active && x.kind !== 'event') || bars()[0], d = new Date();
+    S.nfc = { state: { bar: { id: b.id, name: b.name, color: b.color }, now: pad(d.getHours()) + ':' + pad(d.getMinutes()), fresh: true, any: false, open: null, plan: [{ bar_id: b.id, start: '08:30', end: '23:30' }], done: [] } };
+    go('/nfc');
+  },
+
+  /* табель */
+  async tabelStart(el) {
+    const m = el.dataset.m, nm = MON_NOM[Number(m.slice(5)) - 1].toLowerCase();
+    if (!(await confirmAsk('Запустить заполнение табеля за ' + nm + '? Сразу дозаполню прошедшие дни, дальше — каждый день в 7:00.'))) return;
+    const r = await run(api('tabel_start', { month: m }), 'Табель: ' + nm + ' запущен');
+    S.int = r.int; cacheSet('int_get:{}', r.int);
+    render({ keepScroll: true });
+    if (r.report && r.report.emps) setTimeout(() => tabelReportSheet(r.report, { from: r.report.from, to: r.report.to }), 50);
+  },
+  async tabelPause() {
+    if (!(await confirmAsk('Поставить табель на паузу? Пока не нажмёте «Запустить», приложение его не трогает.'))) return;
+    S.int = await run(api('tabel_pause', {}), 'На паузе'); cacheSet('int_get:{}', S.int); render({ keepScroll: true });
+  },
+  async tabelCheck() { const r = await run(api('tabel_check', {}), null); if (r.note && !(r.emps || []).length) { toast('Проверка: ' + r.note); return; } tabelReportSheet(r, { from: r.from, to: r.to }); },
+  tabelFillAsk() {
+    const t = today(), m = (S.int && S.int.tabel.month) || t.slice(0, 7);
+    const y = addDays(t, -1), to = y.slice(0, 7) === m ? y : y < m + '-01' ? m + '-01' : monthEndOf(m);
+    openSheet(`<h2>Заполнить за период</h2><div class="sub">Сначала покажу, что будет записано. Ваши правки в табеле не трогаю.</div>
+      <div style="display:flex;gap:6px"><div style="flex:1"><label class="f">С</label><input type="date" id="tff" value="${m}-01"></div><div style="flex:1"><label class="f">По</label><input type="date" id="tft" value="${to}"></div></div>
+      <div class="btns"><button class="btn primary" data-act="tabelCheckP">Проверить</button></div>`);
+  },
+  async tabelCheckP() {
+    const f = document.getElementById('tff').value, t = document.getElementById('tft').value;
+    if (!f || !t || t < f) { toast('Проверьте даты'); return; }
+    if (f.slice(0, 7) !== t.slice(0, 7)) { toast('Период — в пределах одного месяца'); return; }
+    const r = await run(api('tabel_check', { from: f, to: t }), null); tabelReportSheet(r, { from: f, to: t });
+  },
+  async tabelFill(el) {
+    const r = await run(api('tabel_fill', { from: el.dataset.f, to: el.dataset.t }), 'Записано в табель');
+    await loadInt(true); tabelReportSheet(r, { from: r.from, to: r.to });
+  },
+  async tabelAccept(el) {
+    await run(api('tabel_accept', { tg_id: el.dataset.tg, sheet: el.dataset.sh, need: el.dataset.need, use: el.dataset.use }), 'Запомнил — буду писать сюда');
+    el.disabled = true; el.textContent = '✓ Запомнил'; cacheDrop('staff_list');
+  },
+  tabelBar(el) {
+    const b = barById(el.dataset.id); if (!b) return;
+    const sheets = (S.int && S.int.tabel.sheets) || [];
+    openSheet(`<h2>${esc(b.name)}</h2><div class="sub">Куда в табель писать смены ${b.kind === 'event' ? 'на мероприятиях' : 'этого бара'}</div>
+      <label class="f">Лист</label><select id="tbs">${[''].concat(sheets).map(s => `<option value="${esc(s)}" ${s === (b.tabel_sheet || '') ? 'selected' : ''}>${s ? esc(s) : '— не писать —'}</option>`).join('')}</select>
+      <label class="f">Должность в строке табеля</label><input id="tbp" value="${esc(b.tabel_pos || 'Бармен')}" list="tposlist"><datalist id="tposlist"><option value="Бармен"><option value="Бармен А/Л"></datalist>
+      <div class="foot" style="margin:6px 2px 0">«Бармен А/Л» — повышенная ставка (Лобби, Арена): должность должна совпасть со строкой в табеле.</div>
+      <div class="btns"><button class="btn primary" data-act="tabelBarSave" data-id="${b.id}">Сохранить</button></div>`);
+  },
+  async tabelBarSave(el) {
+    const r = await run(api('bar_patch', { id: el.dataset.id, tabel_sheet: document.getElementById('tbs').value, tabel_pos: document.getElementById('tbp').value }), 'Сохранено');
+    S.boot.bars = r.bars; cacheSet('boot', S.boot, true); closeSheet(); render({ keepScroll: true });
+  },
+  tabelPos(el) {
+    const i = Number(el.dataset.i), x = S.int.tabel.pos_map[i], sheets = S.int.tabel.sheets;
+    openSheet(`<h2>${esc(x.pos)}</h2><div class="sub">Пишется на этот лист, где бы ни отметился. Исключение для человека — в его карточке («Сотрудники»).</div>
+      <label class="f">Лист</label><select id="tps">${[''].concat(sheets).map(s => `<option value="${esc(s)}" ${s === (x.sheet || '') ? 'selected' : ''}>${s ? esc(s) : '— по бару смены —'}</option>`).join('')}</select>
+      <label class="f">Должность в строке табеля</label><input id="tpp" value="${esc(x.tpos || x.pos)}">
+      <div class="btns"><button class="btn primary" data-act="tabelPosSave" data-i="${i}">Сохранить</button></div>`);
+  },
+  async tabelPosSave(el) {
+    const i = Number(el.dataset.i), map = S.int.tabel.pos_map.map(x => Object.assign({}, x));
+    map[i].sheet = document.getElementById('tps').value; map[i].tpos = document.getElementById('tpp').value.trim() || map[i].pos;
+    S.int = await run(api('int_save', { tabel_pos_map: map }), 'Сохранено'); cacheSet('int_get:{}', S.int); closeSheet(); render({ keepScroll: true });
+  },
+
+  /* дисциплина */
+  discNav(el) { S.discMonth = shiftMonth(S.discMonth, Number(el.dataset.n)); render({ keepScroll: true }); },
+  discPerson(el) { discPersonSheet(el.dataset.id); }
+});
+
+Object.assign(INPUT, {
+  intChk(el) { intPatch({ [el.dataset.k]: el.checked }, el.dataset.k === 'marks_auto'); },
+  intSel(el) { intPatch({ [el.dataset.k]: Number(el.value) }, el.dataset.k === 'marks_round'); },
+  remDrinks() {
+    const rd = document.getElementById('rd'), sel = document.getElementById('rdh');
+    const old = Object.assign({}, S.boot.prefs || {}), wasOn = old.remind_drinks !== null && old.remind_drinks !== undefined, on = !!(rd && rd.checked);
+    const h = on ? (sel ? Number(sel.value) : (wasOn ? old.remind_drinks : 9)) : null;
+    S.boot.prefs = Object.assign({}, old, { remind_drinks: h }); cacheSet('boot', S.boot, true);
+    if (on !== wasOn) render({ keepScroll: true });
+    deb('remd', 500, () => api('me_save', { remind_drinks: h === null ? '' : h }, true)
+      .then(r => { S.boot.prefs = Object.assign({}, S.boot.prefs, r); cacheSet('boot', S.boot, true); flashSaved(); })
+      .catch(e => { toast('Не сохранилось: ' + (e.message || e)); S.boot.prefs = old; cacheSet('boot', S.boot, true); render({ keepScroll: true }); }));
+  },
+  feTime(el) { const f = S.fe; if (!f || !el.value) return; f.segs[Number(el.dataset.i)][el.dataset.k] = el.value; feRefresh(true); },
+  feBar(el) { const f = S.fe; if (!f) return; f.segs[Number(el.dataset.i)].b = el.value; el.style.color = (barById(el.value) || {}).color || ''; feRefresh(true); },
+  discEx(el) {
+    const id = el.dataset.id, p = S.disc && S.disc.people.find(x => x.tg_id === id);
+    const c = p && p.cases.find(x => x.d === el.dataset.d && x.k === el.dataset.k);
+    if (c) c.ex = el.checked;
+    S.persDirty = true; discPersonSheet(id);
+    api('disc_excuse', { tg_id: id, date: el.dataset.d, k: el.dataset.k, on: el.checked }, true).catch(e => { toast('Не сохранилось: ' + (e.message || e)); if (c) c.ex = !c.ex; discPersonSheet(id); });
+  }
+});
+
+/** Демо: отметка по метке без сервера. */
+function nfcDemoMark(st, k) {
+  const d = new Date(), now = pad(d.getHours()) + ':' + pad(d.getMinutes()), s = JSON.parse(JSON.stringify(st));
+  s.now = now; s.at = now;
+  if (k === 'in') s.open = { at: now, mins: 0, bar: s.bar.name };
+  else { s.done = (s.done || []).concat([{ in: st.open ? st.open.at : '—', out: now }]); s.open = null; }
+  return s;
+}
 
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-act]');
@@ -2568,6 +3442,7 @@ document.addEventListener('change', e => { const el = e.target, f = el.dataset &
 
 /* ======================= ЗАПУСК ======================= */
 function setBoot(b) {
+  if (b && (b.nfc || b.nfcError)) { S.nfc = { state: b.nfc || null, error: b.nfcError || '' }; delete b.nfc; delete b.nfcError; }   // открыли по NFC-метке
   S.boot = b;
   if (b.me.status !== 'active') { cacheClearAll(); S.tk = null; }
   else {
@@ -2579,16 +3454,19 @@ function setBoot(b) {
 async function refreshBoot(quiet) { setBoot(await api('bootstrap', undefined, quiet)); }
 async function boot() {
   renderDemoBar();
-  const cached = cacheGet('boot');
+  const sp = tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param;
+  const viaNfc = !DEMO && /^n_/.test(sp || '') && !S.nfcSeen;
+  if (viaNfc) { S.nfcSeen = true; location.hash = '#/nfc'; }
+  const cached = viaNfc ? null : cacheGet('boot');
   if (cached && cached.d && cached.d.me && cached.d.me.status === 'active') {
     // повторный вход: экран сразу из сохранённого, свежие данные — следом
     S.boot = cached.d; psStart(false); render();
-    try { const old = JSON.stringify(S.boot); await refreshBoot(); maybeTkPopup(); if (old !== JSON.stringify(S.boot)) softRender(); } catch (e) {}
+    try { const old = JSON.stringify(S.boot); await refreshBoot(); maybeTkPopup(); if (old !== JSON.stringify(S.boot)) softRender(); botSyncOnce(); } catch (e) {}
     prefetch();
     return;
   }
   $app.innerHTML = skelFor(path());
-  try { await refreshBoot(); await psStart(true); await render(); maybeTkPopup(); prefetch(); }
+  try { await refreshBoot(); await psStart(true); await render(); if (!viaNfc) maybeTkPopup(); prefetch(); botSyncOnce(); }
   catch (e) { $app.innerHTML = `<div class="screen"><div class="note bad">${esc(e.message)}</div><button class="btn block" data-act="reload">Повторить</button></div>`; }
 }
 /** Личные настройки и свои смены текущего месяца — из Telegram (wait — дождаться облака при первом входе). */
@@ -2596,6 +3474,12 @@ function psStart(wait) {
   if (!S.boot || S.boot.me.status !== 'active' || isGuest()) return Promise.resolve();
   psDemoSeed();
   return PS.load(['pay', 'tpl'].concat(pkeys(today())), wait);
+}
+/** Бар-менеджер открыл приложение: сервер включает кнопку «Отдал» в сообщениях бота (раз в неделю проверяет). */
+function botSyncOnce() {
+  if (DEMO || S.botSynced || !isAdmin()) return;
+  S.botSynced = true;
+  api('bot_sync', { api_url: CONFIG.API_URL }, true).catch(() => {});
 }
 /** Пока пользователь смотрит экран — тихо подгрузить то, что он, скорее всего, откроет следующим. */
 function prefetch() {
@@ -2609,6 +3493,7 @@ function prefetch() {
     try { await getData('week_get', { week: addDays(monday(today()), 7) }, q); } catch (e) {}
     try { await getData('my_month', { month: shiftMonth(today().slice(0, 7), 1) }, Object.assign({ ttl: 60000 }, q)); } catch (e) {}
     try { await getData('vac_list', {}, q); } catch (e) {}
+    if (isAdmin()) { try { S.int = await getData('int_get', {}, q); } catch (e) {} }
   });
 }
 /** Демо: ставка, шаблоны, своя смена и заметка — чтобы было видно, как это выглядит. */
@@ -2736,7 +3621,10 @@ const MOCK = (function () {
     return { week: w, status: st, shifts: (st === 'published' || adm()) ? shifts.filter(s => s.date >= w && s.date <= e) : [],
       vacations: vacations.filter(v => v.status === 'approved' && v.from <= e && v.to >= w),
       wishes: guest() ? [] : wishes.filter(x => x.date >= w && x.date <= e && (adm() || x.tg_id === meId())),
-      notes: notes.filter(x => x.date >= w && x.date <= e), deadline: deadline(w), wishesOpen: st !== 'published' && nowS() <= deadline(w) };
+      notes: notes.filter(x => x.date >= w && x.date <= e), deadline: deadline(w), wishesOpen: st !== 'published' && nowS() <= deadline(w),
+      drinks: drinks.filter(x => x.date >= w && x.date <= e),
+      facts: adm() ? facts.filter(x => x.date >= w && x.date <= e).map(pubFact) : undefined,
+      marks: adm() ? marks.filter(x => x.date >= w && x.date <= e) : undefined };
   };
   /** Чем занят сотрудник в этот день (как busyOn_ на сервере). */
   function busyMock(tgId, d, except) {
@@ -2753,20 +3641,207 @@ const MOCK = (function () {
     return { month, from, to, weeks: ws,
       shifts: shifts.filter(s => s.tg_id === meId() && s.date >= from && s.date <= to && vis(s.date)).sort((x, y) => x.date < y.date ? -1 : 1),
       notes: notes.filter(n => n.date >= from && n.date <= to).map(n => ({ date: n.date, text: n.text })),
-      vacations: vacations.filter(v => v.tg_id === meId() && ['approved', 'pending'].includes(v.status) && v.from <= to && v.to >= from).map(v => ({ from: v.from, to: v.to, status: v.status })) };
+      vacations: vacations.filter(v => v.tg_id === meId() && ['approved', 'pending'].includes(v.status) && v.from <= to && v.to >= from).map(v => ({ from: v.from, to: v.to, status: v.status })),
+      drinks: drinks.filter(x => x.date >= from && x.date <= to && shifts.some(s => s.tg_id === meId() && s.date === x.date && s.bar_id === x.bar_id && vis(s.date))),
+      facts: facts.filter(f => f.tg_id === meId() && f.date >= from && f.date <= to).map(pubFact) };
   }
+  /* ---------- 1.5: отдача, факт, отметки, интеграции (демо) ---------- */
+  BARS.forEach(b => Object.assign(b, { kind: '', aliases: [], nfc: 'demo' + b.id, tabel_sheet: { b1: 'Паб', b2: 'Саппоро', b3: 'Изба', b4: 'Арена', b5: 'Сезоны' }[b.id] || '', tabel_pos: { b2: 'Бармен А/Л', b4: 'Бармен А/Л' }[b.id] || (['b1', 'b3', 'b5'].includes(b.id) ? 'Бармен' : '') }));
+  BARS.find(b => b.id === 'b1').aliases = ['Паб/Рум'];
+  BARS.push({ id: 'b8', name: 'Банкет', short: 'Банк', color: '#f5c451', templates: [{ start: '12:00', end: '23:00' }], order: 8, active: true, tk_menus: [], need: [0, 0, 0, 0, 0, 0, 0], kind: 'event', aliases: ['Банкетка'], nfc: 'demob8', tabel_sheet: 'Банкетная служба', tabel_pos: 'Бармен' });
+  staff.forEach(s => { s.remind_drinks = s.tg_id === 'u3' ? 9 : null; s.bm_name = ''; s.tabel_name = ''; s.tabel = {}; });
+  const DR_EV = [['19:00', 'Банкет', 'Паб', 'Элтекс 50', [['Кока-кола 0,33', '50'], ['Морс домашний 1 л', '25'], ['Вода РС 0,5 л', '50'], ['Депозит на пиво 80 000 ₽', '']]],
+    ['15:00', 'Фуршет', 'Футбольное поле', 'Треолан 300', [['Онегин настойка (вишня, смородина, рябина)', '24']]],
+    ['12:00', 'Конференция', 'Стравинский', 'Треолан 300', [['Боржоми стекло 0,5', '150']]],
+    ['19:00', 'Банкет', 'Вип Изба', 'Сентрал 15', [['Чай/кофе/вода РС', '15'], ['Лимонад Лайм-лимон 1 л', '4'], ['Сок апельсин 1 л', '2']]],
+    ['09:30', 'КБ', 'Шаляпин', 'ЕВМ 76', [['Лимонад Яблочный бриз 1 л', '3']]]];
+  let drinks = [], dn = 0;
+  const addDr = (d, b, k, done) => { const ev = DR_EV[k]; drinks.push({ id: 'dr' + (++dn), date: d, time: ev[0], fmt: ev[1], loc: ev[2], grp: ev[3], give: (BARS.find(x => x.id === b) || {}).name, bar_id: b, items: ev[4].map(x => ({ n: x[0], q: x[1] })), done: done || null }); };
+  for (let i = -3; i <= 9; i++) {
+    const d = addDays(t0, i);
+    ['b1', 'b2', 'b3'].forEach((b, j) => { if ((i + j * 2 + 9) % 3 === 0) addDr(d, b, (Math.abs(i) + j) % DR_EV.length, i < 0 ? { at: d + ' ' + pad(9 + j) + ':40', by: 'u4', name: 'Петров Игорь' } : null); });
+  }
+  const myT = shifts.find(s => s.tg_id === 'u3' && s.date === t0), myBar = myT ? myT.bar_id : 'b1';
+  drinks = drinks.filter(x => !(x.date === t0 && x.bar_id === myBar));
+  addDr(t0, myBar, 1, { at: t0 + ' 14:20', by: 'u3', name: 'Иванова Анна' });
+  addDr(t0, myBar, 0, null);
+  drinks.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.time < b.time ? -1 : 1);
+  let dirtyDemo = 0;
+  // отметки за вчера и позавчера, факт — за прошлые дни (как будто утверждён)
+  let marks = [], facts = [];
+  const yd = addDays(t0, -1), d2 = addDays(t0, -2);
+  const mkAdd = (tg, d, bar, a, b) => marks.push({ tg_id: tg, date: d, in_at: a ? d + ' ' + a : '', in_bar: a ? bar : '', out_at: b ? (a && toMin(b) <= toMin(a) ? addDays(d, 1) : d) + ' ' + b : '', out_bar: b ? bar : '' });
+  shifts.filter(s => s.date === yd || s.date === d2).forEach(s => {
+    const late = s.tg_id === 'u4' && s.date === yd ? 42 : -(Number(s.tg_id.slice(1)) % 4);
+    const a = fmtT(toMin(s.start) + late), b = fmtT(toMin(s.end) + (Number(s.tg_id.slice(1)) % 3) * 6);
+    if (s.tg_id === 'u5' && s.date === yd) mkAdd(s.tg_id, s.date, s.bar_id, a, null);
+    else if (s.tg_id === 'u11' && s.date === yd) return;
+    else mkAdd(s.tg_id, s.date, s.tg_id === 'u14' ? 'b3' : s.bar_id, a, b);
+  });
+  shifts.filter(s => s.date < yd && s.date >= addDays(w0, -7)).forEach(s => {
+    const mk = marks.find(m => m.tg_id === s.tg_id && m.date === s.date && m.in_at && m.out_at);
+    facts.push({ tg_id: s.tg_id, date: s.date, segs: [mk ? { b: s.bar_id, s: mk.in_at.slice(11, 16), e: mk.out_at.slice(11, 16) } : { b: s.bar_id, s: s.start, e: s.end }], code: '', by: mk ? 'admin' : 'plan', at: '', note: '' });
+  });
+  [['u6', 'Б'], ['u11', 'НН'], ['u9', 'ВЫХ']].forEach(([id, c]) => { const f = facts.filter(x => x.tg_id === id).pop(); if (f) { f.code = c; f.segs = []; f.by = 'admin'; } });
+  const intS = {
+    owner: 'bar-app@gmail.com',
+    drinks: { src: '1AbCdEfGhIjKlMnOpQrStUvWxYz0123456789', sheet: 'Напитки', loaded: t0 + ' 11:20' },
+    bm: { src: '1BmXyZ0123456789abcdefghijklmnopqrst', sheet: 'Бармены', on_publish: true, on_swap: true, on_fact: true, colors: {}, last: { at: t0 + ' 14:05', from: w0, to: addDays(w0, 6), cells: 112, rows: 14, added: 0, missing: ['Орлова Ксения'] } },
+    tabel: { src: '1TbL0123456789abcdefghijklmnopqrstuv', sheets: ['Арена', 'Банкетная служба', 'Изба', 'Саппоро', 'Паб', 'Сезоны'], month: t0.slice(0, 7), done: shiftMonth(t0.slice(0, 7), -1), last: { at: t0 + ' 07:00', month: t0.slice(0, 7), cells: 46, pending: 3, manual: 0, bad: 1 },
+      pos_map: [{ pos: 'Старший бармен', sheet: 'Арена', tpos: 'Старший бармен' }, { pos: 'Кальянный мастер', sheet: 'Сезоны', tpos: 'Кальянный мастер' }] },
+    marks: { auto: false, round: 30, brk: 60, brk_from: 240 },
+    disc: { grace: 5, alert: true, alert_min: 15, weekly: true },
+    bot: { user: 'bar_team_bot', hook: true }
+  };
+  const excused = {};
+  const hm = segs => { const fp = factParts(segs); return { dur: fp.dur, paid: fp.paid, day: fp.day, night: fp.night }; };
+  const pubFact = f => f ? Object.assign({}, f, f.code ? {} : { h: hm(f.segs) }) : null;
+  function marksListMock() {
+    const days = [], anyTag = s => /кальян|старш/i.test(s.position || '');
+    for (let i = 0; i <= 13; i++) {
+      const d = addDays(t0, -i), items = [];
+      team().filter(s => s.role !== 'admin').forEach(s => {
+        const mk = marks.filter(m => m.tg_id === s.tg_id && m.date === d);
+        const plan = shifts.filter(x => x.tg_id === s.tg_id && x.date === d).map(x => ({ bar_id: x.bar_id, start: x.start, end: x.end }));
+        const f = facts.find(x => x.tg_id === s.tg_id && x.date === d);
+        if ((!mk.length && !plan.length && !f) || (d === t0 && !mk.length && !f)) return;
+        const it = { tg_id: s.tg_id, name: s.name, position: s.position, plan, marks: mk.map(m => Object.assign({}, m)), fact: pubFact(f), tags: [], prop: null };
+        if (mk.length) {
+          const broken = mk.some(m => !m.in_at || !m.out_at);
+          const segs = mk.filter(m => m.in_at && m.out_at).map(m => ({ b: anyTag(s) && plan[0] ? plan[0].bar_id : m.in_bar, s: m.in_at.slice(11, 16), e: m.out_at.slice(11, 16) }));
+          if (broken) it.tags.push({ k: 'b', t: 'уход не отмечен' });
+          if (plan[0] && mk[0].in_at) { const late = toMin(mk[0].in_at.slice(11, 16)) - toMin(plan[0].start); if (late > 5) it.tags.push({ k: 'w', t: 'опоздание ' + late + ' мин', late }); }
+          if (plan[0] && mk[0].in_bar && mk[0].in_bar !== plan[0].bar_id) it.tags.push({ k: anyTag(s) ? 'n' : 'w', t: 'метка ' + (BARS.find(b => b.id === mk[0].in_bar) || {}).name });
+          if (!broken) it.prop = { segs, h: hm(segs) };
+          it.st = broken ? (d === t0 ? 'open' : 'bad') : (it.tags.some(t => t.k === 'w') ? 'warn' : 'ok');
+        } else {
+          it.st = 'nomark';
+          if (plan.length) { const segs = plan.map(p => ({ b: p.bar_id, s: p.start, e: p.end })); it.prop = { segs, h: hm(segs), plan: true }; }
+        }
+        if (f) it.st = 'done';
+        items.push(it);
+      });
+      if (items.length) days.push({ date: d, items });
+    }
+    return { from: addDays(t0, -13), to: t0, today: t0, auto: intS.marks.auto, round: intS.marks.round, grace: 5, first: d2, days };
+  }
+  function discMock(month) {
+    const ml = marksListMock();
+    return { month, first: d2, settings: intS.disc, people: team().filter(s => s.role !== 'admin').map(s => {
+      const cases = [];
+      ml.days.forEach(d => d.items.forEach(it => {
+        if (it.tg_id !== s.tg_id || d.date.slice(0, 7) !== month) return;
+        it.tags.forEach(t => { if (t.late) cases.push({ d: d.date, k: 'late', t: t.t, min: t.late }); });
+        if (it.marks.some(m => m.in_at && !m.out_at) && d.date < t0) cases.push({ d: d.date, k: 'noout', t: 'уход не отмечен', min: 0 });
+        if (!it.marks.length && it.plan.length && d.date >= d2 && d.date < t0 && !(it.fact && it.fact.code)) cases.push({ d: d.date, k: 'nomark', t: 'нет отметки · по графику ' + it.plan[0].start + '–' + it.plan[0].end, min: 0 });
+      }));
+      facts.filter(f => f.tg_id === s.tg_id && f.code === 'НН' && f.date.slice(0, 7) === month).forEach(f => cases.push({ d: f.date, k: 'nn', t: 'неявка', min: 0 }));
+      cases.forEach(c => { c.ex = !!excused[s.tg_id + '|' + c.d + '|' + c.k]; });
+      return { tg_id: s.tg_id, name: s.name, position: s.position, cases: cases.sort((a, b) => a.d < b.d ? -1 : 1) };
+    }) };
+  }
+  function bmColorsMock() {
+    const leg = { b1: '#95b3d7', b2: '#b3a2c7', b3: '#8be453', b4: '#ffc000', b5: '#ff0000', b7: '#4d4d4d' }, c = intS.bm.colors, out = { bar: {}, src: {}, km: c.km || '#da9694', resp: c.resp || '#4d4d4d' };
+    BARS.forEach(b => { out.bar[b.id] = c[b.id] || (b.kind === 'event' ? '' : leg[b.id] || ''); out.src[b.id] = c[b.id] ? 'own' : leg[b.id] ? 'legend' : ''; });
+    out.src.km = c.km ? 'own' : 'cells'; out.src.resp = c.resp ? 'own' : 'legend';
+    return out;
+  }
+  function tabelMock(from, to, dry) {
+    const ppl = team().filter(s => s.role !== 'admin');
+    const emps = ppl.map(s => {
+      const b = BARS.find(x => x.id === s.main_bar) || {};
+      const used = /кальян/i.test(s.position) ? ['Сезоны «Кальянный мастер»'] : /старш/i.test(s.position) ? ['Арена «Старший бармен»'] : b.tabel_sheet ? [b.tabel_sheet + ' «' + (b.tabel_pos || 'Бармен') + '»'] : [];
+      const e = { tg_id: s.tg_id, name: s.name, used, ask: [], miss: [], nobar: [], pending: [], manual: [], cells: dry ? 0 : 6, days: 7, st: 'ok' };
+      if (s.tg_id === 'u5') { e.ask.push({ sheet: 'Арена', need: 'Бармен А/Л', found: ['Бармен'], dates: [from] }); e.st = 'ask'; }
+      if (s.tg_id === 'u11') { e.miss.push({ sheet: 'Банкетная служба', need: 'Бармен', dates: [to] }); e.st = 'bad'; }
+      if (s.tg_id === 'u4') e.pending.push({ d: to, why: 'факт не утверждён' });
+      return e;
+    });
+    const a = ppl.find(s => s.tg_id === 'u3');
+    return { month: from.slice(0, 7), from, to, dry, at: t0 + ' 12:00', cells: dry ? 0 : 46, pending: 1, manual: 0, sheets: { 'Арена': 'ок', 'Банкетная служба': 'ок', 'Изба': 'ок', 'Саппоро': 'ок', 'Паб': 'ок', 'Сезоны': 'ок' }, emps,
+      example: dry && a ? { name: a.name, date: to, label: 'Паб 08:30–23:30', blocks: [{ sheet: 'Паб', name: a.name, pat: 'Отчество', pos: 'Бармен', vals: ['Я', 12.5, 'Н', 1.5] }, { sheet: 'Саппоро', name: a.name, pat: 'Отчество', pos: 'Бармен А/Л', vals: ['В', '', '', ''] }] } : null };
+  }
+  function call15(a, p) {
+    switch (a) {
+      case 'drinks_list': return { from: addDays(t0, -1), to: addDays(t0, 13), items: drinks.filter(x => x.date >= addDays(t0, -1) && x.date <= addDays(t0, 13)), loaded: intS.drinks.loaded };
+      case 'drinks_preview': {
+        const d1 = addDays(t0, 2), d3 = addDays(t0, 4), ch = drinks.find(x => x.date > t0);
+        const changes = dirtyDemo ? [] : [
+          { type: 'add', date: d1, bar_id: 'b3', bar: 'Изба', time: '19:00', fmt: 'Банкет', grp: 'Сентрал 15', loc: 'Вип Изба', items: [{ n: 'Чай/кофе/вода РС', q: '15' }, { n: 'Лимонады 1 л', q: '4' }, { n: 'Соки 1 л', q: '2' }], lines: [] },
+          { type: 'add', date: d1, date2: addDays(d3, 4), days: 7, bar_id: 'b2', bar: 'Лобби-бар', time: '09:30', fmt: 'КБ', grp: 'ГВМ 60', loc: 'Озеро', items: [{ n: 'Лимонад Яблочный бриз 1 л', q: '3' }], lines: [] },
+          ch ? { type: 'chg', date: ch.date, bar_id: ch.bar_id, bar: (BARS.find(b => b.id === ch.bar_id) || {}).name, time: ch.time, fmt: ch.fmt, grp: ch.grp, loc: ch.loc, items: ch.items, lines: [(ch.items[0] || {}).n + ': ' + (ch.items[0] || {}).q + ' → 30'] } : null,
+          { type: 'add', date: d3, bar_id: 'b1', bar: 'Паб', time: '20:00', fmt: 'Фуршет', grp: 'ДР 20', loc: 'Паб', items: [{ n: 'Депозит на пиво 124.700', q: '' }], lines: [] }
+        ].filter(Boolean);
+        return { hash: 'demo', total: drinks.length, changes, past: 12, unknown: [], mapped: { 'Изба/Рум': 'Изба' }, bad: [], loaded: intS.drinks.loaded };
+      }
+      case 'drinks_apply': {
+        if (!dirtyDemo) {
+          dirtyDemo = 1;
+          const ch = drinks.find(x => x.date > t0); if (ch && ch.items[0]) ch.items[0].q = '30';
+          addDr(addDays(t0, 2), 'b3', 3, null); addDr(addDays(t0, 4), 'b1', 0, null);
+          drinks.sort((x, y) => x.date < y.date ? -1 : x.date > y.date ? 1 : x.time < y.time ? -1 : 1);
+        }
+        intS.drinks.loaded = nowS();
+        return { added: 2, changed: 1, removed: 0, loaded: intS.drinks.loaded, items: drinks.filter(x => x.date >= addDays(t0, -1) && x.date <= addDays(t0, 13)) };
+      }
+      case 'drinks_done': { const x = drinks.find(d => d.id === p.id); if (!x) err('Отдача не найдена'); if (p.undo) x.done = null; else if (!x.done) x.done = { at: nowS(), by: meId(), name: meRec().name }; return x; }
+      case 'bot_sync': return { user: intS.bot.user, hook: true };
+      case 'int_get': return intS;
+      case 'int_save': {
+        ['drinks', 'bm', 'tabel'].forEach(k => { if (p[k + '_src'] !== undefined) intS[k].src = p[k + '_src'] ? '1DemoLink0123456789abcdefghijklmnop' : ''; if (p[k + '_sheet'] !== undefined && k !== 'tabel') intS[k].sheet = p[k + '_sheet'] || intS[k].sheet; });
+        ['on_publish', 'on_swap', 'on_fact'].forEach(k => { if (p['bm_' + k] !== undefined) intS.bm[k] = !!p['bm_' + k]; });
+        if (p.marks_auto !== undefined) intS.marks.auto = !!p.marks_auto;
+        if (p.marks_round !== undefined) intS.marks.round = Number(p.marks_round);
+        ['alert', 'weekly'].forEach(k => { if (p['disc_' + k] !== undefined) intS.disc[k] = !!p['disc_' + k]; });
+        ['alert_min', 'grace'].forEach(k => { if (p['disc_' + k] !== undefined) intS.disc[k] = Number(p['disc_' + k]); });
+        if (p.bm_colors) intS.bm.colors = p.bm_colors;
+        if (p.tabel_pos_map) intS.tabel.pos_map = p.tabel_pos_map;
+        return intS;
+      }
+      case 'bm_check': return { sheet: 'Бармены', first: addDays(w0, -60), last: addDays(w0, 6), rows: 15, matched: 14, missing: [{ tg_id: 'u15', name: 'Орлова Ксения', many: false }], free: ['Сотрудник 17'],
+        legend: [['Лобби', '#b3a2c7'], ['Арена', '#ffc000'], ['Паб', '#95b3d7'], ['Изба', '#8be453'], ['Клуб', '#00b0f0'], ['Сезоны', '#ff0000'], ['Щелкунчик', '#ffff00'], ['Кальянный мастер', '#e6b8b7'], ['Ответственный', '#4d4d4d']].map(x => ({ name: x[0], color: x[1] })), colors: bmColorsMock(), last: intS.bm.last };
+      case 'bm_export': intS.bm.last = { at: nowS(), from: addDays(w0, -7), to: addDays(w0, 13), cells: 214, rows: 14, added: 0, missing: ['Орлова Ксения'] }; return intS.bm.last;
+      case 'nfc_links': return { user: intS.bot.user, bars: BARS.filter(b => b.active).map(b => ({ id: b.id, name: b.name, color: b.color, kind: b.kind, code: b.nfc, link: 'https://t.me/' + intS.bot.user + '?startapp=n_' + b.nfc })) };
+      case 'nfc_regen': { const b = BARS.find(x => x.id === p.bar_id); b.nfc = 'n' + Date.now().toString(36).slice(-7); return call15('nfc_links', {}); }
+      case 'marks_list': return marksListMock();
+      case 'marks_approve': {
+        let n = 0;
+        (p.items || []).forEach(it => {
+          const mk = marks.filter(m => m.tg_id === it.tg_id && m.date === it.date && m.in_at && m.out_at), plan = shifts.filter(x => x.tg_id === it.tg_id && x.date === it.date);
+          const segs = mk.length ? mk.map(m => ({ b: plan[0] && /кальян|старш/i.test((staff.find(s => s.tg_id === it.tg_id) || {}).position || '') ? plan[0].bar_id : m.in_bar, s: m.in_at.slice(11, 16), e: m.out_at.slice(11, 16) })) : p.plan ? plan.map(x => ({ b: x.bar_id, s: x.start, e: x.end })) : [];
+          if (!segs.length) return;
+          facts = facts.filter(f => !(f.tg_id === it.tg_id && f.date === it.date)).concat([{ tg_id: it.tg_id, date: it.date, segs, code: '', by: mk.length ? 'admin' : 'plan', at: nowS(), note: '' }]); n++;
+        });
+        return { approved: n };
+      }
+      case 'mark_save': { const f = { tg_id: p.tg_id, date: p.date, segs: p.code ? [] : p.segs, code: p.code || '', by: 'admin', at: nowS(), note: '' }; facts = facts.filter(x => !(x.tg_id === p.tg_id && x.date === p.date)).concat([f]); return { fact: pubFact(f) }; }
+      case 'fact_delete': facts = facts.filter(x => !(x.tg_id === p.tg_id && x.date === p.date)); return { ok: true };
+      case 'tabel_check': { const m = (p.from || '').slice(0, 7) || intS.tabel.month || t0.slice(0, 7); return tabelMock(p.from || m + '-01', p.to || addDays(t0, -1), true); }
+      case 'tabel_fill': { const r = tabelMock(p.from, p.to, false); intS.tabel.last = { at: nowS(), month: p.from.slice(0, 7), cells: r.cells, pending: r.pending, manual: 0, bad: 2 }; return r; }
+      case 'tabel_start': intS.tabel.month = p.month; return { report: tabelMock(p.month + '-01', addDays(t0, -1), false), int: intS };
+      case 'tabel_pause': intS.tabel.month = ''; return intS;
+      case 'tabel_accept': return { ok: true };
+      case 'disc_month': return discMock(p.month || t0.slice(0, 7));
+      case 'disc_excuse': if (p.on) excused[p.tg_id + '|' + p.date + '|' + p.k] = 1; else delete excused[p.tg_id + '|' + p.date + '|' + p.k]; return { ok: true };
+      case 'bar_patch': { const b = BARS.find(x => x.id === p.id); ['tabel_sheet', 'tabel_pos', 'kind'].forEach(k => { if (p[k] !== undefined) b[k] = p[k]; }); if (p.aliases !== undefined) b.aliases = String(p.aliases).split(/[;,]/).map(x => x.trim()).filter(Boolean); return { bars: BARS }; }
+    }
+    return undefined;
+  }
+
   function call(a, p) {
+    const r15 = call15(a, p);
+    if (r15 !== undefined) return r15;
     switch (a) {
       case 'bootstrap': {
         const u = adm() ? [] : unreadOf(meRec());
-        return { me: meRec(), isAdmin: adm(), isGuest: guest(), version: APP_VERSION, today: t0, bars: BARS.slice().sort((x, y) => x.order - y.order), staff: team(), settings, pendingCount: adm() ? pending() : 0, week: weekData(w0),
+        return { me: meRec(), isAdmin: adm(), isGuest: guest(), version: APP_VERSION, today: t0, bars: BARS.slice().sort((x, y) => x.order - y.order), staff: team(), settings: Object.assign({ marks_round: intS.marks.round }, settings), pendingCount: adm() ? pending() : 0, week: weekData(w0),
           upcoming: guest() ? undefined : shifts.filter(s => s.tg_id === meId() && s.date >= t0 && s.date <= addDays(t0, 13) && weeks[monday(s.date)] === 'published').sort((x, y) => x.date < y.date ? -1 : 1),
-          prefs: guest() ? undefined : { remind_hour: meRec().remind_hour, remind_wish: meRec().remind_wish },
+          prefs: guest() ? undefined : { remind_hour: meRec().remind_hour, remind_wish: meRec().remind_wish, remind_drinks: meRec().remind_drinks },
           plan: guest() ? undefined : { pattern: meRec().pattern, cycle_start: meRec().cycle_start, can_bars: meRec().can_bars, manual: meRec().manual },
           month: guest() ? undefined : monthMock(t0.slice(0, 7)),
           tkUnread: u.length ? { total: u.length, upto: u[0].date, items: u.slice(0, 40) } : null };
       }
-      case 'me_save': { const r = meRec(); if (p.remind_hour !== undefined) r.remind_hour = p.remind_hour === '' ? null : Number(p.remind_hour); if (p.remind_wish !== undefined) r.remind_wish = !!p.remind_wish; return { remind_hour: r.remind_hour, remind_wish: r.remind_wish }; }
+      case 'me_save': { const r = meRec(); if (p.remind_hour !== undefined) r.remind_hour = p.remind_hour === '' ? null : Number(p.remind_hour); if (p.remind_wish !== undefined) r.remind_wish = !!p.remind_wish; if (p.remind_drinks !== undefined) r.remind_drinks = p.remind_drinks === '' ? null : Number(p.remind_drinks); return { remind_hour: r.remind_hour, remind_wish: r.remind_wish, remind_drinks: r.remind_drinks }; }
       case 'tk_ack': { const r = meRec(); r.tk_ack = p.upto > ackOf(r) ? p.upto : r.tk_ack; return { tk_ack: r.tk_ack }; }
       case 'tk_ack_status': {
         const lg = tkData().log;
@@ -2819,9 +3894,9 @@ const MOCK = (function () {
       case 'my_swaps': return swaps.filter(s => s.from_tg === meId() && s.status === 'pending');
       case 'requests_get': return { staff: staff.filter(s => s.status === 'pending'), vacations: vacations.filter(v => v.status === 'pending').map(v => Object.assign({ flags: flags(v, true) }, v)), swaps: swaps.filter(s => s.status === 'pending').map(s => Object.assign({ shift: shifts.find(x => x.id === s.shift_id) || null }, s)) };
       case 'staff_list': return staff.slice().sort((a, b) => a.order - b.order);
-      case 'staff_save': { const s = staff.find(x => x.tg_id === p.tg_id); Object.keys(p).forEach(k => { if (k !== 'tg_id') s[k] = p[k]; }); return s; }
+      case 'staff_save': { const s = staff.find(x => x.tg_id === p.tg_id); Object.keys(p).forEach(k => { if (k !== 'tg_id' && k !== 'tabel_def') s[k] = p[k]; }); if (p.tabel_def !== undefined) s.tabel = Object.assign({}, s.tabel, { def: p.tabel_def }); return s; }
       case 'staff_order': p.ids.forEach((id, i) => { staff.find(s => s.tg_id === id).order = i + 1; }); return {};
-      case 'bars_save': BARS.length = 0; p.items.forEach((b, i) => BARS.push(Object.assign({}, b, { id: b.id || 'b' + Date.now() + i, order: i + 1 }))); return { bars: BARS };
+      case 'bars_save': { const old = BARS.slice(); BARS.length = 0; p.items.forEach((b, i) => { const o = old.find(x => x.id === b.id) || {}; BARS.push(Object.assign({ nfc: o.nfc || 'demo' + i }, b, { tabel_sheet: b.tabel_sheet !== undefined ? b.tabel_sheet : o.tabel_sheet, tabel_pos: b.tabel_pos !== undefined ? b.tabel_pos : o.tabel_pos, id: b.id || 'b' + Date.now() + i, order: i + 1 })); }); return { bars: BARS }; }
       case 'settings_save': Object.assign(settings, p); if (p.tk_visible_archive) bump(); return settings;
     }
     err('Демо: действие ' + a + ' не реализовано');
