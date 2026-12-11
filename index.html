@@ -468,6 +468,62 @@ ol.steps li{margin:4px 0}
 #viewer .pvnav{top:50%;margin-top:-24px;width:40px;height:48px;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font-size:24px;cursor:pointer}
 #viewer .pvnav.l{left:6px}#viewer .pvnav.r{right:6px}
 .tabs button span{white-space:nowrap}
+
+/* ---------- 1.7: фото в фоне, свайп, журнал, правка отчёта, раскладка напитков ---------- */
+.phx.up.rt img{opacity:.35}
+.phx.up.rt .spin{animation:none;border:0;width:24px;height:24px;margin:-12px 0 0 -12px;display:flex;align-items:center;justify-content:center}
+.phx.up.rt .spin::after{content:"↻";color:#fff;font-size:22px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.phx.up.okd img{opacity:1}.phx.up.okd .spin{display:none}
+.phx.big{width:96px;height:96px}
+.phdel{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.62);color:#fff;font-size:12px;line-height:24px;padding:0;cursor:pointer}
+.cki .cb.on.pd{background:rgba(46,158,87,.45);border-color:transparent}
+.swr{position:relative;overflow:hidden}
+.swr>.swc{position:relative;z-index:1;background:var(--rowbg,var(--card));transition:transform .22s ease;touch-action:pan-y}
+.swr>.swc.drag{transition:none}
+.swb{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;justify-content:flex-end;background:var(--danger);visibility:hidden}.swr.on .swb{visibility:visible}
+.swb button{border:0;background:var(--danger);color:#fff;font-size:13px;font-weight:600;width:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;transition:width .15s;padding:0}
+.swb button span{font-size:18px;line-height:1}
+.swr.full .swb button{width:100%;align-items:flex-end;padding-right:22px}
+.pad>.swr,.card>.swr{margin:0 -14px}.pad>.swr>.swc,.card>.swr>.swc{padding:0 14px}
+.dsp{--rowbg:var(--bg)}.dsp.lns>.swr{margin:0 -12px}.dsp.lns>.swr>.swc{padding:0 12px}
+.jl{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--sep);cursor:pointer;font-size:15px;line-height:1.3;text-transform:none;letter-spacing:0}
+.lns .jl:first-child,.card .hrow+.jl{border-top:0}
+.jl .k{flex:1;min-width:0}
+.jl .k small{display:block;color:var(--hint);font-size:13px;margin-top:3px}
+.jl.dn .jx,.jl.dn .jtg,.jl.dn .thumbs{opacity:.55}
+.jcb{width:26px;height:26px;border-radius:50%;border:2px solid var(--hint);background:none;flex:none;margin-top:1px;font-size:14px;font-weight:800;color:#fff;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+.jcb:active{transform:scale(.9)}
+.jcb.on{background:var(--ok);border-color:var(--ok)}
+.jcb[disabled]{cursor:default}
+.jic{width:26px;text-align:center;flex:none;font-size:17px;line-height:26px}
+.jtg{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:3px}
+.jtg b{font-size:13px;margin-right:2px}
+.jt{font-size:12px;font-weight:600;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.jt.buy{background:rgba(42,125,225,.12);color:var(--link)}.jt.out{background:var(--bad-bg);color:var(--danger)}.jt.broken{background:var(--warn-bg);color:var(--warn)}.jt.info{background:rgba(118,118,128,.14);color:var(--hint)}
+.jx{white-space:pre-wrap;word-break:break-word}
+.jl.pend{cursor:default}.jl.pend .jx{opacity:.7}
+.jtext{font-size:16px;line-height:1.4;margin-top:12px;white-space:pre-wrap;word-break:break-word}
+.jbtns{flex-wrap:wrap}.jbtns .btn{flex:1 1 40%}
+.chips.jf .chip.pick{font-size:13px;padding:5px 10px}
+.pcs{font-size:13px;color:var(--warn);margin-top:3px}
+.modc{padding:10px 12px}.modc .btn{background:var(--bg);flex:1}
+.btn.dfill{background:var(--danger);color:#fff}
+.chips.hs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:-14px;margin-right:-14px;padding:0 14px}
+.chips.hs::-webkit-scrollbar{display:none}.chips.hs .chip{flex:none}
+.lockn{margin:0 4px 12px;text-align:center}
+.dsp .it2[data-act]{cursor:pointer}
+.dsp .it2.tk>span{color:var(--link)}
+.tki{font-style:normal;font-size:11px;font-weight:700;color:var(--link);background:rgba(42,125,225,.12);border-radius:5px;padding:0 5px;margin-left:4px;white-space:nowrap}
+.drt .ing{padding:7px 0;font-size:15px}
+.drt .ing:first-child{border-top:0}
+.drt .ing .q{color:var(--text);font-weight:600}
+.drt .ing.big .q{font-size:16px}
+.btlr{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:0 0 8px;font-size:14px}
+.btlc{border:0;border-radius:8px;padding:4px 9px;font-size:13px;background:rgba(118,118,128,.14);color:var(--hint);cursor:pointer;white-space:nowrap}
+.btlc.on{background:var(--ok-bg);color:var(--ok);font-weight:600}
+.tag[data-go]{cursor:pointer}
+div.swr>.swc>.ln2,div.swr>.swc>.jl,div.swr>.swc>.row,div.swr>.swc>.ev{border-top:1px solid var(--sep)}
+.lns>div.swr:first-child>.swc>*,.list h3+div.swr>.swc>*,.list>div.swr:first-child>.swc>*,.card>div.swr:first-child>.swc>*,.card>.bar2+div.swr>.swc>*{border-top:0}
 </style>
 </head>
 <body>
@@ -486,7 +542,7 @@ const CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbyxebY7yMBVDY0gbbF0aH4ZvBBeNwTPr6kEmHYCxNv9CX6rqLZqDXIrOIjSl4EVB8nj/exec',
   PHOTO_DIR: 'photos/'   // папка с фото коктейлей рядом с index.html: photos/Coc005.png
 };
-const APP_VERSION = '1.6';
+const APP_VERSION = '1.7';
 
 /* ======================= ОСНОВА ======================= */
 const tg = window.Telegram && window.Telegram.WebApp;
@@ -729,16 +785,25 @@ function setNote(d, text) {
 }
 
 /** quiet — фоновый запрос (подгрузка заранее, обновление кэша): без полосы загрузки. */
-async function api(action, payload, quiet) {
+async function api(action, payload, quiet, opt) {
   if (!quiet) progress(true);
   try {
     if (DEMO) { await sleep(150); return JSON.parse(JSON.stringify(MOCK.call(action, JSON.parse(JSON.stringify(payload || {}))))); }
     if (!/^https:\/\//.test(CONFIG.API_URL)) throw new Error('В index.html не указан адрес сервера (API_URL)');
-    let r;
+    let r, j;
+    // фоновая загрузка (очередь фото): нет ответа за 75 с — прерываем и повторяем сами (без дублей — у фото метка uid)
+    const ctl = opt && opt.timeout && window.AbortController ? new AbortController() : null;
+    const tmo = ctl ? setTimeout(() => { try { ctl.abort(); } catch (e) {} }, opt.timeout) : null;
+    const net = m => Object.assign(new Error(m), { net: true });
     try {
-      r = await fetch(CONFIG.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, payload: payload || {}, initData: tg.initData }) });
-    } catch (e) { throw new Error('Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.'); }
-    const j = await r.json();
+      r = await fetch(CONFIG.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, payload: payload || {}, initData: tg.initData }), signal: ctl ? ctl.signal : undefined });
+    } catch (e) {
+      clearTimeout(tmo);
+      throw net(e && e.name === 'AbortError' ? 'Сервер долго не отвечает — попробуйте ещё раз' : navigator.onLine === false ? 'Нет интернета — проверьте связь' : 'Сервер не ответил — попробуйте ещё раз');
+    }
+    try { j = await r.json(); }
+    catch (e) { throw net('Сервер Google временно недоступен — попробуйте через минуту'); }
+    finally { clearTimeout(tmo); }
     if (!j.ok && /^Неизвестное действие/.test(j.error || '')) throw new Error('Сервер не знает эту функцию — на нём старая версия скрипта. В Apps Script: «Начать развертывание» → «Управление развертываниями» → ✎ → Версия: «Новая версия» → «Развернуть».');
     if (!j.ok) throw new Error(j.error || 'Ошибка');
     return j.data;
@@ -2327,7 +2392,7 @@ function factMatchesPlan(f, plan) {
 /* ---------- отдача: карточка ---------- */
 function dspHtml(x, o) {
   o = o || {};
-  const its = (x.items || []).map(i => `<div class="it2"><span>${esc(i.n)}</span>${i.q ? `<b>${esc(i.q)}</b>` : ''}</div>`).join('');
+  const its = (x.items || []).map((i, n) => { const tk = drHint(i.n); return `<div class="it2${tk ? ' tk' : ''}" ${!isGuest() && x.id ? `data-act="drBk" data-id="${x.id}" data-i="${n}"` : ''}><span>${esc(i.n)}${tk ? '<i class="tki">ТК ›</i>' : ''}</span>${i.q ? `<b>${esc(i.q)}</b>` : ''}</div>`; }).join('');
   const head = [x.time, x.fmt, x.loc].filter(Boolean).map(esc).join(' · ') || 'Отдача напитков';
   const st = x.done ? `<span class="done">✓ Отдано ${esc(String(x.done.at).slice(11, 16))}${x.done.name ? ' · ' + esc(x.done.name) : ''}</span>` : '<span class="wait">ещё не отдано</span>';
   const canDo = !isGuest() && x.date <= today();
@@ -2787,7 +2852,8 @@ function thumbHtml(p, key, i, o) {
   const st = o.mgr && p.tk ? `<i>${phStamp(p, o.bar)}</i>` : '';
   return `<div class="phx" data-act="phOpen" data-k="${key}" data-i="${i}"><img src="${esc(phUrl(p.id, 320))}" alt="" loading="lazy" onerror="this.parentNode.classList.add('gone')">${st}</div>`;
 }
-function pendThumbs(key) { return (PH.pend[key] || []).map(x => `<div class="phx up"><img src="${x.url}" alt=""><b class="spin"></b></div>`).join(''); }
+/** Фото, которые ещё загружаются (очередь 1.7): крутилка, а без связи — ↻ и «отправится само». */
+function pendThumbs(key) { return upJobs(key).map(j => `<div class="phx up${j.st === 'retry' ? ' rt' : ''}" data-up="${j.uid}"><img src="${j.url}" alt=""><b class="spin"></b></div>`).join(''); }
 
 /* ---------- съёмка: камера, время съёмки из EXIF, сжатие ---------- */
 function pickPhoto(camera) {
@@ -2834,18 +2900,20 @@ async function exifTime(f) {
   return 0;
 }
 function loadImg(src) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('Не удалось открыть фото')); i.src = src; }); }
+/** Сжатие: длинная сторона до 1280 px, JPEG 70% — этикетку и марку видно, а файл в 3–5 раз меньше, чем с камеры. */
+const PH_MAX = 1280, PH_Q = 0.7;
 async function prepPhoto(f) {
-  const taken = (await exifTime(f)) || f.lastModified || Date.now();
-  const age = Math.max(0, Math.round((Date.now() - taken) / 1000));
+  const pick = Date.now();
+  const taken = Math.min(pick, (await exifTime(f)) || f.lastModified || pick);
   const src = URL.createObjectURL(f);
   try {
     const img = await loadImg(src);
-    const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+    const k = Math.min(1, PH_MAX / Math.max(img.naturalWidth, img.naturalHeight));
     const c = document.createElement('canvas');
     c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
     c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-    const url = c.toDataURL('image/jpeg', 0.8);
-    return { b64: url.split(',')[1], age, url };
+    const url = c.toDataURL('image/jpeg', PH_Q);
+    return { b64: url.split(',')[1], url, taken, pick, age: Math.max(0, Math.round((pick - taken) / 1000)) };
   } finally { URL.revokeObjectURL(src); }
 }
 
@@ -2878,6 +2946,7 @@ const dueText = (due, date) => { const d = String(due).slice(0, 10); return hhmm
 /** Строка чек-листа на главной и во вкладке. */
 function ckLine(it, bar, date) {
   const go = `data-go="${ckRoute(it.tpl, bar, date)}"`;
+  if (it.ed) return `<div class="ln2" ${go}><div class="k">${it.kind === 'gen' ? '🧽 Генеральная уборка' : esc(it.name)}<small class="warn2">на правке — нажмите «Сохранить изменения»</small></div><div class="v"><span class="lnk">Сохранить ›</span></div></div>`;
   if (it.kind === 'gen') {
     const r = { sent: ['', 'сдана — ждёт проверки старшего', '<span class="ok2">⏳</span>'], redo: ['bad', 'вернули на доработку — переснять', '<span class="lnk">Исправить ›</span>'], ok: ['', 'проверена', '<span class="ok2">✓</span>'] }[it.st];
     return `<div class="ln2" ${go}><div class="k">🧽 Генеральная уборка<small>${r ? r[1] : (it.out === 'miss' ? '<span class="bad2">не проведена</span>' : 'сегодня по графику · ' + it.n + ' из ' + it.of + ' · с фото')}</small></div><div class="v">${r ? r[2] : `<span class="lnk">${it.n ? 'Продолжить' : 'Начать'} ›</span>`}</div></div>`;
@@ -2887,22 +2956,32 @@ function ckLine(it, bar, date) {
   return `<div class="ln2" ${go}><div class="k">${esc(it.name)}<small>${sub}</small></div><div class="v">${sent ? `<span class="ok2">${it.out === 'late' ? '✓ с опозданием' : '✓ сдан'}</span>` : `<span class="lnk">${it.n ? 'Продолжить' : 'Заполнить'} ›</span>`}</div></div>`;
 }
 const JR_T = { buy: ['📦', 'Затарить'], out: ['❌', 'Закончилось'], broken: ['🔧', 'Сломалось'], info: ['💬', 'Передача'] };
+const JR_ORDER = ['buy', 'out', 'broken', 'info'];
+/** Ярлыки записи (1.7 — несколько; старые записи — один). */
+const jrTypes = j => { const t = (j.types && j.types.length ? j.types : [j.type || 'info']).filter(x => JR_T[x]); return t.length ? t : ['info']; };
+const jrOnlyInfo = j => jrTypes(j).join() === 'info';
+const jrTagsHtml = j => jrOnlyInfo(j) ? '' : jrTypes(j).map(t => `<span class="jt ${t}">${JR_T[t][0]} ${JR_T[t][1]}</span>`).join('');
+/** Строка журнала. Слева — кружок «сделано» (как пункты чек-листа), нажатие на строку — открыть запись. o: bar, photos, mgr, sw. */
 function jrLine(j, o) {
   o = o || {};
-  const done = j.st === 'done';
-  const btn = j.st === 'open' ? `<button class="gbtn" data-act="jrDone" data-id="${j.id}">Сделано</button>` : '';
-  return `<div class="ln2${done ? ' dn' : ''}"><div class="k">${JR_T[j.type][0]} ${o.bar ? `<b>${JR_T[j.type][1]} · ${esc(barName(j.bar_id))}</b> — ` : j.type === 'info' ? '' : JR_T[j.type][1] + ': '}${esc(j.text)}
-    <small>${esc(shortName(staffName(j.by)))} · ${fmtAt(j.at)}${done ? ` · ✓ ${esc(shortName(staffName(j.done_by)))} ${fmtAt(j.done_at)}` : ''}${j.photos && j.photos.length ? ' · фото ' + j.photos.length : ''}</small>
-    ${o.photos && j.photos && j.photos.length ? `<div class="thumbs">${j.photos.map((p, i) => thumbHtml(p, 'jr' + j.id, i, { mgr: o.mgr, bar: j.bar_id })).join('')}</div>` : ''}</div><div class="v">${btn}</div></div>`;
+  const done = j.st === 'done', open = j.st === 'open';
+  const cb = open ? `<button class="jcb" data-act="jrDone" data-id="${j.id}" aria-label="Отметить: сделано"></button>`
+    : done ? `<button class="jcb on" ${j.um ? `data-act="jrDone" data-id="${j.id}" aria-label="Вернуть в открытые"` : 'disabled'}>✓</button>`
+    : '<span class="jic">💬</span>';
+  const sub = `${esc(shortName(staffName(j.by)))} · ${fmtAt(j.at)}${j.ed_at ? ' · изм.' : ''}${j.photos && j.photos.length && !o.photos ? ' · фото ' + j.photos.length : ''}${done ? ` · <span class="ok2">✓ ${esc(shortName(staffName(j.done_by)))} ${fmtAt(j.done_at)}</span>` : ''}`;
+  const html = `<div class="jl${done ? ' dn' : ''}" data-act="jrOpen" data-id="${j.id}">${cb}<div class="k">${o.bar || jrTagsHtml(j) ? `<div class="jtg">${o.bar ? `<b>${esc(barName(j.bar_id))}</b>` : ''}${jrTagsHtml(j)}</div>` : ''}<div class="jx">${esc(j.text || '📷 фото')}</div>
+    <small>${sub}</small>${o.photos && j.photos && j.photos.length ? `<div class="thumbs">${j.photos.map((p, i) => thumbHtml(p, 'jr' + j.id, i, { mgr: o.mgr, bar: j.bar_id })).join('')}</div>` : ''}</div></div>`;
+  return o.sw && j.m ? swWrap('jr', j.id, html) : html;
 }
-function regJrPhotos(list, mgr) { list.forEach(j => { if (j.photos && j.photos.length) PH.lists['jr' + j.id] = j.photos.map(p => Object.assign({ mgr, bar: j.bar_id, cap: JR_T[j.type][1] + ': ' + j.text }, p)); }); }
+function regJrPhotos(list, mgr) { list.forEach(j => { JR_BY[j.id] = j; if (j.photos && j.photos.length) PH.lists['jr' + j.id] = j.photos.map(p => Object.assign({ mgr, bar: j.bar_id, cap: jrTypes(j).map(t => JR_T[t][1]).join(' · ') + ': ' + (j.text || '') }, p)); }); }
+const JR_BY = {};   // записи журнала, которые сейчас на экране, — для шторки записи
 
 /** Блок на главной: чек-листы, ген. уборка, подключение алкоголя, передача смены. */
 function ckHomeBlock(ck) {
   if (!ck || !ck.bars || !ck.bars.length) return '';
   let h = '';
   ck.bars.forEach(b => {
-    h += `<div class="sub2">✅ Чек-листы${ck.bars.length > 1 ? ' · ' + esc(barName(b.id)) : ''}</div><div class="dsp lns">${b.items.map(it => ckLine(it, b.id, ck.date)).join('')}`;
+    h += `<div class="sub2">✅ Чек-листы${ck.bars.length > 1 ? ' · ' + esc(barName(b.id)) : ''}</div><div class="dsp lns">${prevCloseLine(b.prev)}${b.items.map(it => ckLine(it, b.id, ck.date)).join('')}`;
     h += `<div class="ln2" data-go="/ck/alc"><div class="k">🍾 Подключение алкоголя<small>${ck.alc ? 'сегодня отправлено ' + plural(ck.alc, 'фото', 'фото', 'фото') : 'сфотографируйте подключённый алкоголь'}</small></div><div class="v"><span class="lnk">📷 Добавить ›</span></div></div></div>`;
     if (b.jr.length) {
       regJrPhotos(b.jr, false);
@@ -2927,6 +3006,7 @@ function ckSeniorHome(ck) {
     h += '</div>';
   }
   if (ck.jrAll && ck.jrAll.length) {
+    regJrPhotos(ck.jrAll, true);
     h += `<div class="card"><div class="hrow"><b style="font-size:17px">Передача смены</b><span class="lnk" data-go="/ck" data-seg="jr">все бары ›</span></div>${ck.jrAll.map(j => jrLine(j, { bar: true })).join('')}</div>`;
   }
   if (isSenior() && ck.duty === false && (chk.length || (ck.jrAll && ck.jrAll.length))) h += `<div class="note small">🔕 Сейчас вы не на смене — бот не беспокоит. Проверки и «закончилось / сломалось» копятся здесь и придут одним сообщением в начале вашей смены.</div>`;
@@ -2967,7 +3047,9 @@ async function ckMy() {
   if (!ck.bars.length) h += `<div class="card empty">Сегодня по графику смены нет.<div class="sub" style="margin-top:6px">Если вы всё-таки на баре — откройте его чек-листы ниже.</div></div>`;
   ck.bars.forEach(b => {
     regJrPhotos(b.jr, ck.mgr);
-    h += `<div class="list"><h3>${esc(barName(b.id))} · ${ck.date === today() ? 'сегодня' : fmtDay(ck.date)}</h3><div class="lns pad">${b.items.map(it => ckLine(it, b.id, ck.date)).join('')}</div></div>`;
+    // свой сданный отчёт можно удалить свайпом (12 часов)
+    const line = it => it.m && it.rep ? swWrap('ck', it.rep, ckLine(it, b.id, ck.date), `data-t="${esc((it.kind === 'gen' ? 'Ген. уборка' : it.name) + ' · ' + barName(b.id))}" data-by="${esc(it.by || '')}"`) : ckLine(it, b.id, ck.date);
+    h += `<div class="list"><h3>${esc(barName(b.id))} · ${ck.date === today() ? 'сегодня' : fmtDay(ck.date)}</h3><div class="lns pad">${prevCloseLine(b.prev)}${b.items.map(line).join('')}</div></div>`;
   });
   h += `<div class="list"><div class="row" data-go="/ck/alc"><div class="main"><div class="t">🍾 Подключение алкоголя</div><div class="s">${ck.alc ? 'сегодня отправлено ' + plural(ck.alc, 'фото', 'фото', 'фото') : 'сфотографировать и отправить'}</div></div><span class="chev">›</span></div>
     <div class="row" data-act="ckOther"><div class="main"><div class="t">Чек-листы другого бара</div><div class="s">если помогаете на другом баре</div></div><span class="chev">›</span></div></div>`;
@@ -2991,8 +3073,9 @@ async function ckDayView() {
         sub = `${esc(shortName(staffName(it.by)))} · срок ${hhmm(it.due)}`;
       } else if (it.out === 'miss') { v = '<span class="bad2">✗ не сдан</span>'; sub = `срок ${hhmm(it.due)} · отмечено ${it.n} из ${it.of}`; }
       else { v = `<span class="mute">${it.st === 'doing' ? 'идёт' : 'позже'}</span>`; sub = `срок ${hhmm(it.due)}${it.n ? ' · отмечено ' + it.n + ' из ' + it.of : ''}`; }
-      const tags = (it.y ? `<span class="chip warn tiny">${plural(it.y, 'фото', 'фото', 'фото')} снято 10–30 мин назад</span>` : '') + (it.r ? `<span class="chip bad tiny">${plural(it.r, 'фото', 'фото', 'фото')} снято больше 30 мин назад</span>` : '') + (it.skip ? `<span class="chip gray tiny">не сделано пунктов: ${it.skip}</span>` : '');
-      h += `<div class="ln2" ${go}><div class="k">${it.kind === 'gen' ? '🧽 ' : ''}${esc(it.name)}<small>${sub}</small>${tags ? `<div>${tags}</div>` : ''}</div><div class="v">${v}</div></div>`;
+      const tags = (it.ed ? '<span class="chip info tiny">на правке</span>' : '') + (it.y ? `<span class="chip warn tiny">${plural(it.y, 'фото', 'фото', 'фото')} снято 10–30 мин назад</span>` : '') + (it.r ? `<span class="chip bad tiny">${plural(it.r, 'фото', 'фото', 'фото')} снято больше 30 мин назад</span>` : '') + (it.skip ? `<span class="chip gray tiny">не сделано пунктов: ${it.skip}</span>` : '');
+      const row = `<div class="ln2" ${go}><div class="k">${it.kind === 'gen' ? '🧽 ' : ''}${esc(it.name)}<small>${sub}</small>${tags ? `<div>${tags}</div>` : ''}</div><div class="v">${v}</div></div>`;
+      h += it.m && it.rep ? swWrap('ck', it.rep, row, `data-t="${esc((it.kind === 'gen' ? 'Ген. уборка' : it.name) + ' · ' + barName(b.id))}" data-by="${esc(it.by || '')}"`) : row;
     });
     h += '</div>';
   });
@@ -3070,7 +3153,8 @@ async function genView() {
     hot.forEach(x => {
       const st = GEN_ST[x.st] || ['', x.st];
       const sub = x.sent_by ? `сдано: ${esc(shortName(staffName(x.sent_by)))} ${fmtAt(x.sent_at)} · ${x.photos} фото` : x.people.length ? 'на смене: ' + x.people.map(p => esc(shortName(staffName(p)))).join(', ') : 'на смене никого';
-      h += `<div class="row" data-act="genDay" data-b="${x.bar_id}" data-d="${x.date}"><span class="dot" style="background:${esc((barById(x.bar_id) || {}).color || '#8e8e93')}"></span><div class="main"><div class="t">${esc(barName(x.bar_id))} · ${x.date === t ? 'сегодня' : fmtDay(x.date)}</div><div class="s">${sub}</div>${x.move ? `<div class="s">перенесена с ${fmtDM(x.move.from)}: ${esc(x.move.why)}</div>` : ''}<span class="chip tiny ${st[0]}">${st[1]}</span></div><span class="chev">›</span></div>`;
+      const row = `<div class="row" data-act="genDay" data-b="${x.bar_id}" data-d="${x.date}"><span class="dot" style="background:${esc((barById(x.bar_id) || {}).color || '#8e8e93')}"></span><div class="main"><div class="t">${esc(barName(x.bar_id))} · ${x.date === t ? 'сегодня' : fmtDay(x.date)}</div><div class="s">${sub}</div>${x.move ? `<div class="s">перенесена с ${fmtDM(x.move.from)}: ${esc(x.move.why)}</div>` : ''}<span class="chip tiny ${st[0]}">${st[1]}</span></div><span class="chev">›</span></div>`;
+      h += x.m && x.rep ? swWrap('ck', x.rep, row, `data-t="${esc('Ген. уборка · ' + barName(x.bar_id))}" data-by="${esc(x.sent_by || '')}"`) : row;
     });
     h += '</div>';
   }
@@ -3086,14 +3170,21 @@ async function jrView() {
   if (S.jrBar === undefined) S.jrBar = mine && !ckMgr() && !isSenior() && !isAdmin() ? mine.bar_id : '';   // старшему и бар-менеджеру — сразу все бары
   const used = [...new Set(list.map(j => j.bar_id))];
   const bs = bars().filter(b => b.active !== false && b.kind !== 'event' && (used.includes(b.id) || b.id === S.jrBar));
-  let h = `<div class="chips" style="margin-bottom:10px"><button class="chip pick${!S.jrBar ? ' on' : ''}" data-act="jrBar" data-b="">Все</button>${bs.map(b => `<button class="chip pick${S.jrBar === b.id ? ' on' : ''}" data-act="jrBar" data-b="${b.id}">${esc(b.name)}</button>`).join('')}</div>`;
-  const vis = list.filter(j => !S.jrBar || j.bar_id === S.jrBar), mgr = ckMgr();
+  const lbl = S.jrLbl || '';
+  const inBar = list.filter(j => !S.jrBar || j.bar_id === S.jrBar);
+  const cnt = t => inBar.filter(j => j.st === 'open' && jrTypes(j).includes(t)).length;
+  let h = `<div class="chips hs" style="margin-bottom:8px"><button class="chip pick${!S.jrBar ? ' on' : ''}" data-act="jrBar" data-b="">Все бары</button>${bs.map(b => `<button class="chip pick${S.jrBar === b.id ? ' on' : ''}" data-act="jrBar" data-b="${b.id}">${esc(b.name)}</button>`).join('')}</div>`;
+  h += `<div class="chips jf hs"><button class="chip pick${!lbl ? ' on' : ''}" data-act="jrLbl" data-l="">Все ярлыки</button>${JR_ORDER.map(t => { const n = t === 'info' ? 0 : cnt(t); return `<button class="chip pick${lbl === t ? ' on' : ''}" data-act="jrLbl" data-l="${t}">${JR_T[t][0]} ${JR_T[t][1]}${n ? ' · ' + n : ''}</button>`; }).join('')}</div>`;
+  const vis = inBar.filter(j => !lbl || jrTypes(j).includes(lbl)), mgr = ckMgr();
   regJrPhotos(vis, mgr);
+  // ещё отправляются (нет связи — уйдут сами)
+  const pend = upJobs('jr').filter(x => !S.jrBar || x.jr.bar === S.jrBar);
+  if (pend.length) h += `<div class="list"><h3>Отправляется · ${pend.length}</h3><div class="lns pad">${pend.map(x => `<div class="jl pend"><span class="jic">${x.st === 'retry' ? '↻' : '⏳'}</span><div class="k">${x.jr.types.join() === 'info' ? '' : `<div class="jtg">${x.jr.types.map(t => `<span class="jt ${t}">${JR_T[t][0]} ${JR_T[t][1]}</span>`).join('')}</div>`}<div class="jx">${esc(x.jr.text || '📷 фото')}</div><small>${x.st === 'retry' ? 'нет связи — отправится само · <span class="lnk" data-act="upRetry">Повторить сейчас</span>' : 'отправляется…'}</small>${x.photos.length ? `<div class="thumbs">${x.photos.map(p => `<div class="phx up${x.st === 'retry' ? ' rt' : ''}"><img src="${p.url}" alt=""><b class="spin"></b></div>`).join('')}</div>` : ''}</div></div>`).join('')}</div></div>`;
   const open = vis.filter(j => j.st === 'open'), day = vis.filter(j => j.st !== 'open' && j.st !== 'done'), done = vis.filter(j => j.st === 'done');
-  const blk = (t, l, dim) => l.length ? `<div class="list${dim ? ' dim' : ''}"><h3>${t}</h3><div class="lns pad">${l.map(j => jrLine(j, { bar: !S.jrBar, photos: true, mgr })).join('')}</div></div>` : '';
+  const blk = (t, l, dim) => l.length ? `<div class="list${dim ? ' dim' : ''}"><h3>${t}</h3><div class="lns pad">${l.map(j => jrLine(j, { bar: !S.jrBar, photos: true, mgr, sw: true })).join('')}</div></div>` : '';
   h += blk('Открытые · ' + open.length, open) + blk('Передача за 3 дня', day) + blk('Сделано', done.slice(0, 15), true);
-  if (!vis.length) h += `<div class="card empty">Записей нет. «+ Запись» — что затарить, что закончилось или сломалось, что передать следующей смене.</div>`;
-  h += `<div class="sub" style="margin:0 4px 12px">«Затарить», «Закончилось» и «Сломалось» висят, пока кто-то не нажмёт «Сделано». О «закончилось» и «сломалось» сразу узнаёт старший — в его рабочие дни.</div>`;
+  if (!vis.length && !pend.length) h += `<div class="card empty">${lbl || S.jrBar ? 'С таким фильтром записей нет' : 'Записей нет. «+ Запись» — что затарить, что закончилось или сломалось, что передать следующей смене.'}</div>`;
+  h += `<div class="sub" style="margin:0 4px 12px">Кружок слева — «сделано»: запись уйдёт вниз. «Затарить», «Закончилось» и «Сломалось» висят, пока кто-то не отметит. О «закончилось» и «сломалось» сразу узнаёт старший — когда он на смене. Свою запись можно изменить или удалить 12 часов: нажмите на неё или смахните влево.</div>`;
   return h;
 }
 
@@ -3120,12 +3211,14 @@ async function alcView() {
     const last = g.items[g.items.length - 1];
     const right = g.st === 'done' ? `<div class="r" style="font-size:12px;color:var(--ok)">✓ учтено<br>${fmtDM(last.done_at.slice(0, 10))} · ${esc(shortName(staffName(last.done_by)))}</div>`
       : can('alc', 2) ? `<button class="btn small primary" data-act="alcDone" data-ids="${g.items.map(a => a.id).join(',')}">Учесть</button>` : '';
-    h += `<div class="ev${g.st === 'done' ? ' dn' : ''}"><span class="dot" style="background:${esc((barById(g.bar_id) || {}).color || '#8e8e93')};margin-top:6px"></span><div class="m"><b>${esc(barName(g.bar_id) || 'бар не определён')}</b> · ${esc(shortName(staffName(g.by)))}<small>снято в ${hhmm(g.items[0].tk) || hhmm(g.items[0].at)} · ${plural(g.items.length, 'фото', 'фото', 'фото')}</small>
+    const ev = `<div class="ev${g.st === 'done' ? ' dn' : ''}"><span class="dot" style="background:${esc((barById(g.bar_id) || {}).color || '#8e8e93')};margin-top:6px"></span><div class="m"><b>${esc(barName(g.bar_id) || 'бар не определён')}</b> · ${esc(shortName(staffName(g.by)))}<small>снято в ${hhmm(g.items[0].tk) || hhmm(g.items[0].at)} · ${plural(g.items.length, 'фото', 'фото', 'фото')}</small>
       <div class="thumbs">${PH.lists[key].map((p, i) => thumbHtml(p, key, i, { mgr: true, bar: g.bar_id })).join('')}</div>${maxAg > 600 ? `<div>${phAgeTag(maxAg).replace('снято ', 'отправлено через ').replace(' назад', '')}</div>` : ''}</div>${right}</div>`;
+    h += g.items.every(a => a.m) ? swWrap('alc', g.items.map(a => a.id).join(','), ev, `data-by="${esc(g.by)}" data-st="${g.st}" data-n="${g.items.length}" data-t="${esc(barName(g.bar_id) + ', ' + hhmm(g.items[0].at))}"`) : ev;
   });
   if (curD) h += '</div>';
   if (!vis.length) h += `<div class="card empty">${f === 'undone' ? 'Всё учтено 👌' : 'Фото пока нет'}</div>`;
-  h += `<div class="sub" style="margin:0 4px 12px">Бар — из графика смены, время — когда сделано фото: на фото штамп (его видите только вы и старший). Нажатие на фото — на весь экран, можно увеличить этикетку и марку.${can('alc', 2) ? ' «Учесть» — отметка для вас, чтобы видеть, что уже обработано.' : ''}</div>`;
+  if (modMgr() && list.some(a => a.st === 'done')) h += `<button class="btn block" data-act="alcDelDone" style="margin-bottom:12px;color:var(--danger)">🗑 Удалить все учтённые</button>`;
+  h += `<div class="sub" style="margin:0 4px 12px">Бар — из графика смены, время — когда сделано фото: на фото штамп (его видите только вы и старший). Нажатие на фото — на весь экран, можно увеличить этикетку и марку.${can('alc', 2) ? ' «Учесть» — отметка для вас, чтобы видеть, что уже обработано.' : ''}${modMgr() ? ' Удалить — смахните группу влево (чужие неучтённые — с причиной, сотрудник получит сообщение).' : ''}</div>`;
   return h;
 }
 const tsMin = s => { const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) / 60000 : 0; };
@@ -3134,8 +3227,10 @@ async function viewCkAlc() {
   PH.lists.alcMine = mine.map(a => ({ id: a.photo, cap: 'Подключение алкоголя', del: a.id }));
   let h = `<div class="screen">${hdr('Подключение алкоголя')}
     <div class="card" style="text-align:center;padding:22px 14px"><div style="font-size:46px">📷</div><button class="btn primary block" data-act="alcShoot" style="margin-top:12px">Сфотографировать</button><div class="sub" style="margin-top:8px">Можно несколько фото подряд. Больше ничего заполнять не нужно</div></div>`;
-  const pend = pendThumbs('alc');
-  if (mine.length || pend) h += `<div class="list"><h3>Сегодня отправлено · ${mine.length}</h3><div class="pad"><div class="thumbs">${mine.map((a, i) => `<div class="phx" data-act="alcDel" data-id="${a.id}" data-i="${i}"><img src="${esc(phUrl(a.photo, 320))}" alt="" loading="lazy" onerror="this.parentNode.classList.add('gone')"></div>`).join('')}${pend}</div><div class="sub" style="margin-top:8px">✓ всё отправлено · ошиблись — нажмите на фото и удалите</div></div></div>`;
+  const pend = pendThumbs('alc'), q = upJobs('alc');
+  const st = q.some(j => j.st === 'retry') ? `<span class="warn2">Нет связи — ${q.length === 1 ? 'фото отправится само' : q.length + ' фото отправятся сами'}, как только появится интернет.</span> <span class="lnk" data-act="upRetry">Повторить сейчас</span>`
+    : q.length ? `⏳ Отправляется ${plural(q.length, 'фото', 'фото', 'фото')} — можно снимать дальше` : '✓ всё отправлено · ошиблись — нажмите на фото и удалите (12 часов)';
+  if (mine.length || pend) h += `<div class="list"><h3>Сегодня отправлено · ${mine.length}</h3><div class="pad"><div class="thumbs">${mine.map((a, i) => `<div class="phx" ${a.m === false ? `data-act="phOpen" data-k="alcMine" data-i="${i}"` : `data-act="alcDel" data-id="${a.id}" data-i="${i}"`}><img src="${esc(phUrl(a.photo, 320))}" alt="" loading="lazy" onerror="this.parentNode.classList.add('gone')">${a.st === 'done' ? '<i>✓ учтено</i>' : ''}</div>`).join('')}${pend}</div><div class="sub" style="margin-top:8px">${st}</div></div></div>`;
   return h + '</div>';
 }
 
@@ -3147,69 +3242,98 @@ async function viewCkRep(a, b, c) {
     S.ck = { key, d, q: a === 'id' ? { rep: d.rep.id } : { tpl: a, bar: b, date: c }, path: path() };
     if (d.rep.id) S.ck.q = { rep: d.rep.id };
   }
-  const D = S.ck.d, r = D.rep, mgr = ckMgr(), isGen = r.kind === 'gen';
-  const done = r.items.filter(i => i.d || i.c).length, all = r.items.length;
+  const D = S.ck.d, r = D.rep, mgr = ckMgr(), isGen = r.kind === 'gen', ckk = ckKey(D), mod = D.mod || {};
+  const pc = id => upJobs(ckk + '|' + id).length;   // фото пункта, которые ещё загружаются
+  const done = r.items.filter(i => i.d || i.c || (i.cam && i.ph.length + pc(i.id) >= i.cam)).length, all = r.items.length;
   const title = D.tpl.name + ' · ' + barName(D.bar);
-  let h = `<div class="screen">${hdr(isGen ? 'Ген. уборка · ' + barName(D.bar) : title)}`;
+  const reopened = !!r.sent0;
+  // бар-менеджер и старший с правом — «•••»: изменить / удалить чужой отчёт
+  const more = mod.ok && mod.mgr && !reopened && r.id && ['sent', 'ok', 'doing', 'redo'].includes(r.st) ? `<button class="btn small" data-act="ckMore" aria-label="Ещё">•••</button>` : '';
+  let h = `<div class="screen">${hdr(isGen ? 'Ген. уборка · ' + barName(D.bar) : title, { right: more })}`;
   const dayTxt = D.date === today() ? 'сегодня' : fmtDay(D.date);
-  if (r.st === 'new' || r.st === 'doing') {
+  if (reopened) {
+    h += `<div class="note info">✏️ Правка сданного отчёта · сдан ${fmtAt(r.sent0)} — время сдачи не изменится. Поправьте и нажмите «Сохранить изменения»${isGen && r.chk_by ? '. Если поменяете проверенный пункт, подпись снимется и старший проверит его снова' : ''}.</div>`;
+    h += `<div class="sub" style="margin:0 4px">${dayTxt} · отмечено ${done} из ${all}</div><div class="prog"><b style="width:${all ? Math.round(done / all * 100) : 0}%"></b></div>`;
+  } else if (r.st === 'new' || r.st === 'doing') {
     h += `<div class="sub" style="margin:-6px 4px 0">${dayTxt} · сдать до ${hhmm(D.due)}${String(D.due).slice(0, 10) !== D.date ? ' (ночью)' : ''} · отмечено ${done} из ${all}${D.canEdit ? ' · каждая галочка сохраняется сразу' : ''}</div><div class="prog"><b style="width:${all ? Math.round(done / all * 100) : 0}%"></b></div>`;
     if (D.gen && D.gen.f) h += `<div class="note info">Перенесена с ${fmtDM(D.gen.f)}: ${esc(D.gen.why)}</div>`;
   } else if (r.st === 'sent') {
-    h += `<div class="note ${isGen ? 'warn' : 'ok'}">${isGen ? '⏳ Ждёт проверки' : '✓ Сдан'} · ${esc(staffName(r.sent_by))} ${fmtAt(r.sent_at)}</div>`;
+    h += `<div class="note ${isGen ? 'warn' : 'ok'}">${isGen ? '⏳ Ждёт проверки' : '✓ Сдан'} · ${esc(staffName(r.sent_by))} ${fmtAt(r.sent_at)}${r.ed_at ? ` · <span style="white-space:nowrap">изменён ${fmtAt(r.ed_at)}${r.ed_by && r.ed_by !== r.sent_by ? ' (' + esc(shortName(staffName(r.ed_by))) + ')' : ''}</span>` : ''}</div>`;
   } else if (r.st === 'redo') {
     const n = r.items.filter(i => i.rv === 'redo').length;
     h += `<div class="note bad">↺ Вернули на доработку: ${plural(n, 'пункт', 'пункта', 'пунктов')}. Переснимите и отправьте снова.</div>`;
   }
   if (r.st === 'ok') {
-    h += `<div class="sig"><div class="ok2" style="font-size:17px">✓ Проверено — все работы проведены</div><div style="font-size:15px;margin-top:6px">${esc(r.chk_name || staffName(r.chk_by))}${r.chk_pos ? ' · ' + esc(r.chk_pos) : ''}</div><div class="sub">${r.chk_user ? '@' + esc(r.chk_user) + ' · ' : ''}${fmtLong(r.chk_at.slice(0, 10))} в ${hhmm(r.chk_at)}</div><div class="sub" style="font-size:12px;margin-top:6px">Подпись — вход через Telegram. Изменить или удалить её нельзя</div></div>`;
+    h += `<div class="sig"><div class="ok2" style="font-size:17px">✓ Проверено — все работы проведены</div><div style="font-size:15px;margin-top:6px">${esc(r.chk_name || staffName(r.chk_by))}${r.chk_pos ? ' · ' + esc(r.chk_pos) : ''}</div><div class="sub">${r.chk_user ? '@' + esc(r.chk_user) + ' · ' : ''}${fmtLong(r.chk_at.slice(0, 10))} в ${hhmm(r.chk_at)}</div><div class="sub" style="font-size:12px;margin-top:6px">Подпись — вход через Telegram. ${isAdmin() ? 'Если вы измените проверенный пункт, подпись снимется' : 'Изменить или удалить её может только бар-менеджер'}</div></div>`;
   }
-  if (mgr && r.hist && r.hist.length && isGen) {
-    const A = { sent: 'сдано на проверку', redo: 'возвращено на доработку', resent: 'переделано и отправлено', ok: 'проверено ✓' };
-    h += `<div class="list"><h3>История</h3><div class="pad hist">${r.hist.map(x => `<div><span>${fmtAt(x.at)}</span> — ${esc(shortName(staffName(x.by)))}: ${A[x.a] || x.a}${x.t ? ' «' + esc(x.t) + '»' : ''}</div>`).join('')}</div></div>`;
+  // свой сданный отчёт: изменить / удалить — 12 часов
+  if (!reopened && mod.own && !mod.mgr && ['sent', 'ok'].includes(r.st)) {
+    if (mod.ok) {
+      const left = Math.max(0, tsMin(mod.till) - tsMin(nowLocal()));
+      h += `<div class="card modc"><div class="btns" style="margin:0"><button class="btn" data-act="ckEdit">✏️ Изменить</button><button class="btn danger" data-act="ckDelAsk">🗑 Удалить</button></div><div class="sub" style="text-align:center;margin-top:8px">можно до ${hhmm(mod.till)}${String(mod.till).slice(0, 10) !== today() ? ' (' + fmtDM(String(mod.till).slice(0, 10)) + ')' : ''} · ещё ${minText(left)}</div></div>`;
+    } else {
+      const why = isGen && (r.st === 'ok' || r.chk_by) ? 'Подписанную уборку меняет только бар-менеджер' : isGen && r.items.some(i => i.rv) ? 'Старший уже проверяет — изменить или удалить нельзя' : 'Изменить или удалить уже нельзя — прошло 12 часов';
+      h += `<div class="sub lockn">🔒 ${why}</div>`;
+    }
+  }
+  const HA = { sent: isGen ? 'сдано на проверку' : 'сдан', redo: 'возвращено на доработку', resent: 'переделано и отправлено', ok: 'проверено ✓', reopen: 'открыт для правки', edited: 'изменения сохранены', unsign: 'подпись снята — проверить снова', del: 'удалён', restored: 'правку не сохранили — вернули как было' };
+  if (mgr && r.hist && r.hist.length && (isGen || r.hist.some(x => x.a !== 'sent'))) {
+    h += `<div class="list"><h3>История</h3><div class="pad hist">${r.hist.map(x => `<div><span>${fmtAt(x.at)}</span> — ${esc(shortName(staffName(x.by)) || 'автоматически')}: ${HA[x.a] || x.a}${x.t ? ' «' + esc(x.t) + '»' : ''}</div>`).join('')}</div></div>`;
   }
   // пункты по разделам
   const secs = [];
   r.items.forEach(i => { let s = secs.find(x => x.t === i.sec); if (!s) secs.push(s = { t: i.sec, l: [] }); s.l.push(i); });
   const review = D.canReview;
   const allPh = PH.lists.ckall = [];   // все фото отчёта подряд — в просмотре листаются от пункта к пункту
+  let waitNet = false;
   secs.forEach(s => {
     h += `<div class="list">${s.t ? `<h3>${esc(s.t)}</h3>` : ''}`;
     s.l.forEach(i => {
-      const k = 'ck' + i.id, base = allPh.length;
+      const k = ckk + '|' + i.id, base = allPh.length, np = pc(i.id);
+      if (upJobs(k).some(j => j.st === 'retry')) waitNet = true;
       i.ph.forEach(p => allPh.push(Object.assign({ mgr, bar: D.bar, cap: i.t, item: i.id, review, rv: i.rv }, p)));
       const editable = D.canEdit && (r.st !== 'redo' || i.rv === 'redo');
-      const st = i.d ? 'on' : i.c ? 'x' : '';
-      const who = i.d ? `${esc(shortName(staffName(i.d)))} · ${hhmm(i.at)}` : '';
-      let x = `<div class="cki"><button class="cb ${st}" ${editable ? `data-act="ckTick" data-i="${i.id}"` : 'disabled'}>${st === 'on' ? '✓' : st === 'x' ? '!' : ''}</button><div class="m"><div class="t">${esc(i.t)}${i.cam ? `<span class="cam">📷 ${i.cam > 1 ? 'мин. ' + i.cam : i.cam}</span>` : ''}</div>`;
+      // фото ещё загружается, но его хватает — пункт уже отмечен (сервер отметит сам)
+      const pendOn = !i.d && !i.c && i.cam && np && i.ph.length + np >= i.cam;
+      const st = i.d ? 'on' : pendOn ? 'on pd' : i.c ? 'x' : '';
+      const who = i.d ? `${esc(shortName(staffName(i.d)))} · ${hhmm(i.at)}` : pendOn ? 'фото загружается…' : '';
+      let x = `<div class="cki"><button class="cb ${st}" ${editable && !pendOn ? `data-act="ckTick" data-i="${i.id}"` : 'disabled'}>${st.startsWith('on') ? '✓' : st === 'x' ? '!' : ''}</button><div class="m"><div class="t">${esc(i.t)}${i.cam ? `<span class="cam">📷 ${i.cam > 1 ? 'мин. ' + i.cam : i.cam}</span>` : ''}</div>`;
       if (i.h) x += `<div class="s">${esc(i.h)}</div>`;
       if (who) x += `<div class="s">${who}</div>`;
       const thumbs = i.ph.map((p, n) => thumbHtml(p, 'ckall', base + n, { mgr, bar: D.bar })).join('') + pendThumbs(k);
       if (thumbs) x += `<div class="thumbs">${thumbs}</div>`;
       if (mgr) { const mx = Math.max(0, ...i.ph.map(p => p.ag || 0)); if (mx > 600) x += `<div>${phAgeTag(mx)}</div>`; }
-      if (i.cam && editable) x += `<button class="shoot" data-act="ckShoot" data-i="${i.id}">📷 ${i.ph.length ? (i.rv === 'redo' ? 'Переснять' : 'Ещё фото') : 'Сфотографировать'}</button>`;
+      if (i.cam && editable) x += `<button class="shoot" data-act="ckShoot" data-i="${i.id}">📷 ${i.ph.length + np ? (i.rv === 'redo' ? 'Переснять' : 'Ещё фото') : 'Сфотографировать'}</button>${i.ph.length ? `<span class="lnk small" data-act="ckPhDelAsk" data-i="${i.id}" style="margin-left:12px">Убрать фото</span>` : ''}`;
       if (i.c && !i.d) x += `<div class="cmt">Не сделано: ${esc(i.c)} · ${esc(shortName(staffName(i.cb)))}</div>`;
-      if (editable && !i.d) x += `<span class="lnk small" data-act="ckSkip" data-i="${i.id}">${i.c ? 'Изменить причину' : 'Не сделано? Указать причину'}</span>`;
+      if (editable && !i.d && !pendOn) x += `<span class="lnk small" data-act="ckSkip" data-i="${i.id}">${i.c ? 'Изменить причину' : 'Не сделано? Указать причину'}</span>`;
       if (i.rv === 'redo') x += `<div class="cmt r">↺ Переделать: ${esc(i.rc)} · ${esc(shortName(staffName(i.rby)))}</div>`;
       if (i.fx && !i.rv && isGen) x += `<span class="chip info tiny">переделано</span>`;
       if (review) x += `<div class="rvb"><button class="gbtn${i.rv === 'ok' ? ' on' : ''}" data-act="ckRv" data-i="${i.id}" data-v="ok">✓ Принять</button><button class="btn small danger${i.rv === 'redo' ? ' on' : ''}" data-act="ckRedoAsk" data-i="${i.id}">↺ Переделать</button></div>`;
-      else if (isGen && r.st === 'sent' && i.rv === 'ok') x += `<span class="chip ok tiny">✓ принято</span>`;
+      else if (isGen && (r.st === 'sent' || reopened) && i.rv === 'ok') x += `<span class="chip ok tiny">✓ принято</span>`;
       h += x + '</div></div>';
     });
     h += '</div>';
   });
-  if (D.canEdit && (r.kind === 'close' || r.kind === 'other') && r.st !== 'redo') {
-    const n = S.ckNote || (S.ckNote = { type: 'info', text: '' });
-    h += `<div class="list"><h3>Что передать следующей смене</h3><div class="pad"><div class="chips" style="margin-bottom:8px">${Object.keys(JR_T).map(t => `<button class="chip pick${n.type === t ? ' on' : ''}" data-act="ckNoteType" data-t="${t}">${JR_T[t][0]} ${JR_T[t][1]}</button>`).join('')}</div>
-      <textarea id="cknote" data-input="ckNote" placeholder="Например: сироп ваниль — последняя бутылка" style="min-height:64px">${esc(n.text)}</textarea><div class="sub" style="margin-top:6px">Можно пропустить. Запись уйдёт в журнал передачи смены</div></div></div>`;
+  if (D.canEdit && (r.kind === 'close' || r.kind === 'other') && r.st !== 'redo' && !reopened) {
+    const n = S.ckNote || (S.ckNote = { types: ['info'], text: '' });
+    h += `<div class="list"><h3>Что передать следующей смене</h3><div class="pad"><div class="chips" style="margin-bottom:8px">${JR_ORDER.map(t => `<button class="chip pick${n.types.includes(t) ? ' on' : ''}" data-act="ckNoteType" data-t="${t}">${JR_T[t][0]} ${JR_T[t][1]}</button>`).join('')}</div>
+      <textarea id="cknote" data-input="ckNote" placeholder="Например: сироп ваниль — последняя бутылка" style="min-height:64px">${esc(n.text)}</textarea><div class="sub" style="margin-top:6px">Можно пропустить. Ярлыков можно несколько — например, «Закончилось» и «Сломалось». Запись уйдёт в журнал передачи смены</div></div></div>`;
   }
-  if (D.canEdit) h += `<div class="sticky"><button class="btn primary block" data-act="ckSend">${r.st === 'redo' ? 'Отправить снова' : isGen ? 'Сдать на проверку' : 'Сдать чек-лист'}</button><div class="sub" style="text-align:center;margin-top:6px">Неотмеченный пункт — только с причиной «почему»</div></div>`;
+  const qn = upJobs(ckk).length, auto = upSendJob(ckk);
+  if (reopened && !D.canEdit && D.canSave) h += `<div class="note warn small">Прошло 12 часов — менять пункты уже нельзя. Нажмите «Сохранить изменения» — иначе через 2 часа отчёт вернётся к сданному варианту.</div>`;
+  if (D.canEdit || (reopened && D.canSave)) {
+    const lbl = reopened ? 'Сохранить изменения' : r.st === 'redo' ? 'Отправить снова' : isGen ? 'Сдать на проверку' : 'Сдать чек-лист';
+    const sub = auto ? `⏳ Отправим сами, как только загрузятся фото (${qn})${waitNet ? ' · нет связи — ждём интернет' : ''}` : qn ? `Загружается фото: ${qn} — можно сдавать, отправим, когда загрузятся` : reopened ? 'Если не сохранить, через 2 часа сохраним сами' : 'Неотмеченный пункт — только с причиной «почему»';
+    h += `<div class="sticky"><button class="btn primary block" data-act="ckSend" ${auto ? 'disabled' : ''}>${auto ? 'Ждём фото…' : lbl}</button><div class="sub" style="text-align:center;margin-top:6px">${sub}${waitNet && !auto ? ' · <span class="lnk" data-act="upRetry">Повторить сейчас</span>' : ''}</div></div>`;
+  }
   if (review) {
     const redo = r.items.filter(i => i.rv === 'redo').length, left = r.items.filter(i => i.rv !== 'ok').length;
     h += `<div class="sticky"><div class="btns" style="margin:0"><button class="btn danger" data-act="ckReturn" ${redo ? '' : 'disabled'}>Вернуть${redo ? ' (' + redo + ')' : ''}</button><button class="btn ${left ? '' : 'primary'}" data-act="ckAccept" ${left ? 'disabled' : ''} style="flex:2">Подтверждаю: все работы проведены</button></div><div class="sub" style="text-align:center;margin-top:6px">${left ? 'Примите все пункты — осталось ' + left : 'Подпись — ваш вход через Telegram'}</div></div>`;
   }
   return h + '</div>';
 }
+/** Ключ отчёта для очереди фото: шаблон, бар, дата (один и тот же, открыли его по id или из списка). */
+const ckKey = D => 'ck|' + D.tpl.id + '|' + D.bar + '|' + D.date;
 
 /* ======================= 1.6: ШАБЛОНЫ И СРОКИ ======================= */
 async function viewCkTpls() {
@@ -3235,7 +3359,7 @@ async function viewCkTpls() {
   h += `</div><div class="list"><h3>Напоминания</h3>
     <div class="row static"><div class="main t">Сотруднику, если чек-лист не сдан к сроку</div><label class="switch green"><input type="checkbox" data-input="ckSetChk" data-k="remind" ${set.remind ? 'checked' : ''} ${can('ck', 2) ? '' : 'disabled'}><span></span></label></div>
     ${isAdmin() ? `<div class="row static"><div class="main t">Мне утром — несданные за вчера</div><label class="switch green"><input type="checkbox" data-input="ckSetChk" data-k="morning" ${set.morning ? 'checked' : ''}><span></span></label></div>` : ''}
-    <div class="row static"><div class="main t">Старшему — только в его рабочие дни</div><div class="r">всегда</div></div></div>`;
+    <div class="row static"><div class="main"><div class="t">Старшему — сразу, когда он на смене</div><div class="s" style="white-space:normal">если ему открыты «Отчёты»; не на смене — одним сообщением в начале его смены</div></div><div class="r">${set.remind ? 'вместе с сотрудником' : 'выкл.'}</div></div></div>`;
   if (isAdmin()) h += `<div class="list"><h3>Хранение фото</h3>${[['ck', 'Чек-листы'], ['gen', 'Генеральные уборки'], ['jr', 'Журнал смены'], ['alc', 'Подключение алкоголя']].map(x => `<div class="row" data-act="ckKeep" data-k="${x[0]}"><div class="main t">${x[1]}</div><div class="r" style="color:var(--link)">${keepText(set.keep[x[0]])}</div><span class="chev">›</span></div>`).join('')}</div>
     <div class="sub" style="margin:0 4px 12px">Фото лежат в папке «Бар-приложение — фото» на вашем Google Диске и удаляются сами, когда выйдет срок.</div>`;
   return h + '</div>';
@@ -3322,7 +3446,8 @@ const RIGHTS_UI = [
   ['График и люди', [['sched', 'График', 'составлять, публиковать, заметки к дням'], ['vac', 'Отпуска и запретные даты', 'согласовывать, добавлять, отменять'], ['swap', 'Подмены', ''], ['staff', 'Сотрудники', 'подтверждать новых, править карточки'], ['bars', 'Бары и смены', '']]],
   ['Учёт', [['marks', 'Отметки и факт', 'утверждать, переносить, ставить ВЫХ/больничный'], ['tabel', 'Табель', ''], ['disc', 'Дисциплина', '', 1], ['nfc', 'Метки NFC', '']]],
   ['Бар', [['tk', 'ТК', 'обновлять, кто ознакомился'], ['drinks', 'Отдача напитков', 'загружать из таблицы, отмечать за любой бар'], ['bm', 'Лист «Бармены»', ''], ['alc', 'Подключение алкоголя', 'фото по барам, отметка «учтено»']]],
-  ['Чек-листы', [['ck', 'Отчёты и аналитика', 'и сроки сдачи'], ['tpl', 'Шаблоны', '', 'tpl'], ['gen', 'Генеральные уборки', 'график, перенос, проверка']]]
+  ['Чек-листы', [['ck', 'Отчёты и аналитика', 'и сроки сдачи; «Смотреть» — сразу сообщение, если чек-лист не сдан к сроку (когда он на смене)'], ['tpl', 'Шаблоны', '', 'tpl'], ['gen', 'Генеральные уборки', 'график, перенос, проверка'],
+    ['del', 'Изменять и удалять чужое', 'отчёты чек-листов и уборок, записи журнала, фото подключения алкоголя — в любое время; удаление с причиной, автору придёт сообщение. Подписанную уборку меняете только вы', 'yn']]]
 ];
 async function viewRights() {
   const r = S.rights = S.rights || await api('rights_get', {});
@@ -3331,15 +3456,516 @@ async function viewRights() {
   RIGHTS_UI.forEach(g => {
     h += `<div class="list"><h3>${g[0]}</h3>`;
     g[1].forEach(x => {
-      const opts = x[3] === 'tpl' ? ['Нет', 'С согласованием', 'Без'] : x[3] === 1 ? ['Нет', 'Смотреть'] : ['Нет', 'Смотреть', 'Полностью'];
+      const opts = x[3] === 'tpl' ? ['Нет', 'С согласованием', 'Без'] : x[3] === 1 ? ['Нет', 'Смотреть'] : x[3] === 'yn' ? ['Нет', 'Да'] : ['Нет', 'Смотреть', 'Полностью'];
+      const vals = x[3] === 'yn' ? [0, 2] : opts.map((o, i) => i);   // «Да» — уровень 2
       const v = r.rights[x[0]] || 0;
-      h += `<div class="rt"><div class="t">${x[1]}${x[2] ? `<small>${x[2]}</small>` : ''}</div><div class="s3">${opts.map((o, i) => `<button class="${v === i ? 'on' + (i === 0 ? ' n' : '') : ''}" data-act="rightSet" data-k="${x[0]}" data-v="${i}">${o}</button>`).join('')}</div></div>`;
+      h += `<div class="rt"><div class="t">${x[1]}${x[2] ? `<small>${x[2]}</small>` : ''}</div><div class="s3${x[3] === 'yn' ? ' s2' : ''}">${opts.map((o, i) => `<button class="${v === vals[i] ? 'on' + (i === 0 ? ' n' : '') : ''}" data-act="rightSet" data-k="${x[0]}" data-v="${vals[i]}">${o}</button>`).join('')}</div></div>`;
     });
     h += '</div>';
   });
   h += `<div class="list"><div class="row static"><div class="main t">Сообщать мне о действиях старшего</div><label class="switch green"><input type="checkbox" data-input="rightNotify" ${r.notify ? 'checked' : ''}><span></span></label></div></div>
-    <div class="sub" style="margin:0 4px 12px">Публикация недели, решения по отпускам и подменам, утверждение факта, правки чек-листов — вам сообщение. У старшего появится «Управление» только с разрешёнными разделами; права проверяет сервер. Никогда не передаются: права старшего, назначение ролей, ваша карточка, ссылки на таблицы.</div>`;
+    <div class="sub" style="margin:0 4px 12px">Публикация недели, решения по отпускам и подменам, утверждение факта, правки чек-листов, изменение и удаление чужих отчётов и записей — вам сообщение. У старшего появится «Управление» только с разрешёнными разделами; права проверяет сервер. Никогда не передаются: права старшего, назначение ролей, ваша карточка, ссылки на таблицы.</div>`;
   return h + '</div>';
+}
+/* ======================= 1.7: ФОТО В ФОНЕ — ОЧЕРЕДЬ ЗАГРУЗКИ ======================= */
+// Снял — фото сразу в очереди, можно работать дальше. Две загрузки одновременно; нет связи — повторяем сами
+// (3 с, 8 с, 20 с, 45 с, дальше раз в минуту). Каждое фото с меткой uid: повтор после обрыва не создаёт дубль.
+// Очередь хранится в памяти телефона (IndexedDB): закрыли приложение — дошлём при следующем открытии.
+const UPQ = { list: [], busy: 0, timer: null, last: {}, rt: null };
+const UP_WAIT = [3, 8, 20, 45, 60];
+const upUid = () => 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+/** Фото в очереди для экрана: 'alc', 'jr' или ключ отчёта 'ck|шаблон|бар|дата' (с '|пункт' — одного пункта). */
+function upJobs(key) { return UPQ.list.filter(j => j.kind !== 'send' && (j.key === key || j.key.startsWith(key + '|'))); }
+const upSendJob = ckk => UPQ.list.find(j => j.kind === 'send' && j.ckk === ckk);
+const upAge = j => Math.max(0, Math.round(((j.pick || Date.now()) - (j.taken || j.pick || Date.now())) / 1000));
+const upLag = j => Math.max(0, Math.round((Date.now() - (j.pick || Date.now())) / 1000));
+function upAdd(j) {
+  j.uid = j.uid || upUid(); j.st = 'wait'; j.tries = 0; j.next = 0; j.at = j.at || Date.now();
+  j.me = j.me || ((S.boot && S.boot.me) || {}).tg_id || '';
+  UPQ.list.push(j); upSave(j); upPump(); upGuard();
+}
+function upPump() {
+  clearTimeout(UPQ.timer); UPQ.timer = null;
+  const now = Date.now();
+  // отправка чек-листа ждёт, пока загрузятся все его фото
+  const blocked = j => j.kind === 'send' && UPQ.list.some(y => y.kind === 'ck' && y.ckk === j.ckk);
+  while (UPQ.busy < 2) {
+    const j = UPQ.list.find(x => x.st !== 'up' && x.next <= now && !blocked(x));
+    if (!j) break;
+    upRun(j);
+  }
+  const nx = UPQ.list.filter(x => x.st !== 'up' && !blocked(x)).reduce((m, x) => Math.min(m, x.next), Infinity);
+  if (nx < Infinity) UPQ.timer = setTimeout(upPump, Math.max(400, nx - now));
+}
+async function upRun(j) {
+  j.st = 'up'; UPQ.busy++;
+  upPaint();
+  try {
+    const res = await UP_SEND[j.kind](j);
+    upForget(j);
+    try { UP_OK[j.kind](j, res); } catch (e) { console.error(e); }
+  } catch (e) {
+    if (e && e.net) {   // нет связи или сервер Google не ответил — повторим сами
+      j.tries++; j.st = 'retry'; j.err = e.message;
+      j.next = Date.now() + 1000 * UP_WAIT[Math.min(j.tries - 1, UP_WAIT.length - 1)];
+    } else {             // сервер отказал (например, отчёт уже сдан) — повторять бессмысленно
+      upForget(j);
+      toast(e.message || 'Не получилось'); haptic('error');
+      try { UP_FAIL[j.kind] && UP_FAIL[j.kind](j, e); } catch (x) {}
+    }
+  } finally {
+    UPQ.busy--; upPump(); upGuard(); upRefresh();
+  }
+}
+function upForget(j) { UPQ.list = UPQ.list.filter(x => x !== j); upDrop(j); }
+/** «Повторить сейчас», появилась связь, вернулись в приложение. */
+function upRetryAll() { UPQ.list.forEach(j => { if (j.st === 'retry') j.next = 0; }); upPump(); upPaint(); }
+window.addEventListener('online', upRetryAll);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && UPQ.list.length) upRetryAll(); });
+/** Пока есть незагруженное — Telegram спросит «Закрыть?», чтобы фото не потерялись. */
+function upGuard() {
+  if (!tg || DEMO) return;
+  try { if (!tg.isVersionAtLeast || !tg.isVersionAtLeast('6.2')) return; if (UPQ.list.length) tg.enableClosingConfirmation(); else tg.disableClosingConfirmation(); } catch (e) {}
+}
+/** Миниатюры в очереди — без перерисовки экрана: крутилка или ↻ (ждём связь). */
+function upPaint() {
+  document.querySelectorAll('[data-up]').forEach(el => {
+    const j = UPQ.list.find(x => x.uid === el.dataset.up);
+    if (!j) { el.classList.add('okd'); return; }
+    el.classList.toggle('rt', j.st === 'retry');
+  });
+}
+/** Загрузилось — перерисовать экран, если на нём это видно (шторку и набор текста не трогаем). */
+function upRefresh() {
+  clearTimeout(UPQ.rt);
+  UPQ.rt = setTimeout(() => {
+    const p = path();
+    if (!(p === '/' || /^\/ck/.test(p))) return;
+    const a = document.activeElement;
+    if ($sheet.classList.contains('open') || (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) { S.persDirty = true; upPaint(); return; }
+    render({ keepScroll: true });
+  }, 250);
+}
+
+const UP_T = { timeout: 75000 };   // фоновая загрузка: нет ответа 75 с — повторим
+const UP_SEND = {
+  ck: j => api('ck_photo', Object.assign({ item: j.item, b64: j.b64, age: upAge(j), lag: upLag(j), uid: j.uid }, j.q), true, UP_T),
+  alc: j => api('alc_add', { b64: j.b64, age: upAge(j), lag: upLag(j), uid: j.uid }, true, UP_T),
+  jr: j => {
+    const photos = j.photos.map(p => ({ b64: p.b64, age: upAge(p), lag: upLag(p), uid: p.uid }));
+    return j.jr.id ? api('jr_edit', { id: j.jr.id, types: j.jr.types, text: j.jr.text, del: j.jr.del || [], photos }, true, UP_T)
+      : api('jr_add', { bar: j.jr.bar, types: j.jr.types, text: j.jr.text, photos, uid: j.uid }, true, UP_T);
+  },
+  send: j => api('ck_send', Object.assign({ note: j.note || null }, j.q), true)
+};
+const UP_OK = {
+  ck(j, rep) {
+    if (DEMO) PH.demo['demoU' + j.uid] = j.url;
+    if (S.ck && ckKey(S.ck.d) === j.ckk) ckMerge(rep, j.item);
+    cacheDrop('ck_home', 'ck_day', 'ck_month', 'gen_get');
+  },
+  alc(j, r) {
+    if (DEMO) PH.demo[r.item.photo] = j.url;
+    cacheDrop('alc_mine', 'ck_home', 'alc_list');
+    if (!upJobs('alc').length) { toast('✓ Фото отправлены · сегодня ' + plural(r.count, 'фото', 'фото', 'фото')); haptic('success'); }
+  },
+  jr(j, r) {
+    if (DEMO) j.photos.forEach(p => { PH.demo['demoU' + p.uid] = p.url; });
+    cacheDrop('jr_list', 'ck_home');
+    toast(j.jr.id ? 'Запись изменена' : 'Записано'); haptic('success');
+  },
+  send(j, rep) {
+    if (S.ck && ckKey(S.ck.d) === j.ckk) { ckApply(rep); S.ck.stale = true; S.ckNote = null; }
+    cacheDrop('jr_list', 'ck_home', 'ck_day', 'ck_month', 'gen_get');
+    toast(j.okMsg || 'Чек-лист сдан'); haptic('success');
+  }
+};
+const UP_FAIL = {
+  ck(j) { if (S.ck && ckKey(S.ck.d) === j.ckk) S.ck.stale = true; },
+  send(j) { if (S.ck && ckKey(S.ck.d) === j.ckk) S.ck.stale = true; },
+  jr(j) { S.jrLost = j.jr; }
+};
+
+/* ---------- очередь в памяти телефона (IndexedDB) ---------- */
+const UPDB = {
+  p: null,
+  db() {
+    if (DEMO || !window.indexedDB) return Promise.resolve(null);
+    if (!this.p) this.p = new Promise(res => {
+      try {
+        const r = indexedDB.open('barapp_up', 1);
+        r.onupgradeneeded = () => { try { r.result.createObjectStore('q', { keyPath: 'uid' }); } catch (e) {} };
+        r.onsuccess = () => res(r.result); r.onerror = () => res(null); r.onblocked = () => res(null);
+      } catch (e) { res(null); }
+    });
+    return this.p;
+  },
+  async run(mode, fn) {
+    const db = await this.db();
+    if (!db) return null;
+    return new Promise(res => {
+      try {
+        const tx = db.transaction('q', mode), rq = fn(tx.objectStore('q'));
+        tx.oncomplete = () => res(rq && rq.result !== undefined ? rq.result : null);
+        tx.onerror = tx.onabort = () => res(null);
+      } catch (e) { res(null); }
+    });
+  }
+};
+const upRec = j => ({ uid: j.uid, kind: j.kind, key: j.key, b64: j.b64 || '', taken: j.taken || 0, pick: j.pick || 0, ckk: j.ckk || '', item: j.item || '', q: j.q || null, jr: j.jr || null,
+  photos: (j.photos || []).map(p => ({ uid: p.uid, b64: p.b64, taken: p.taken, pick: p.pick })), note: j.note || null, okMsg: j.okMsg || '', me: j.me || '', at: j.at || Date.now() });
+function upSave(j) { UPDB.run('readwrite', st => st.put(upRec(j))); }
+function upDrop(j) { UPDB.run('readwrite', st => st.delete(j.uid)); }
+/** При запуске: то, что не успело уйти в прошлый раз, — дослать. */
+async function upResume() {
+  const all = await UPDB.run('readonly', st => st.getAll());
+  if (!all || !all.length) return;
+  const meTg = ((S.boot && S.boot.me) || {}).tg_id, old = Date.now() - 3 * 86400000;
+  let n = 0;
+  all.forEach(rec => {
+    if (rec.me !== meTg || rec.at < old || UPQ.list.some(x => x.uid === rec.uid)) { if (rec.at < old) UPDB.run('readwrite', st => st.delete(rec.uid)); return; }
+    const j = Object.assign({}, rec, { url: rec.b64 ? 'data:image/jpeg;base64,' + rec.b64 : '', st: 'wait', tries: 0, next: 0 });
+    j.photos = (rec.photos || []).map(p => Object.assign({ url: 'data:image/jpeg;base64,' + p.b64 }, p));
+    UPQ.list.push(j);
+    if (j.kind !== 'send') n++;
+  });
+  if (!UPQ.list.length) return;
+  if (n) toast('Досылаем фото, которые не успели отправиться: ' + n);
+  upPump(); upGuard(); upRefresh();
+}
+
+/* ---------- отчёт: ответ на одно фото или галочку меняет только свой пункт ---------- */
+// (ответы приходят не по порядку: так фото, загруженное параллельно, не «пропадёт» с экрана)
+function ckMerge(rep, itemId) {
+  if (!S.ck) return;
+  const cur = S.ck.d.rep;
+  if (!cur.id || cur.id !== rep.id || !itemId) { ckApply(rep); return; }
+  const ni = rep.items.find(i => i.id === itemId), k = cur.items.findIndex(i => i.id === itemId);
+  if (ni && k >= 0) cur.items[k] = ni;
+  if (cur.st === 'new') cur.st = rep.st;
+  cacheDrop('ck_home', 'ck_day', 'ck_month', 'gen_get');
+}
+
+/* ======================= 1.7: СВАЙП ВЛЕВО — УДАЛИТЬ (как в Telegram) ======================= */
+/** Строка, которую можно смахнуть влево: под ней красная кнопка «Удалить». Смахнуть до конца — сразу удалить. */
+function swWrap(kind, id, html, attrs) {
+  return `<div class="swr" data-sk="${kind}" data-id="${esc(id)}" ${attrs || ''}><div class="swb"><button data-act="swDel" aria-label="Удалить"><span>🗑</span>Удалить</button></div><div class="swc">${html}</div></div>`;
+}
+const SW = { el: null, open: null, x0: 0, y0: 0, x: 0, base: 0, lock: '', w: 0, eat: 0 };
+const SW_W = 88;
+function swClose(c, quick) {
+  if (!c) return;
+  if (quick) c.classList.add('drag');
+  c.style.transform = '';
+  if (quick) setTimeout(() => c.classList.remove('drag'), 30);
+  if (SW.open === c) SW.open = null;
+  setTimeout(() => { if (!c.style.transform && c.parentNode) c.parentNode.classList.remove('on'); }, quick ? 0 : 260);   // красная кнопка — только пока строка сдвинута
+}
+document.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  if (SW.open && !SW.open.isConnected) SW.open = null;   // экран перерисовали — открытой строки уже нет
+  if (e.target.closest('.swb')) return;   // нажали на «Удалить»
+  const c = e.target.closest('.swc');
+  if (SW.open && c !== SW.open) { swClose(SW.open); SW.eat = Date.now(); }   // открытую строку — закрыть, нажатие не считаем
+  if (!c) return;
+  SW.el = c; SW.x0 = e.clientX; SW.y0 = e.clientY; SW.lock = ''; SW.base = c === SW.open ? -SW_W : 0; SW.x = SW.base; SW.w = c.offsetWidth || 320;
+}, { passive: true });
+document.addEventListener('pointermove', e => {
+  const c = SW.el;
+  if (!c) return;
+  const dx = e.clientX - SW.x0, dy = e.clientY - SW.y0;
+  if (!SW.lock) {
+    if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+    SW.lock = Math.abs(dx) > Math.abs(dy) * 1.3 ? 'x' : 'y';
+    if (SW.lock === 'y') { SW.el = null; return; }
+    c.classList.add('drag'); c.parentNode.classList.add('on');
+  }
+  let x = SW.base + dx;
+  if (x > 0) x = x / 5;
+  SW.x = x;
+  c.style.transform = `translateX(${x}px)`;
+  c.parentNode.classList.toggle('full', x < -Math.max(SW.w * 0.55, SW_W + 70));
+}, { passive: true });
+function swEnd() {
+  const c = SW.el;
+  SW.el = null;
+  if (!c || SW.lock !== 'x') {
+    if (c && c === SW.open && !SW.lock) { swClose(c); SW.eat = Date.now(); }   // нажали на открытую строку — просто закрыть
+    return;
+  }
+  c.classList.remove('drag');
+  SW.eat = Date.now();
+  const w = c.parentNode, full = w.classList.contains('full');
+  w.classList.remove('full');
+  if (full) { swClose(c); tap(); swDo(w); return; }
+  if (SW.x < -SW_W / 2) { c.style.transform = `translateX(${-SW_W}px)`; SW.open = c; tap(); }
+  else swClose(c);
+}
+document.addEventListener('pointerup', swEnd, { passive: true });
+document.addEventListener('pointercancel', () => { const c = SW.el; SW.el = null; if (c && SW.lock === 'x') { c.classList.remove('drag'); c.parentNode.classList.remove('full'); swClose(c); } }, { passive: true });
+// после свайпа строка не открывается
+document.addEventListener('click', e => { if (SW.eat && Date.now() - SW.eat < 400 && !e.target.closest('.swb')) { e.stopPropagation(); e.preventDefault(); SW.eat = 0; } }, true);
+/** Красная кнопка или свайп до конца. */
+function swDo(w) {
+  const d = w.dataset, k = d.sk;
+  if (k === 'jr') return jrDelAsk(d.id);
+  if (k === 'ck') return ckDelAsk(d.id, d.by, d.t);
+  if (k === 'alc') return alcDelAsk(d.id.split(','), d.by, d.st, d.t, Number(d.n) || 1);
+}
+
+/* ---------- удаление: своё — подтвердить; чужое — причина, автору сообщение ---------- */
+const modMgr = () => isAdmin() || (isSenior() && (rights().del || 0) >= 2);
+const meLabel = () => esc((me() || {}).name || '') + (isAdmin() ? ' (бар-менеджер)' : ' (старший бармен)');
+function delReasonSheet(o) {
+  openSheet(`<h2>${o.title}</h2><div class="sub">${o.sub}</div><label class="f">Причина — обязательно</label><textarea id="shtxt" placeholder="Например: дубль, не тот бар, ошибка" style="min-height:70px"></textarea>
+    <div class="note info small" style="margin-top:10px">${esc(shortName(staffName(o.to)) || 'Автор')} получит сообщение: «🗑 ${o.msg} — ${meLabel()}. Причина: …»</div>
+    <div class="btns"><button class="btn" data-act="closeSheet">Отмена</button><button class="btn dfill" data-act="${o.act}" ${o.data}>Удалить</button></div>`);
+  setTimeout(() => { const t = document.getElementById('shtxt'); if (t) t.focus(); }, 250);
+}
+async function ckDelAsk(rep, by, title) {
+  const mine = !by || by === (me() || {}).tg_id;
+  if (mine) {
+    if (!(await confirmAsk('Удалить отчёт «' + (title || 'чек-лист') + '»? Фото тоже удалятся. Чек-лист снова станет «не сдан».'))) return;
+    await ckDelGo(rep, '');
+    return;
+  }
+  delReasonSheet({ title: 'Удалить отчёт', sub: esc(title || '') + ' · сдал ' + esc(staffName(by)), to: by, msg: `Ваш отчёт «${esc(title || '')}» удалён`, act: 'ckDelGo', data: `data-rep="${esc(rep)}"` });
+}
+async function ckDelGo(rep, why) {
+  await run(api('ck_del', { rep, why }), 'Отчёт удалён');
+  cacheDrop('ck_home', 'ck_day', 'ck_month', 'gen_get');
+  closeSheet();
+  if (S.ck && S.ck.d.rep.id === rep) { S.ck = null; back(); return; }
+  render({ keepScroll: true });
+}
+async function jrDelAsk(id) {
+  const j = JR_BY[id];
+  if (!j) return;
+  if (j.own || j.st !== 'open') {   // своя или уже сделанная/«передача» — без причины
+    if (!(await confirmAsk(j.own ? 'Удалить запись?' : 'Удалить запись ' + staffName(j.by) + '?'))) return;
+    await jrDelGo(id, '');
+    return;
+  }
+  delReasonSheet({ title: 'Удалить запись', sub: `«${esc(String(j.text || 'фото').slice(0, 80))}» · ${esc(staffName(j.by))}`, to: j.by, msg: 'Ваша запись в журнале передачи смены удалена', act: 'jrDelGo', data: `data-id="${esc(id)}"` });
+}
+async function jrDelGo(id, why) {
+  await run(api('jr_del', { id, why }), 'Запись удалена');
+  cacheDrop('jr_list', 'ck_home'); closeSheet(); render({ keepScroll: true });
+}
+async function alcDelAsk(ids, by, st, title, n) {
+  const mine = by === (me() || {}).tg_id;
+  if (mine || st === 'done') {
+    if (!(await confirmAsk('Удалить ' + plural(n, 'фото', 'фото', 'фото') + ' (' + (title || '') + ')?'))) return;
+    await alcDelGo(ids, '');
+    return;
+  }
+  delReasonSheet({ title: 'Удалить фото', sub: esc(title || '') + ' · ' + plural(n, 'фото', 'фото', 'фото') + ' · ' + esc(staffName(by)), to: by, msg: 'Ваши фото подключения алкоголя удалены', act: 'alcDelGo', data: `data-ids="${esc(ids.join(','))}"` });
+}
+async function alcDelGo(ids, why) {
+  await run(api('alc_del', { ids, why }), 'Удалено');
+  cacheDrop('alc_mine', 'ck_home', 'alc_list'); closeSheet(); render({ keepScroll: true });
+}
+
+/* ======================= 1.7: ПРОШЛОЕ ЗАКРЫТИЕ — НА ГЛАВНОЙ ======================= */
+function prevCloseLine(p) {
+  if (!p) return '';
+  if (p.miss) return `<div class="ln2" ${p.rep ? `data-go="/ck/r/id/${p.rep}"` : 'style="cursor:default"'}><div class="k">🌙 Прошлое закрытие<small><span class="bad2">не сдано</span> · ${p.date === addDays(today(), -1) ? 'вчера' : fmtDay(p.date)}${p.people && p.people.length ? ' · на смене: ' + p.people.map(x => esc(shortName(staffName(x)))).join(', ') : ''}</small></div>${p.rep ? '<div class="v"><span class="lnk">Смотреть ›</span></div>' : ''}</div>`;
+  const sk = p.nskip ? `<div class="pcs">Не сделано: ${p.skip.map(z => `«${esc(z.t)}» — ${esc(z.c)}`).join('; ')}${p.nskip > p.skip.length ? ` и ещё ${p.nskip - p.skip.length}` : ''}</div>` : '';
+  return `<div class="ln2" data-go="/ck/r/id/${p.rep}"><div class="k">🌙 Прошлое закрытие<small>сдано ${fmtAt(p.at)} · ${esc(shortName(staffName(p.by)))}${p.late ? ' · с опозданием' : ''}${p.nskip ? '' : ' · всё сделано'}</small>${sk}</div><div class="v"><span class="lnk">Смотреть ›</span></div></div>`;
+}
+
+/* ======================= 1.7: ЖУРНАЛ — ЗАПИСЬ, ИЗМЕНИТЬ, НЕСКОЛЬКО ЯРЛЫКОВ ======================= */
+/** Ярлыки: нажатие включает и выключает. Если выбрана только «Передача», другой ярлык её заменяет. */
+function jrToggle(list, t) {
+  if (list.includes(t)) return list.filter(x => x !== t);
+  if (list.join() === 'info' && t !== 'info') return [t];
+  return JR_ORDER.filter(x => x === t || list.includes(x));
+}
+function jrEntrySheet(id) {
+  const j = JR_BY[id];
+  if (!j) return;
+  const done = j.st === 'done', open = j.st === 'open';
+  let h = `<h2>${jrOnlyInfo(j) ? '💬 Передача' : jrTypes(j).map(t => JR_T[t][0] + ' ' + JR_T[t][1]).join(' · ')}</h2>
+    <div class="sub">${esc(barName(j.bar_id))} · ${esc(staffName(j.by))} · ${fmtAt(j.at)}${j.ed_at ? ' · изменено ' + fmtAt(j.ed_at) : ''}</div>`;
+  if (j.text) h += `<div class="jtext">${esc(j.text)}</div>`;
+  if (j.photos && j.photos.length) h += `<div class="thumbs" style="margin-top:10px">${j.photos.map((p, i) => thumbHtml(p, 'jr' + j.id, i, { mgr: ckMgr(), bar: j.bar_id })).join('')}</div>`;
+  if (done) h += `<div class="note ok small" style="margin-top:12px">✓ Сделано · ${esc(staffName(j.done_by))} ${fmtAt(j.done_at)}</div>`;
+  const b = [];
+  if (open) b.push(`<button class="btn primary" data-act="jrDone" data-id="${j.id}">✓ Сделано</button>`);
+  if (done && j.um) b.push(`<button class="btn" data-act="jrDone" data-id="${j.id}">↺ Вернуть в открытые</button>`);
+  if (j.m) b.push(`<button class="btn" data-act="jrEdit" data-id="${j.id}">✏️ Изменить</button>`, `<button class="btn danger" data-act="jrDel" data-id="${j.id}">🗑 Удалить</button>`);
+  if (b.length) h += `<div class="btns jbtns">${b.join('')}</div>`;
+  if (j.m && j.till) h += `<div class="sub" style="text-align:center;margin-top:8px">изменить или удалить можно до ${hhmm(j.till)}${String(j.till).slice(0, 10) !== today() ? ' (' + fmtDM(String(j.till).slice(0, 10)) + ')' : ''}</div>`;
+  else if (!j.m && j.own) h += `<div class="sub" style="text-align:center;margin-top:8px">🔒 Изменить или удалить уже нельзя — прошло 12 часов</div>`;
+  openSheet(h);
+}
+function jrSheet() {
+  const D = S.jrDraft, edit = !!D.id;
+  const bs = bars().filter(b => b.active !== false && b.kind !== 'event');
+  const keep = (D.keep || []).map(p => `<div class="phx"><img src="${esc(phUrl(p.id, 320))}" alt="" onerror="this.parentNode.classList.add('gone')"><button class="phdel" data-act="jrPhDel" data-k="keep" data-id="${p.id}" aria-label="Убрать">✕</button></div>`).join('');
+  const add = D.photos.map((p, i) => `<div class="phx"><img src="${p.url}" alt=""><button class="phdel" data-act="jrPhDel" data-k="new" data-id="${i}" aria-label="Убрать">✕</button></div>`).join('');
+  openSheet(`<h2>${edit ? 'Изменить запись' : 'Новая запись'}</h2><div class="sub">Ярлыков можно несколько — например, «Закончилось» и «Сломалось»</div>
+    <div class="chips" style="margin-top:10px">${JR_ORDER.map(t => `<button class="chip pick${D.types.includes(t) ? ' on' : ''}" data-act="jrType" data-t="${t}">${JR_T[t][0]} ${JR_T[t][1]}</button>`).join('')}</div>
+    ${edit ? `<div class="sub">${esc(barName(D.bar))}</div>` : `<label class="f">Бар</label><select id="jrb">${bs.map(b => `<option value="${b.id}"${b.id === D.bar ? ' selected' : ''}>${esc(b.name)}</option>`).join('')}</select>`}
+    <textarea id="shtxt" placeholder="${D.types.length === 1 ? { buy: 'Что затарить и сколько', out: 'Что закончилось', broken: 'Что сломалось', info: 'Что передать следующей смене' }[D.types[0]] : 'Что случилось'}" style="margin-top:10px;min-height:80px">${esc(D.text || '')}</textarea>
+    <div class="thumbs" style="margin-top:8px">${keep}${add}${(D.keep || []).length + D.photos.length < 3 ? '<button class="phadd" data-act="jrPhoto">📷</button>' : ''}</div>
+    <div class="btns"><button class="btn primary" data-act="jrSave">${edit ? 'Сохранить' : 'Записать'}</button></div>`);
+}
+
+/* ======================= 1.7: ОТДАЧА НАПИТКОВ — РАСКЛАДКА ПО ТК ======================= */
+// Позиция из таблицы «Напитки» сама находится в ТК по названию; не нашлась или нашлась не та — бар-менеджер
+// выбирает ТК один раз (можно поменять). Бутылку указывают сами бармены — какая есть в наличии, запоминается для всех.
+const drNorm = s => String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/[«»"'“”„]/g, '').replace(/[^a-zа-я0-9%.,]+/g, ' ').replace(/\s+/g, ' ').trim();
+/** «50 мл.» → { v: 50, u: 'мл' }; литры и килограммы — в мл и г. */
+function drQty(s) {
+  const m = String(s || '').replace(/(\d),(\d)/g, '$1.$2').match(/(\d+(?:\.\d+)?)\s*([a-zа-яё]*)/i);
+  if (!m) return null;
+  let v = parseFloat(m[1]), u = (m[2] || '').toLowerCase().replace(/ё/g, 'е');
+  if (/^(мл|ml)/.test(u)) u = 'мл';
+  else if (/^(л|литр|l$)/.test(u)) { v *= 1000; u = 'мл'; }
+  else if (/^кг/.test(u)) { v *= 1000; u = 'г'; }
+  else if (/^(г|гр|грамм|g$)/.test(u)) u = 'г';
+  else if (/^шт/.test(u)) u = 'шт';
+  return { v, u };
+}
+/** Сколько порций отдать: первое число в «Кол-ве». */
+const drN = q => { const m = String(q || '').replace(/(\d),(\d)/g, '$1.$2').match(/\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : 0; };
+const nfmt = (v, d) => Number(v.toFixed(d === undefined ? 2 : d)).toLocaleString('ru-RU', { maximumFractionDigits: d === undefined ? 2 : d });
+function drFmt(v, u) {
+  if (u === 'мл') return v >= 1000 ? nfmt(v / 1000) + ' л' : nfmt(v, 0) + ' мл';
+  if (u === 'г') return v >= 1000 ? nfmt(v / 1000) + ' кг' : nfmt(v, 0) + ' г';
+  return nfmt(v, 1) + (u ? ' ' + u : '');
+}
+const drBtlFmt = ml => nfmt(ml / 1000) + ' л';
+/** ТК для позиции: ручная связь (бар-менеджер) или по названию. */
+function drTk(name) {
+  const k = drNorm(name), map = (S.dr && S.dr.map) || {}, tk = S.tk;
+  if (map[k] !== undefined) {
+    if (map[k] === '-') return { none: true, manual: true };
+    return tk && tk.cocktails[map[k]] ? { c: tk.cocktails[map[k]], manual: true } : null;
+  }
+  if (!tk || !k) return null;
+  const all = Object.values(tk.cocktails);
+  let c = all.find(x => drNorm(x.name) === k);
+  if (!c) c = all.filter(x => { const n = drNorm(x.name); return n.length >= 5 && (' ' + k + ' ').includes(' ' + n + ' '); }).sort((a, b) => b.name.length - a.name.length)[0];
+  return c ? { c, auto: true } : null;
+}
+/** Для карточки отдачи: есть раскладка — название ссылкой. */
+const drHint = name => !!(S.tk && S.dr && (drTk(name) || {}).c);
+async function drLoad() {
+  const [, dr] = await Promise.all([S.tk ? S.tk : loadTk(), getData('dr_get', {}, { ttl: 60000, persist: true })]);
+  S.dr = dr;
+}
+const DR_ALC = /ликер|(^|\s)вин(о|а)(\s|$)|игрист|просекко|шампан|брют|водк|(^|\s)джин(\s|$)|(^|\s)ром(\s|$)|текил|виски|бурбон|скотч|коньяк|бренди|арманьяк|кальвадос|вермут|мартини|настойк|биттер|кампари|апероль|абсент|самбук|(^|\s)пиво|сидр|граппа|чача|порто|портвейн|херес|мескаль|саке|ламбруско|шардоне|совиньон|мерло|каберне|(^|\s)пино|рислинг|(^|\s)кава(\s|$)|асти|бейлис|егермейстер|куантро|трипл сек|амаретто|лимончелло|бехеровк|ракия|писко|кашаса|спирт/;
+/** Одна позиция: ТК одной порции и на N порций. */
+function drSheet() {
+  const V = S.drv, x = findDrink(V.id), it = x && x.items[V.i];
+  if (!it) { closeSheet(); return; }
+  const r = drTk(it.n);
+  if (!r || !r.c) { closeSheet(); return; }
+  S.drMode = 'one';
+  const c = r.c, N = drN(it.q), btl = (S.dr && S.dr.btl) || {};
+  let h = `<h2>${esc(c.name)}</h2><div class="sub">${esc([x.time, x.fmt, barName(x.bar_id) || x.give].filter(Boolean).join(' · '))}${N ? ' · отдать ' + nfmt(N, 1) + ' шт.' : ''}${esc(drNorm(c.name) !== drNorm(it.n) ? ' · в таблице: «' + it.n + '»' : '')}</div>`;
+  h += `<div class="list" style="margin-top:12px"><h3>ТК · 1 порция</h3><div class="pad drt">${c.items.map(i => `<div class="ing"><span>${esc(i.name)}${i.pf ? '<span class="tag">ПФ</span>' : ''}</span><span class="q">${esc(i.qty)}</span></div>`).join('')}</div></div>`;
+  if (N > 1) {
+    h += `<div class="list"><h3>На ${nfmt(N, 1)} порций</h3><div class="sub" style="padding:0 14px 2px">🍾 — нажмите и укажите бутылку, какая есть, — посчитаю, сколько брать</div><div class="pad drt">`;
+    c.items.forEach(i => {
+      const q = drQty(i.qty);
+      const tot = q ? drFmt(q.v * N, q.u) : esc(i.qty) + ' × ' + nfmt(N, 1);
+      let b = '';
+      if (q && q.u === 'мл' && !i.pf) {
+        const k = drNorm(i.name), ml = btl[k];
+        b = `<div class="btlr"><button class="btlc${ml ? ' on' : ''}" data-act="drBtl" data-k="${esc(k)}" data-n="${esc(i.name)}">${ml ? '🍾 ' + drBtlFmt(ml) : '🍾 бутылка?'}</button>${ml ? `<span>≈ <b>${Math.ceil(q.v * N / ml - 0.01)} бут.</b> <small>(${nfmt(q.v * N / ml, 1)})</small></span>` : ''}</div>`;
+      }
+      h += `<div class="ing big"><span>${esc(i.name)}${i.pf ? `<span class="tag" data-go="/tk/pf/${encodeURIComponent(i.pf)}">ПФ ›</span>` : ''}</span><span class="q">${tot}</span></div>${b}`;
+    });
+    h += '</div></div>';
+  } else if (!N) h += `<div class="note info small">В таблице не указано количество — показана одна порция</div>`;
+  const more = x.items.filter(z => (drTk(z.n) || {}).c).length;
+  h += `<div class="btns" style="flex-wrap:wrap"><button class="btn" data-go="/tk/c/${encodeURIComponent(c.id)}">Технология ›</button>${x.items.length > 1 && more ? `<button class="btn" data-act="drAll" data-id="${x.id}">Раскладка на всё мероприятие ›</button>` : ''}</div>`;
+  if (can('drinks', 2)) h += `<div class="sub" style="text-align:center;margin-top:10px">${r.manual ? 'ТК выбрана вручную' : 'ТК найдена по названию'} · <span class="lnk" data-act="drMap" data-id="${x.id}" data-i="${V.i}">Сменить ТК</span></div>`;
+  openSheet(h);
+}
+/** Всё мероприятие: сколько чего взять — алкоголь, остальное, ПФ (и из чего их сделать), позиции без ТК. */
+function drAgg(x) {
+  const res = { ok: [], none: [], ing: {}, pf: {} };
+  const add = (i, mult) => {
+    const q = drQty(i.qty);
+    if (i.pf && S.tk.pf[i.pf]) { const t = res.pf[i.pf] || (res.pf[i.pf] = { v: 0, u: q ? q.u : '' }); if (q && t.u === q.u) t.v += q.v * mult; return; }
+    const key = drNorm(i.name) + '|' + (q ? q.u : '?');
+    const e = res.ing[key] || (res.ing[key] = { name: i.name, v: 0, u: q ? q.u : '', raw: q ? '' : i.qty, n: 0 });
+    if (q) e.v += q.v * mult; else e.n += mult;
+  };
+  x.items.forEach(it => {
+    const r = drTk(it.n), N = drN(it.q);
+    if (!r || !r.c || !N) { res.none.push(it); return; }
+    res.ok.push({ it, c: r.c, N });
+    r.c.items.forEach(i => add(i, N));
+  });
+  // ПФ внутри ПФ (пюре на сиропе): досчитываем, пока не сойдётся
+  const base = JSON.parse(JSON.stringify(res.pf));
+  let tot = res.pf;
+  for (let n = 0; n < 4; n++) {
+    const next = JSON.parse(JSON.stringify(base));
+    Object.keys(tot).forEach(id => {
+      const pf = S.tk.pf[id], out = drQty(pf.out), t = tot[id];
+      if (!out || out.u !== t.u || !t.v) return;
+      pf.items.forEach(i => { if (!i.pf || !S.tk.pf[i.pf]) return; const q = drQty(i.qty); if (!q) return; const z = next[i.pf] || (next[i.pf] = { v: 0, u: q.u }); if (z.u === q.u) z.v += q.v * t.v / out.v; });
+    });
+    tot = next;
+  }
+  res.pf = tot;
+  Object.keys(res.pf).forEach(id => {
+    const pf = S.tk.pf[id], out = drQty(pf.out), t = res.pf[id];
+    t.raw = out && out.u === t.u && t.v ? pf.items.map(i => { const q = drQty(i.qty); return { name: i.name, pf: i.pf, v: q ? q.v * t.v / out.v : 0, u: q ? q.u : '' }; }) : null;
+  });
+  return res;
+}
+function drAllHtml(x) {
+  const A = drAgg(x), btl = (S.dr && S.dr.btl) || {};
+  const ings = Object.values(A.ing).sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+  const alc = ings.filter(e => DR_ALC.test(drNorm(e.name))), rest = ings.filter(e => !DR_ALC.test(drNorm(e.name)));
+  const row = e => {
+    const tot = e.u || e.v ? drFmt(e.v, e.u) : esc(e.raw) + ' × ' + nfmt(e.n, 1);
+    const ml = e.u === 'мл' ? btl[drNorm(e.name)] : 0;
+    return `<div class="ing big"><span>${esc(e.name)}</span><span class="q">${tot}</span></div>${e.u === 'мл' ? `<div class="btlr"><button class="btlc${ml ? ' on' : ''}" data-act="drBtl" data-k="${esc(drNorm(e.name))}" data-n="${esc(e.name)}">${ml ? '🍾 ' + drBtlFmt(ml) : '🍾 бутылка?'}</button>${ml ? `<span>≈ <b>${Math.ceil(e.v / ml - 0.01)} бут.</b></span>` : ''}</div>` : ''}`;
+  };
+  let h = `<h2>Раскладка на мероприятие</h2><div class="sub">${fmtDay(x.date)} · ${esc([x.time, x.fmt, x.loc].filter(Boolean).join(' · '))}${x.grp ? ' · ' + esc(x.grp) : ''} · ${esc(barName(x.bar_id) || x.give || '')}</div>`;
+  h += `<div class="list" style="margin-top:12px"><h3>Напитки по ТК</h3>${A.ok.map(o => `<div class="row" data-act="drBk" data-id="${x.id}" data-i="${x.items.indexOf(o.it)}"><div class="main t">${esc(o.c.name)}</div><div class="r">${nfmt(o.N, 1)} шт.</div><span class="chev">›</span></div>`).join('')}</div>`;
+  if (alc.length) h += `<div class="list"><h3>Алкоголь</h3><div class="pad drt">${alc.map(row).join('')}</div></div>`;
+  if (rest.length) h += `<div class="list"><h3>Безалкогольное и прочее</h3><div class="pad drt">${rest.map(row).join('')}</div></div>`;
+  const pfs = Object.keys(A.pf).filter(id => A.pf[id].v);
+  if (pfs.length) h += `<div class="list"><h3>ПФ — приготовить</h3>${pfs.map(id => { const t = A.pf[id], pf = S.tk.pf[id]; return `<div class="row" data-go="/tk/pf/${encodeURIComponent(id)}"><div class="main"><div class="t">${esc(pf.name)}</div>${t.raw ? `<div class="s" style="white-space:normal">из: ${t.raw.filter(z => z.v).map(z => esc(z.name.toLowerCase()) + ' ' + drFmt(z.v, z.u)).join(', ')}</div>` : ''}</div><div class="r"><b>${drFmt(t.v, t.u)}</b></div><span class="chev">›</span></div>`; }).join('')}</div>`;
+  if (A.none.length) h += `<div class="list"><h3>Без ТК — как в таблице</h3>${A.none.map(it => `<div class="row" ${can('drinks', 2) ? `data-act="drMap" data-id="${x.id}" data-i="${x.items.indexOf(it)}"` : 'style="cursor:default"'}><div class="main t">${esc(it.n)}</div><div class="r">${esc(it.q || '')}</div>${can('drinks', 2) ? '<span class="chev">›</span>' : ''}</div>`).join('')}</div>`;
+  h += `<button class="btn block" data-act="drCopy" data-id="${x.id}">📋 Скопировать список</button><div class="sub" style="text-align:center;margin-top:8px">Количество — по ТК, без запаса на бой и пролив. Бутылки — по тем, что указали бармены</div>`;
+  return h;
+}
+function drCopyText(x) {
+  const A = drAgg(x), btl = (S.dr && S.dr.btl) || {};
+  const L = [`Отдача ${fmtDM(x.date)}${x.time ? ' ' + x.time : ''} · ${[x.fmt, x.loc, x.grp].filter(Boolean).join(' · ')} · ${barName(x.bar_id) || x.give || ''}`];
+  A.ok.forEach(o => L.push(`${o.c.name} — ${nfmt(o.N, 1)} шт.`));
+  const ings = Object.values(A.ing).sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+  const ln = e => { const ml = e.u === 'мл' ? btl[drNorm(e.name)] : 0; return `${e.name} — ${e.u || e.v ? drFmt(e.v, e.u) : e.raw + ' × ' + nfmt(e.n, 1)}${ml ? ` (${Math.ceil(e.v / ml - 0.01)} бут. по ${drBtlFmt(ml)})` : ''}`; };
+  const alc = ings.filter(e => DR_ALC.test(drNorm(e.name))), rest = ings.filter(e => !DR_ALC.test(drNorm(e.name)));
+  if (alc.length) L.push('', 'Алкоголь:', ...alc.map(ln));
+  if (rest.length) L.push('', 'Безалкогольное и прочее:', ...rest.map(ln));
+  const pfs = Object.keys(A.pf).filter(id => A.pf[id].v);
+  if (pfs.length) L.push('', 'ПФ — приготовить:', ...pfs.map(id => `${S.tk.pf[id].name} — ${drFmt(A.pf[id].v, A.pf[id].u)}`));
+  if (A.none.length) L.push('', 'Без ТК:', ...A.none.map(it => it.n + (it.q ? ' — ' + it.q : '')));
+  return L.join('\n');
+}
+/** Бар-менеджер: какую ТК брать для позиции (поиск), «штучная — без ТК», «убрать связь». */
+function drMapSheet(id, i, q) {
+  const x = findDrink(id), it = x && x.items[i];
+  if (!it) return;
+  const r = drTk(it.n), cur = r && r.c ? r.c.id : '';
+  const nq = drNorm(q || '');
+  const all = Object.values(S.tk.cocktails).filter(c => !nq || drNorm(c.name).includes(nq)).sort((a, b) => a.name.localeCompare(b.name, 'ru')).slice(0, 60);
+  const manual = ((S.dr && S.dr.map) || {})[drNorm(it.n)] !== undefined;
+  openSheet(`<h2>ТК для «${esc(it.n)}»</h2><div class="sub">Выберите один раз — дальше раскладка будет по ней. Поменять можно в любой момент</div>
+    <input type="search" id="drq" data-input="drMapQ" data-id="${id}" data-i="${i}" value="${esc(q || '')}" placeholder="Поиск по ТК" style="margin-top:10px" autocomplete="off">
+    <div class="list" id="drml" style="margin-top:10px;max-height:46vh;overflow:auto">${all.map(c => `<div class="row" data-act="drMapSet" data-id="${id}" data-i="${i}" data-tk="${esc(c.id)}"><div class="main"><div class="t">${esc(c.name)}</div><div class="s">${esc(c.items.map(z => z.name).join(', '))}</div></div>${c.id === cur ? '<span class="ok2">✓</span>' : ''}</div>`).join('') || '<div class="empty">Не найдено</div>'}</div>
+    <div class="btns" style="flex-direction:column"><button class="btn" data-act="drMapSet" data-id="${id}" data-i="${i}" data-tk="-">Это штучная позиция — без ТК</button>${manual ? `<button class="btn" data-act="drMapSet" data-id="${id}" data-i="${i}" data-tk="">Убрать ручную связь (искать по названию)</button>` : ''}</div>`);
 }
 
 /* ======================= ДЕЙСТВИЯ ======================= */
@@ -3781,7 +4407,7 @@ const ACT = {
   tplDel(el) { const list = (PS.get('tpl') || []).slice(); list.splice(Number(el.dataset.i), 1); PS.set('tpl', list); closeSheet(); render({ keepScroll: true }); },
 
   demoRole(el) {
-    S.demoRole = el.dataset.r; S.tk = null; S.vac = null; S.builder = null; S.curWeek = null; S.ck = null; S.rights = null; S.jrBar = undefined; S.ckSeg = null; S.tplEd = null;
+    S.demoRole = el.dataset.r; S.tk = null; S.vac = null; S.builder = null; S.curWeek = null; S.ck = null; S.rights = null; S.jrBar = undefined; S.ckSeg = null; S.tplEd = null; S.jrLbl = ''; S.dr = null; S.drv = null; S.jrDraft = null;
     S.schedMode = null; S.homeMonth = null; S.schedMonth = null; S.scrollPos = {}; PS.reset(); PS.seeded = null;
     cacheClearAll(); location.hash = '#' + (el.dataset.r === 'guest' ? '/tk' : '/'); boot();
   }
@@ -4120,17 +4746,15 @@ function ckApply(rep) {
   cacheDrop('ck_home', 'ck_day', 'ck_month', 'gen_get');
 }
 const ckItem = id => S.ck && S.ck.d.rep.items.find(i => i.id === id);
+/** 1.7: снял — фото встаёт в очередь и грузится в фоне, можно отмечать дальше. */
 async function ckShootItem(id) {
+  const ck = S.ck;
   const p = await pickPhoto(true);
-  const k = 'ck' + id;
-  (PH.pend[k] = PH.pend[k] || []).push(p);
+  if (!ck || S.ck !== ck) return;   // пока снимали, ушли с отчёта
+  const ckk = ckKey(ck.d);
+  upAdd({ kind: 'ck', key: ckk + '|' + id, ckk, item: id, q: Object.assign({}, ck.q), b64: p.b64, url: p.url, taken: p.taken, pick: p.pick });
+  haptic('success');
   render({ keepScroll: true });
-  try {
-    const rep = await api('ck_photo', Object.assign({ item: id, b64: p.b64, age: p.age }, S.ck.q));
-    if (DEMO) { const it = rep.items.find(i => i.id === id); const last = it && it.ph[it.ph.length - 1]; if (last) PH.demo[last.id] = p.url; }
-    ckApply(rep); haptic('success');
-  } catch (e) { toast(e.message || 'Фото не загрузилось'); haptic('error'); }
-  finally { PH.pend[k] = (PH.pend[k] || []).filter(x => x !== p); render({ keepScroll: true }); }
 }
 function sheetText(title, sub, val, act, ph, extra) {
   openSheet(`<h2>${title}</h2>${sub ? `<div class="sub">${sub}</div>` : ''}<textarea id="shtxt" placeholder="${esc(ph || '')}" style="margin-top:10px;min-height:80px">${esc(val || '')}</textarea>${extra || ''}
@@ -4192,45 +4816,58 @@ Object.assign(ACT, {
   jrBar(el) { S.jrBar = el.dataset.b; render({ keepScroll: true }); },
   jrNew() {
     const mine = ((S.boot.week && S.boot.week.shifts) || []).find(s => s.tg_id === me().tg_id && s.date === today());
-    S.jrDraft = { type: 'info', bar: S.jrBar || (mine && mine.bar_id) || me().main_bar || '', photos: [] };
+    const lost = S.jrLost; S.jrLost = null;   // прошлая запись не сохранилась — вернём текст
+    S.jrDraft = lost && !lost.id ? { types: lost.types, bar: lost.bar, text: lost.text, photos: [] } : { types: ['info'], bar: S.jrBar || (mine && mine.bar_id) || me().main_bar || '', photos: [] };
     jrSheet();
   },
-  jrType(el) { S.jrDraft.type = el.dataset.t; S.jrDraft.text = (document.getElementById('shtxt') || {}).value || S.jrDraft.text; jrSheet(); },
+  jrType(el) { const D = S.jrDraft; D.text = (document.getElementById('shtxt') || {}).value || D.text; const b = document.getElementById('jrb'); if (b) D.bar = b.value; D.types = jrToggle(D.types, el.dataset.t); jrSheet(); },
   async jrPhoto() {
-    const p = await pickPhoto(false);
-    S.jrDraft.text = (document.getElementById('shtxt') || {}).value || S.jrDraft.text;
-    S.jrDraft.photos.push(p); jrSheet();
-  },
-  async jrSave() {
     const D = S.jrDraft;
-    D.text = shtxt(); D.bar = (document.getElementById('jrb') || {}).value || D.bar;
-    if (!D.bar) { toast('Выберите бар'); return; }
-    if (!D.text.trim() && !D.photos.length) { toast('Напишите, что передать'); return; }
-    const r = await run(api('jr_add', { bar: D.bar, type: D.type, text: D.text, photos: D.photos.map(p => ({ b64: p.b64, age: p.age })) }), 'Записано');
-    if (DEMO) (r.photos || []).forEach((x, i) => { if (D.photos[i]) PH.demo[x.id] = D.photos[i].url; });
-    cacheDrop('jr_list', 'ck_home'); closeSheet(); render({ keepScroll: true });
+    D.text = (document.getElementById('shtxt') || {}).value || D.text;
+    const b = document.getElementById('jrb'); if (b) D.bar = b.value;
+    const p = await pickPhoto(false);
+    if (S.jrDraft !== D) return;
+    D.photos.push(Object.assign({ uid: upUid() }, p)); jrSheet();
   },
+  jrPhDel(el) {
+    const D = S.jrDraft;
+    D.text = (document.getElementById('shtxt') || {}).value || D.text;
+    if (el.dataset.k === 'keep') { D.keep = D.keep.filter(p => p.id !== el.dataset.id); D.del.push(el.dataset.id); }
+    else D.photos.splice(Number(el.dataset.id), 1);
+    jrSheet();
+  },
+  /** Запись уходит в очередь: без связи отправится сама, с фото — в фоне. */
+  jrSave() {
+    const D = S.jrDraft;
+    D.text = shtxt().trim(); D.bar = (document.getElementById('jrb') || {}).value || D.bar;
+    if (!D.types.length) { toast('Выберите ярлык'); return; }
+    if (!D.bar) { toast('Выберите бар'); return; }
+    if (!D.text && !D.photos.length && !(D.keep || []).length) { toast('Напишите, что передать'); return; }
+    upAdd({ kind: 'jr', key: 'jr', jr: { id: D.id || '', bar: D.bar, types: D.types.slice(), text: D.text, del: (D.del || []).slice() }, photos: D.photos.map(p => ({ uid: p.uid, b64: p.b64, url: p.url, taken: p.taken, pick: p.pick })) });
+    S.jrDraft = null; closeSheet(true);
+    if (path() === '/ck') { S.ckSeg = 'jr'; render({ keepScroll: true }); } else toast('Отправляем запись…');
+  },
+  /** Кружок слева: открытая — «сделано»; сделанная (кто отметил, 12 часов) — вернуть в открытые. */
   async jrDone(el) {
-    await run(api('jr_done', { id: el.dataset.id }), 'Отмечено: сделано');
-    cacheDrop('jr_list', 'ck_home'); render({ keepScroll: true });
+    const j = JR_BY[el.dataset.id] || {};
+    const undo = j.st === 'done';
+    if (!undo) { el.classList.add('on'); el.textContent = '✓'; const row = el.closest('.jl'); if (row) row.classList.add('dn'); }
+    try { await run(api('jr_done', { id: el.dataset.id, undo }), undo ? 'Вернули в открытые' : 'Отмечено: сделано'); }
+    finally { cacheDrop('jr_list', 'ck_home'); render({ keepScroll: true }); }
   },
   alcF(el) { S.alcF = el.dataset.f; render({ keepScroll: true }); },
   alcShoot() { pickPhoto(true).then(alcUpload).catch(() => {}); },   // без await: если камеру закрыли, кнопка не «зависнет»
 });
-async function alcUpload(p) {
-    (PH.pend.alc = PH.pend.alc || []).push(p);
-    render({ keepScroll: true });
-    try {
-      const r = await api('alc_add', { b64: p.b64, age: p.age });
-      if (DEMO) PH.demo[r.item.photo] = p.url;
-      toast('Фото отправлено · сегодня ' + plural(r.count, 'фото', 'фото', 'фото')); haptic('success');
-    } catch (e) { toast(e.message || 'Фото не отправилось'); haptic('error'); }
-    finally { PH.pend.alc = PH.pend.alc.filter(x => x !== p); cacheDrop('alc_mine', 'ck_home', 'alc_list'); render({ keepScroll: true }); }
+/** 1.7: фото подключения алкоголя — в очередь; можно снимать следующее, не дожидаясь загрузки. */
+function alcUpload(p) {
+  upAdd({ kind: 'alc', key: 'alc', b64: p.b64, url: p.url, taken: p.taken, pick: p.pick });
+  haptic('success');
+  render({ keepScroll: true });
 }
 Object.assign(ACT, {
   async alcDel(el) {
     if (!(await confirmAsk('Удалить это фото?'))) return;
-    await run(api('alc_del', { id: el.dataset.id }), 'Удалено');
+    await run(api('alc_del', { ids: [el.dataset.id] }), 'Удалено');
     cacheDrop('alc_mine', 'ck_home', 'alc_list'); render({ keepScroll: true });
   },
   async alcDone(el) {
@@ -4240,9 +4877,9 @@ Object.assign(ACT, {
   async ckTick(el) {
     const i = ckItem(el.dataset.i);
     if (!i) return;
-    if (!i.d && i.cam > i.ph.length) { await ckShootItem(i.id); return; }
+    if (!i.d && i.cam > i.ph.length + upJobs(ckKey(S.ck.d) + '|' + i.id).length) { await ckShootItem(i.id); return; }
     const rep = await run(api('ck_mark', Object.assign({ item: i.id, on: !i.d }, S.ck.q)));
-    ckApply(rep); render({ keepScroll: true });
+    ckMerge(rep, i.id); render({ keepScroll: true });
   },
   async ckShoot(el) { await ckShootItem(el.dataset.i); },
   ckSkip(el) {
@@ -4253,17 +4890,34 @@ Object.assign(ACT, {
   async ckSkipSave() {
     const c = shtxt().trim();
     if (!c) { toast('Напишите причину'); return; }
-    const rep = await run(api('ck_mark', Object.assign({ item: document.getElementById('shid').value, c }, S.ck.q)));
-    ckApply(rep); closeSheet(); render({ keepScroll: true });
+    const id = document.getElementById('shid').value;
+    const rep = await run(api('ck_mark', Object.assign({ item: id, c }, S.ck.q)));
+    ckMerge(rep, id); closeSheet(); render({ keepScroll: true });
   },
   async ckSkipClear() {
-    const rep = await run(api('ck_mark', Object.assign({ item: document.getElementById('shid').value, c: '' }, S.ck.q)));
-    ckApply(rep); closeSheet(); render({ keepScroll: true });
+    const id = document.getElementById('shid').value;
+    const rep = await run(api('ck_mark', Object.assign({ item: id, c: '' }, S.ck.q)));
+    ckMerge(rep, id); closeSheet(); render({ keepScroll: true });
   },
-  ckNoteType(el) { S.ckNote.type = el.dataset.t; const t = document.getElementById('cknote'); if (t) S.ckNote.text = t.value; render({ keepScroll: true }); },
+  ckNoteType(el) { const t = document.getElementById('cknote'); if (t) S.ckNote.text = t.value; S.ckNote.types = jrToggle(S.ckNote.types, el.dataset.t); render({ keepScroll: true }); },
   async ckSend() {
-    const note = S.ckNote && S.ckNote.text.trim() ? S.ckNote : null;
-    const rep = await run(api('ck_send', Object.assign({ note }, S.ck.q)), S.ck.d.rep.kind === 'gen' ? 'Отправлено на проверку' : 'Чек-лист сдан');
+    const D = S.ck.d, r = D.rep, ckk = ckKey(D), wait = upJobs(ckk);
+    const t = document.getElementById('cknote'); if (t && S.ckNote) S.ckNote.text = t.value;
+    const note = S.ckNote && S.ckNote.text.trim() ? { types: S.ckNote.types.length ? S.ckNote.types : ['info'], text: S.ckNote.text.trim() } : null;
+    const okMsg = r.sent0 ? 'Изменения сохранены' : r.kind === 'gen' ? 'Отправлено на проверку' : 'Чек-лист сдан';
+    if (wait.length) {
+      // фото ещё грузятся — проверим, что всё отмечено, и отправим сами, как только они загрузятся
+      for (const i of r.items) {
+        const n = i.ph.length + wait.filter(j => j.item === i.id).length;
+        if (!i.d && !i.c && !(i.cam && n >= i.cam)) { toast('Не отмечено: «' + i.t + '» — отметьте или напишите, почему не сделано'); haptic('error'); return; }
+        if (i.d && i.cam > n) { toast('Нужно фото: «' + i.t + '»'); haptic('error'); return; }
+      }
+      upAdd({ kind: 'send', key: ckk + '|~send', ckk, q: Object.assign({}, S.ck.q), note, okMsg });
+      toast('Отправим, как только загрузятся фото'); haptic('success');
+      render({ keepScroll: true });
+      return;
+    }
+    const rep = await run(api('ck_send', Object.assign({ note }, S.ck.q)), okMsg);
     ckApply(rep); S.ckNote = null; S.ck.stale = true;
     cacheDrop('jr_list'); render({ keepScroll: true });
   },
@@ -4401,15 +5055,6 @@ function genRuleSheet() {
   h += `<div class="btns"><button class="btn primary" data-act="genRuleSave">Сохранить</button></div>`;
   openSheet(h);
 }
-function jrSheet() {
-  const D = S.jrDraft;
-  const bs = bars().filter(b => b.active !== false && b.kind !== 'event');
-  openSheet(`<h2>Новая запись</h2><div class="chips" style="margin-top:10px">${Object.keys(JR_T).map(t => `<button class="chip pick${D.type === t ? ' on' : ''}" data-act="jrType" data-t="${t}">${JR_T[t][0]} ${JR_T[t][1]}</button>`).join('')}</div>
-    <label class="f">Бар</label><select id="jrb">${bs.map(b => `<option value="${b.id}"${b.id === D.bar ? ' selected' : ''}>${esc(b.name)}</option>`).join('')}</select>
-    <textarea id="shtxt" placeholder="${{ buy: 'Что затарить и сколько', out: 'Что закончилось', broken: 'Что сломалось', info: 'Что передать следующей смене' }[D.type]}" style="margin-top:10px;min-height:80px">${esc(D.text || '')}</textarea>
-    <div class="thumbs" style="margin-top:8px">${D.photos.map(p => `<div class="phx"><img src="${p.url}" alt=""></div>`).join('')}<button class="phadd" data-act="jrPhoto">📷</button></div>
-    <div class="btns"><button class="btn primary" data-act="jrSave">Записать</button></div>`);
-}
 
 Object.assign(INPUT, {
   ckNote(el) { if (S.ckNote) S.ckNote.text = el.value; },
@@ -4426,6 +5071,133 @@ Object.assign(INPUT, {
     cacheDrop('ck_set_get');
   },
   rightNotify(el) { S.rights.notify = el.checked; deb('rights', 300, () => run(api('rights_save', { rights: S.rights.rights, notify: S.rights.notify }), 'Сохранено').then(r => { S.rights = r; }).catch(() => {})); }
+});
+/* ======================= 1.7: ДЕЙСТВИЯ ======================= */
+Object.assign(ACT, {
+  upRetry() { upRetryAll(); toast('Пробуем отправить ещё раз'); },
+  /* ---------- свайп: красная кнопка ---------- */
+  swDel(el) { const w = el.closest('.swr'); if (!w) return; swClose(w.querySelector('.swc'), true); return swDo(w); },
+  /* ---------- отчёт: изменить / удалить ---------- */
+  ckMore() {
+    const r = S.ck.d.rep;
+    openSheet(`<h2>${esc(S.ck.d.tpl.name)} · ${esc(barName(S.ck.d.bar))}</h2><div class="sub">${r.sent_by ? 'сдал ' + esc(staffName(r.sent_by)) + (r.sent_at ? ' ' + fmtAt(r.sent_at) : '') : 'ещё не сдан'}</div>
+      <div class="list" style="margin-top:12px">${['sent', 'ok'].includes(r.st) ? '<div class="row" data-act="ckEdit"><div class="main"><div class="t">✏️ Изменить отчёт</div><div class="s">отметки, причины, фото — время сдачи не изменится</div></div><span class="chev">›</span></div>' : ''}
+      <div class="row" data-act="ckDelAsk"><div class="main"><div class="t" style="color:var(--danger)">🗑 Удалить отчёт…</div><div class="s">${r.sent_by && r.sent_by !== (me() || {}).tg_id ? 'с причиной — ' + esc(shortName(staffName(r.sent_by))) + ' получит сообщение' : 'фото тоже удалятся'}</div></div></div></div>`);
+  },
+  async ckEdit() {
+    const d = await run(api('ck_reopen', { rep: S.ck.d.rep.id }));
+    S.ck.d = d; S.ck.q = { rep: d.rep.id }; S.ck.stale = false;
+    cacheDrop('ck_home', 'ck_day', 'ck_month', 'gen_get');
+    closeSheet(); render({ keepScroll: true });
+    toast('Можно править — потом «Сохранить изменения»');
+  },
+  ckDelAsk() { const D = S.ck.d; closeSheet(); return ckDelAsk(D.rep.id, D.rep.sent_by, (D.rep.kind === 'gen' ? 'Ген. уборка' : D.tpl.name) + ' · ' + barName(D.bar)); },
+  async ckDelGo(el) { const why = shtxt().trim(); if (why.length < 3) { toast('Напишите причину'); return; } await ckDelGo(el.dataset.rep, why); },
+  async jrDelGo(el) { const why = shtxt().trim(); if (why.length < 3) { toast('Напишите причину'); return; } await jrDelGo(el.dataset.id, why); },
+  async alcDelGo(el) { const why = shtxt().trim(); if (why.length < 3) { toast('Напишите причину'); return; } await alcDelGo(el.dataset.ids.split(','), why); },
+  /* ---------- фото пункта: убрать (снял не то) ---------- */
+  ckPhDelAsk(el) {
+    const i = ckItem(el.dataset.i);
+    if (!i) return;
+    openSheet(`<h2>Убрать фото</h2><div class="sub">${esc(i.t)}</div><div class="thumbs" style="margin-top:12px">${i.ph.map(p => `<div class="phx big"><img src="${esc(phUrl(p.id, 320))}" alt="" onerror="this.parentNode.classList.add('gone')"><button class="phdel" data-act="ckPhDel" data-i="${i.id}" data-p="${p.id}" aria-label="Убрать">✕</button></div>`).join('')}</div>
+      <div class="sub" style="margin-top:10px">Если фото станет меньше, чем нужно, пункт снимется — сфотографируйте заново</div>`);
+  },
+  async ckPhDel(el) {
+    const rep = await run(api('ck_photo_del', { rep: S.ck.d.rep.id, item: el.dataset.i, ph: el.dataset.p }), 'Фото убрано');
+    ckMerge(rep, el.dataset.i); closeSheet(); render({ keepScroll: true });
+  },
+  /* ---------- журнал ---------- */
+  jrLbl(el) { S.jrLbl = el.dataset.l; render({ keepScroll: true }); },
+  jrOpen(el) { jrEntrySheet(el.dataset.id); },
+  jrEdit(el) {
+    const j = JR_BY[el.dataset.id];
+    if (!j) return;
+    S.jrDraft = { id: j.id, bar: j.bar_id, types: jrTypes(j).slice(), text: j.text || '', photos: [], keep: (j.photos || []).slice(), del: [] };
+    jrSheet();
+  },
+  jrDel(el) { const id = el.dataset.id; closeSheet(); return jrDelAsk(id); },
+  /* ---------- подключение алкоголя ---------- */
+  async alcDelDone() {
+    if (!(await confirmAsk('Удалить все учтённые фото подключения алкоголя? Неучтённые останутся.'))) return;
+    const r = await run(api('alc_del_done', {}));
+    toast('Удалено ' + plural(r.n, 'фото', 'фото', 'фото')); haptic('success');
+    cacheDrop('alc_list', 'alc_mine', 'ck_home'); render({ keepScroll: true });
+  },
+  /* ---------- отдача напитков: раскладка ---------- */
+  async drBk(el) {
+    const x = findDrink(el.dataset.id), i = Number(el.dataset.i), it = x && x.items[i];
+    if (!it) return;
+    await run(drLoad());
+    const r = drTk(it.n);
+    if (!r || !r.c) {
+      if (can('drinks', 2)) { drMapSheet(x.id, i, ''); return; }
+      toast(r && r.none ? '«' + it.n + '» — штучная позиция, без ТК' : 'Для «' + it.n + '» нет ТК');
+      return;
+    }
+    S.drv = { id: x.id, i };
+    drSheet();
+  },
+  async drAll(el) {
+    const x = findDrink(el.dataset.id);
+    if (!x) return;
+    await run(drLoad());
+    S.drAllId = x.id; S.drMode = 'all';
+    openSheet(drAllHtml(x));
+  },
+  drBtl(el) {
+    const k = el.dataset.k, cur = ((S.dr && S.dr.btl) || {})[k] || 0;
+    openSheet(`<h2>🍾 ${esc(el.dataset.n)}</h2><div class="sub">Какая бутылка сейчас есть? Запомню для всех, пока кто-нибудь не поменяет</div>
+      <div class="chips" style="margin-top:12px">${[500, 700, 750, 1000, 1500].map(ml => `<button class="chip pick${cur === ml ? ' on' : ''}" data-act="drBtlSet" data-k="${esc(k)}" data-ml="${ml}">${drBtlFmt(ml)}</button>`).join('')}</div>
+      <label class="f">Другой объём, мл</label><div style="display:flex;gap:8px"><input id="btlml" type="number" inputmode="numeric" min="50" max="20000" placeholder="например, 200" value="${cur && ![500, 700, 750, 1000, 1500].includes(cur) ? cur : ''}"><button class="btn" data-act="drBtlSet" data-k="${esc(k)}" data-ml="x">OK</button></div>
+      ${cur ? `<div class="btns"><button class="btn" data-act="drBtlSet" data-k="${esc(k)}" data-ml="0">Не указывать</button></div>` : ''}`);
+  },
+  async drBtlSet(el) {
+    const ml = el.dataset.ml === 'x' ? Number((document.getElementById('btlml') || {}).value) || 0 : Number(el.dataset.ml);
+    if (el.dataset.ml === 'x' && (ml < 50 || ml > 20000)) { toast('Объём — от 50 до 20 000 мл'); return; }
+    S.dr = await run(api('dr_btl_save', { k: el.dataset.k, ml }), ml ? 'Запомнил: ' + drBtlFmt(ml) : 'Бутылка не указана');
+    cacheSet('dr_get:{}', S.dr, true);
+    if (S.drMode === 'all' && S.drAllId) { const x = findDrink(S.drAllId); if (x) { openSheet(drAllHtml(x)); return; } }
+    if (S.drv) drSheet(); else closeSheet();
+  },
+  drMap(el) { drMapSheet(el.dataset.id, Number(el.dataset.i), ''); },
+  async drMapSet(el) {
+    const x = findDrink(el.dataset.id), i = Number(el.dataset.i), it = x && x.items[i];
+    if (!it) return;
+    const tk = el.dataset.tk;
+    S.dr = await run(api('dr_map_save', { k: drNorm(it.n), tk }), tk === '-' ? 'Отмечено: без ТК' : tk ? 'ТК выбрана' : 'Связь убрана');
+    cacheSet('dr_get:{}', S.dr, true);
+    const r = drTk(it.n);
+    if (r && r.c) { S.drv = { id: x.id, i }; drSheet(); } else closeSheet();
+    softRender();
+  },
+  async drCopy(el) {
+    const x = findDrink(el.dataset.id);
+    if (!x) return;
+    const t = drCopyText(x);
+    let ok = false;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(t); ok = true; } } catch (e) {}
+    if (!ok) {
+      const ta = document.createElement('textarea');
+      ta.value = t; ta.style.cssText = 'position:fixed;left:-1000px;top:0;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+    }
+    if (ok) { toast('Список скопирован — вставьте в чат или заметку'); haptic('success'); }
+    else openSheet(`<h2>Список</h2><div class="sub">Скопируйте текст вручную</div><textarea style="margin-top:10px;min-height:260px">${esc(t)}</textarea>`);
+  }
+});
+Object.assign(INPUT, {
+  drMapQ(el) {
+    clearTimeout(S.drqT);
+    S.drqT = setTimeout(() => {
+      const box = document.getElementById('drml'), x = findDrink(el.dataset.id), it = x && x.items[Number(el.dataset.i)];
+      if (!box || !it) return;
+      const r = drTk(it.n), cur = r && r.c ? r.c.id : '', nq = drNorm(el.value);
+      const all = Object.values(S.tk.cocktails).filter(c => !nq || drNorm(c.name).includes(nq)).sort((a, b) => a.name.localeCompare(b.name, 'ru')).slice(0, 60);
+      box.innerHTML = all.map(c => `<div class="row" data-act="drMapSet" data-id="${el.dataset.id}" data-i="${el.dataset.i}" data-tk="${esc(c.id)}"><div class="main"><div class="t">${esc(c.name)}</div><div class="s">${esc(c.items.map(z => z.name).join(', '))}</div></div>${c.id === cur ? '<span class="ok2">✓</span>' : ''}</div>`).join('') || '<div class="empty">Не найдено</div>';
+    }, 150);
+  }
 });
 
 document.addEventListener('click', e => {
@@ -4493,10 +5265,12 @@ function botSyncOnce() {
 function prefetch() {
   if (S.prefetched || !S.boot || S.boot.me.status !== 'active') return;
   S.prefetched = true;
+  if (!isGuest()) upResume().catch(() => {});
   const later = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 2500 }) : f => setTimeout(f, 800);
   later(async () => {
     try { await loadTk(false, true); } catch (e) {}
     if (isGuest()) return;
+    try { S.dr = await getData('dr_get', {}, Object.assign({ ttl: 60000 }, { persist: true, quiet: true })); softRender(); } catch (e) {}
     const q = { persist: true, quiet: true };
     try { await getData('week_get', { week: addDays(monday(today()), 7) }, q); } catch (e) {}
     try { await getData('my_month', { month: shiftMonth(today().slice(0, 7), 1) }, Object.assign({ ttl: 60000 }, q)); } catch (e) {}
@@ -4663,7 +5437,8 @@ const MOCK = (function () {
     ['15:00', 'Фуршет', 'Футбольное поле', 'Треолан 300', [['Онегин настойка (вишня, смородина, рябина)', '24']]],
     ['12:00', 'Конференция', 'Стравинский', 'Треолан 300', [['Боржоми стекло 0,5', '150']]],
     ['19:00', 'Банкет', 'Вип Изба', 'Сентрал 15', [['Чай/кофе/вода РС', '15'], ['Лимонад Лайм-лимон 1 л', '4'], ['Сок апельсин 1 л', '2']]],
-    ['09:30', 'КБ', 'Шаляпин', 'ЕВМ 76', [['Лимонад Яблочный бриз 1 л', '3']]]];
+    ['09:30', 'КБ', 'Шаляпин', 'ЕВМ 76', [['Лимонад Яблочный бриз 1 л', '3']]],
+    ['18:00', 'Свадьба', 'Терраса', 'Свадьба 100', [['Апероль Спритц', '100'], ['Негрони', '20'], ['Май Тай', '30'], ['Кока-кола 0,33', '50'], ['Вода РС 0,5 л', '100']]]];
   let drinks = [], dn = 0;
   const addDr = (d, b, k, done) => { const ev = DR_EV[k]; drinks.push({ id: 'dr' + (++dn), date: d, time: ev[0], fmt: ev[1], loc: ev[2], grp: ev[3], give: (BARS.find(x => x.id === b) || {}).name, bar_id: b, items: ev[4].map(x => ({ n: x[0], q: x[1] })), done: done || null }); };
   for (let i = -3; i <= 9; i++) {
@@ -4674,6 +5449,7 @@ const MOCK = (function () {
   drinks = drinks.filter(x => !(x.date === t0 && x.bar_id === myBar));
   addDr(t0, myBar, 1, { at: t0 + ' 14:20', by: 'u3', name: 'Иванова Анна' });
   addDr(t0, myBar, 0, null);
+  addDr(t0, myBar, 5, null);
   drinks.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.time < b.time ? -1 : 1);
   let dirtyDemo = 0;
   // отметки за вчера и позавчера, факт — за прошлые дни (как будто утверждён)
@@ -4862,7 +5638,7 @@ const MOCK = (function () {
     Object.assign(c, { draft: { name: c.name, kind: 'close', bars: RB.join(';'), items }, draft_by: 'u2', draft_at: addDays(t0, -1) + ' 18:05', draft_st: 'sent', draft_note: 'Добавил сиропы и ещё фото кофемашины — были претензии по чистоте' });
   })();
   const set16 = { due: {}, remind: true, morning: true, keep: { ck: 30, gen: 365, jr: 90, alc: 90 } };
-  let rights16 = { gen: 2, ck: 1, tpl: 1, alc: 1, sched: 1, disc: 1 }, snrNotify = true;
+  let rights16 = { gen: 2, ck: 1, tpl: 1, alc: 1, sched: 1, disc: 1, del: 0 }, snrNotify = true;
   const dueDef = b => { const t = b.templates[0] || { start: '09:00', end: '23:00' }; const m = s => { const [h, mi] = s.split(':').map(Number); return h * 60 + mi; }; const hm = x => pad(Math.floor(((x % 1440) + 1440) % 1440 / 60)) + ':' + pad(((x % 1440) + 1440) % 1440 % 60); return { o: hm(m(t.start) + 60), c: hm(m(t.end) + 30), s: m(t.start) }; };
   const due16 = (bid, kind, d) => {
     const b = BARS.find(x => x.id === bid), df = dueDef(b), c = set16.due[bid] || {};
@@ -4950,12 +5726,13 @@ const MOCK = (function () {
   })();
   // журнал и подключение алкоголя
   let jr16 = [
-    { id: 'j1', bar_id: 'b1', by: 'u4', at: y0 + ' 23:40', type: 'out', text: 'Лимоны, лайм — на завтра по 1 кг', photos: [], st: 'open' },
-    { id: 'j2', bar_id: 'b1', by: 'u4', at: y0 + ' 23:42', type: 'info', text: 'Бронь на 20:00, 8 человек — стол у окна', photos: [], st: '' },
-    { id: 'j3', bar_id: 'b1', by: 'u3', at: t0 + ' 16:10', type: 'buy', text: 'Кока-кола 0,33 — 2 уп., тоник — 1 уп.', photos: [], st: 'open' },
-    { id: 'j4', bar_id: 'b3', by: 'u12', at: y0 + ' 22:15', type: 'broken', text: 'Блендер не включается', photos: [ph16('u12', y0 + ' 22:14:10', 50)], st: 'open' },
-    { id: 'j5', bar_id: 'b2', by: 'u7', at: addDays(t0, -2) + ' 21:00', type: 'out', text: 'Сиропы ваниль, карамель', photos: [], st: 'done', done_by: 'u4', done_at: y0 + ' 12:30' },
-    { id: 'j6', bar_id: 'b2', by: 'u7', at: t0 + ' 09:20', type: 'info', text: 'Пришла поставка воды, разложил на складе', photos: [], st: '' }
+    { id: 'j1', bar_id: 'b1', by: 'u4', at: y0 + ' 23:40', types: ['out'], text: 'Лимоны, лайм — на завтра по 1 кг', photos: [], st: 'open' },
+    { id: 'j2', bar_id: 'b1', by: 'u4', at: y0 + ' 23:42', types: ['info'], text: 'Бронь на 20:00, 8 человек — стол у окна', photos: [], st: '' },
+    { id: 'j3', bar_id: 'b1', by: 'u3', at: t0 + ' 10:10', types: ['buy'], text: 'Кока-кола 0,33 — 2 уп., тоник — 1 уп.', photos: [], st: 'open' },
+    { id: 'j7', bar_id: 'b1', by: 'u4', at: y0 + ' 23:45', types: ['out', 'broken'], text: 'Лёд закончился, льдогенератор не морозит — нужен техник', photos: [], st: 'open' },
+    { id: 'j4', bar_id: 'b3', by: 'u12', at: y0 + ' 22:15', types: ['broken'], text: 'Блендер не включается', photos: [ph16('u12', y0 + ' 22:14:10', 50)], st: 'open' },
+    { id: 'j5', bar_id: 'b2', by: 'u7', at: addDays(t0, -2) + ' 21:00', types: ['out'], text: 'Сиропы ваниль, карамель', photos: [], st: 'done', done_by: 'u4', done_at: y0 + ' 12:30' },
+    { id: 'j6', bar_id: 'b2', by: 'u7', at: t0 + ' 09:20', types: ['info'], text: 'Пришла поставка воды, разложил на складе', photos: [], st: '' }
   ];
   let alc16 = [
     { id: 'a1', bar_id: 'b1', by: 'u3', date: t0, at: t0 + ' 14:20', photo: 'demoA1', tk: t0 + ' 14:19:10', ag: 50, st: '' },
@@ -4973,10 +5750,11 @@ const MOCK = (function () {
     const chk = staff.find(s => s.tg_id === r.chk_by);
     return { id: r.id, tpl: r.tpl, kind: r.kind, bar_id: r.bar_id, date: r.date, st: r.st, ver: r.ver, sent_by: r.sent_by, sent_at: r.sent_at, chk_by: r.chk_by, chk_at: r.chk_at,
       chk_name: chk ? chk.name : '', chk_user: chk ? 'fedorov_d' : '', chk_pos: chk ? chk.position : '', hist: r.hist,
+      sent0: r.sent0 || '', ed_by: r.ed_by || '', ed_at: r.ed_at || '',
       items: r.snap.map(i => { const s = r.items[i.id] || {}; return Object.assign({}, i, { d: s.d || '', at: s.at || '', c: s.c || '', cb: s.cb || '', rv: s.rv || '', rc: s.rc || '', rby: s.rby || '', rat: s.rat || '', fx: s.fx || '',
         ph: (s.ph || []).map(p => mgr ? { id: p.id, by: p.by, tk: p.tk, ag: p.ag } : { id: p.id, by: p.by }) }); }) };
   };
-  const repOf16 = (tpl, bar, d) => reps16.find(r => r.tpl === tpl && r.bar_id === bar && r.date === d);
+  const repOf16 = (tpl, bar, d) => reps16.find(r => r.tpl === tpl && r.bar_id === bar && r.date === d && r.st !== 'del');
   const prog16 = r => r ? { n: r.snap.filter(i => (r.items[i.id] || {}).d || (r.items[i.id] || {}).c).length, of: r.snap.length } : { n: 0, of: 0 };
   const expect16 = d => {
     const out = [];
@@ -4995,7 +5773,7 @@ const MOCK = (function () {
     return out;
   };
   const outcome16 = x => {
-    const r = x.rep, now = nowS(), sent = r && ['sent', 'ok', 'redo'].includes(r.st) ? r.sent_at : '', pr = prog16(r);
+    const r = x.rep, now = nowS(), sent = r && ['sent', 'ok', 'redo'].includes(r.st) ? r.sent_at : r && r.sent0 ? r.sent0 : '', pr = prog16(r);
     if (sent) return { st: sent > x.due ? 'late' : 'ok', at: sent, by: r.sent_by, late: Math.round((tsMin(sent) - tsMin(x.due))), n: pr.n, of: pr.of };
     if (now > x.due) return { st: 'miss', n: pr.n, of: pr.of };
     return { st: r ? 'doing' : 'wait', n: pr.n, of: pr.of };
@@ -5021,11 +5799,12 @@ const MOCK = (function () {
   const wd16 = () => { const n = nowS(); return n.slice(11, 16) < '06:00' ? addDays(t0, -1) : t0; };
   const pubTpl = t => Object.assign({}, t, { bars: t.bars, items: t.items });
   const getOrMk = p => {
-    if (p.rep) return reps16.find(r => r.id === p.rep) || err('Чек-лист не найден');
+    if (p.rep) return reps16.find(r => r.id === p.rep && r.st !== 'del') || err('Отчёт удалён');
     return repOf16(p.tpl, p.bar, p.date) || mkRep(p.tpl, p.bar, p.date);
   };
   const editable16 = (r, item) => {
-    if (r.st === 'sent' || r.st === 'ok') err(r.kind === 'gen' ? 'Уборка уже сдана на проверку' : 'Чек-лист уже сдан');
+    if (r.st === 'sent' || r.st === 'ok') err(r.kind === 'gen' ? 'Уборка уже сдана на проверку' : 'Чек-лист уже сдан — чтобы поправить, нажмите «Изменить»');
+    if (r.sent0) { if (!(repMod(r) || {}).ok) err('Изменить уже нельзя — прошло 12 часов'); return; }
     if (r.st === 'redo' && (r.items[item] || {}).rv !== 'redo') err('Сейчас можно переделать только пункты, которые вернули');
   };
   const ckMisses16 = month => {   // для «Дисциплины»: несданные чек-листы (как ckMisses_ на сервере)
@@ -5058,12 +5837,13 @@ const MOCK = (function () {
         const ex = expect16(wd);
         const out = { date: wd, today: t0, mgr: can16('ck') || can16('gen'), alc: alc16.filter(x => x.by === me16 && x.date === t0 && !x.del).length,
           bars: [...new Set(mine.map(s => s.bar_id))].filter(b => RB.includes(b)).map(bid => {
-            const items = ex.filter(x => x.bar === bid).map(x => { const o = outcome16(x); return { tpl: x.tpl.id, name: x.tpl.name, kind: x.kind, due: x.due, st: x.rep ? x.rep.st : 'new', out: o.st, n: o.n, of: o.of || x.tpl.items.length, at: o.at || '', by: o.by || '', rep: x.rep ? x.rep.id : '' }; });
-            const open = jr16.filter(j => j.bar_id === bid && j.st === 'open'), fresh = jr16.filter(j => j.bar_id === bid && j.type === 'info' && j.at >= addDays(wd, -1));
-            return { id: bid, items, jr: open.concat(fresh).sort((x, y) => x.at < y.at ? 1 : -1).slice(0, 3), jrOpen: open.length };
+            const items = ex.filter(x => x.bar === bid).map(x => { const o = outcome16(x); return { tpl: x.tpl.id, name: x.tpl.name, kind: x.kind, due: x.due, st: x.rep ? x.rep.st : 'new', out: o.st, n: o.n, of: o.of || x.tpl.items.length, at: o.at || '', by: o.by || '', rep: x.rep ? x.rep.id : '',
+              ed: x.rep && x.rep.sent0 ? 1 : 0, m: x.rep && (x.rep.sent_at || x.rep.sent0) ? (repMod(x.rep) || {}).ok || false : false }; });
+            const jl = jr16.filter(j => !j.del), open = jl.filter(j => j.bar_id === bid && j.st === 'open'), fresh = jl.filter(j => j.bar_id === bid && j.st === '' && j.at >= addDays(wd, -1));
+            return { id: bid, items, jr: open.concat(fresh).sort((x, y) => x.at < y.at ? 1 : -1).slice(0, 3).map(pubJr), jrOpen: open.length, prev: prevClose16(bid, wd) };
           }) };
         if (S.demoRole === 'senior' || adm()) out.check = can16('gen', 2) ? reps16.filter(r => r.kind === 'gen' && r.st === 'sent' && (adm() ? ((rights16.gen || 0) < 2 || (staff.find(x => x.tg_id === r.sent_by) || {}).role === 'senior') : r.sent_by !== me16)).map(r => ({ id: r.id, bar_id: r.bar_id, date: r.date, sent_by: r.sent_by, sent_at: r.sent_at, items: r.snap.length, photos: Object.values(r.items).reduce((s, x) => s + (x.ph || []).length, 0) })) : [];
-        if (S.demoRole === 'senior') { out.jrAll = jr16.filter(j => j.st === 'open' && (j.type === 'out' || j.type === 'broken')).sort((x, y) => x.at < y.at ? 1 : -1); out.duty = onDuty16(); }
+        if (S.demoRole === 'senior') { out.jrAll = jr16.filter(j => !j.del && j.st === 'open' && (j.types.includes('out') || j.types.includes('broken'))).sort((x, y) => x.at < y.at ? 1 : -1).map(pubJr); out.duty = onDuty16(); }
         out.redo = reps16.filter(r => r.st === 'redo' && r.sent_by === me16).map(r => ({ id: r.id, kind: r.kind, name: (tpls16.find(t => t.id === r.tpl) || {}).name || '', bar_id: r.bar_id, date: r.date, n: r.snap.filter(i => (r.items[i.id] || {}).rv === 'redo').length }));
         return out;
       }
@@ -5075,37 +5855,44 @@ const MOCK = (function () {
         let r = p.id ? reps16.find(x => x.id === p.id) : repOf16(p.tpl, p.bar, p.date);
         const t = tpls16.find(x => x.id === (r ? r.tpl : p.tpl)) || err('Чек-лист не найден');
         const bar = r ? r.bar_id : p.bar, date = r ? r.date : p.date, wd = wd16();
+        if (p.id && (!r || r.st === 'del')) err('Отчёт удалён');
         const rep = r ? pubRep(r) : { id: '', tpl: t.id, kind: t.kind, bar_id: bar, date, st: 'new', ver: t.ver, hist: [], items: t.items.map(i => Object.assign({}, i, { d: '', at: '', c: '', cb: '', ph: [], rv: '', rc: '', rby: '', rat: '', fx: '' })) };
         const g = gen16[bar], mv = t.kind === 'gen' && g ? g.moves.find(m => m.t === date) : null;
         return { rep, tpl: { id: t.id, name: t.name, kind: t.kind }, bar, date, due: due16(bar, t.kind, date), people: [...new Set(shifts.filter(s => s.date === date && s.bar_id === bar).map(s => s.tg_id))],
-          canEdit: !guest() && (rep.st === 'redo' || (date <= wd && date >= addDays(wd, -2) && ['new', 'doing'].includes(rep.st))), canReview: t.kind === 'gen' && rep.st === 'sent' && can16('gen', 2) && (adm() || (r && r.sent_by !== me16)), gen: mv };
+          canEdit: !guest() && (rep.st === 'redo' || (r && r.sent0 ? (repMod(r) || {}).ok : (date <= wd && date >= addDays(wd, -2) && ['new', 'doing'].includes(rep.st)))), mod: r ? repMod(r) : null, canSave: !guest() && !!(r && r.sent0),
+          canReview: t.kind === 'gen' && rep.st === 'sent' && can16('gen', 2) && (adm() || (r && r.sent_by !== me16)), gen: mv };
       }
       case 'ck_mark': {
         const r = getOrMk(p), it = r.snap.find(i => i.id === p.item) || err('Пункт не найден');
         editable16(r, it.id);
         const s = r.items[it.id] = r.items[it.id] || {};
+        if (r.sent0 && s.rv) { s.rv = ''; s.rc = ''; }
         if (p.on === true) { if ((it.cam || 0) > (s.ph || []).length) err('Сначала сфотографируйте'); s.d = me16; s.at = nowS(); }
         else if (p.on === false) { delete s.d; delete s.at; }
         if (p.c !== undefined) { if (p.c) { s.c = p.c; s.cb = me16; } else { delete s.c; delete s.cb; } }
         return pubRep(r);
       }
       case 'ck_photo': {
+        const r0 = p.rep ? reps16.find(x => x.id === p.rep && x.st !== 'del') : repOf16(p.tpl, p.bar, p.date);
+        if (r0 && p.uid && ((r0.items[p.item] || {}).ph || []).some(x => x.uid === p.uid)) return pubRep(r0);   // повтор загрузки
         const r = getOrMk(p), it = r.snap.find(i => i.id === p.item) || err('Пункт не найден');
         editable16(r, it.id);
         const s = r.items[it.id] = r.items[it.id] || {};
-        s.ph = (s.ph || []).concat([{ id: 'demo' + Date.now() + Math.random().toString(36).slice(2, 6), tk: nowS() + ':00', ag: p.age, by: me16, at: nowS() + ':' + pad(new Date().getSeconds()) }]);
+        if (r.sent0 && s.rv) { s.rv = ''; s.rc = ''; }
+        s.ph = (s.ph || []).concat([{ id: p.uid ? 'demoU' + p.uid : 'demo' + Date.now() + Math.random().toString(36).slice(2, 6), uid: p.uid || '', tk: nowS() + ':00', ag: p.age, by: me16, at: nowS() + ':' + pad(new Date().getSeconds()) }]);
         if (!s.d && s.ph.length >= Math.max(1, it.cam || 0)) { s.d = me16; s.at = nowS(); }
         return pubRep(r);
       }
       case 'ck_send': {
         const r = getOrMk(p);
         if (r.st === 'sent' || r.st === 'ok') err('Уже сдано');
+        if (r.sent0) return finishEdit17(r);
         const again = r.st === 'redo';
         if (again) r.snap.forEach(i => { const s = r.items[i.id] || {}; if (s.rv === 'redo') { if ((i.cam || 0) > 0 && !(s.ph || []).some(x => !(s.old || []).includes(x.id))) err('Переснимите пункт «' + i.t + '»'); s.rv = ''; s.fx = nowS(); delete s.old; } });
         r.snap.forEach(i => { const s = r.items[i.id] || {}; if (s.d) { if ((i.cam || 0) > (s.ph || []).length) err('Нужно фото: «' + i.t + '»'); } else if (!s.c) err('Не отмечено: «' + i.t + '» — отметьте или напишите, почему не сделано'); });
         r.st = 'sent'; if (!again) { r.sent_by = me16; r.sent_at = nowS(); }
         r.hist.push({ at: nowS(), by: me16, a: again ? 'resent' : 'sent' });
-        if (p.note && p.note.text) jr16.unshift({ id: 'j' + Date.now(), bar_id: r.bar_id, by: me16, at: nowS(), type: p.note.type, text: p.note.text, photos: [], st: p.note.type === 'info' ? '' : 'open' });
+        if (p.note && p.note.text) { const ty = p.note.types || [p.note.type || 'info']; jr16.unshift({ id: 'j' + Date.now(), bar_id: r.bar_id, by: me16, at: nowS(), types: ty, text: p.note.text, photos: [], st: ty.some(x => x !== 'info') ? 'open' : '' }); }
         return pubRep(r);
       }
       case 'ck_review': {
@@ -5117,13 +5904,14 @@ const MOCK = (function () {
       }
       case 'ck_return': { const r = reps16.find(x => x.id === p.rep); if (!r.snap.some(i => (r.items[i.id] || {}).rv === 'redo')) err('Отметьте, какие пункты переделать'); r.snap.forEach(i => { const s = r.items[i.id]; if (s && s.rv === 'redo') s.old = (s.ph || []).map(x => x.id); }); r.st = 'redo'; r.hist.push({ at: nowS(), by: me16, a: 'redo' }); return pubRep(r); }
       case 'ck_accept': { const r = reps16.find(x => x.id === p.rep); const left = r.snap.filter(i => (r.items[i.id] || {}).rv !== 'ok').length; if (left) err('Сначала примите все пункты: осталось ' + left); Object.assign(r, { st: 'ok', chk_by: me16, chk_at: nowS() }); r.hist.push({ at: nowS(), by: me16, a: 'ok' }); return pubRep(r); }
-      case 'ck_photo_del': { const r = reps16.find(x => x.id === p.rep), s = r.items[p.item]; s.ph = s.ph.filter(x => x.id !== p.ph); return pubRep(r); }
+      case 'ck_photo_del': { const r = reps16.find(x => x.id === p.rep && x.st !== 'del') || err('Отчёт удалён'); editable16(r, p.item); const s = r.items[p.item], it = r.snap.find(i => i.id === p.item) || {}; if (r.sent0 && s.rv) { s.rv = ''; s.rc = ''; } s.ph = s.ph.filter(x => x.id !== p.ph); if (s.d && (it.cam || 0) > s.ph.length) { delete s.d; delete s.at; } return pubRep(r); }
       case 'ck_day': {
         const d = p.date || t0, bars = [];
         expect16(d).forEach(x => {
           let b = bars.find(z => z.id === x.bar); if (!b) bars.push(b = { id: x.bar, people: x.people, items: [] });
           const o = outcome16(x), f = flags16(x.rep);
-          b.items.push({ tpl: x.tpl.id, name: x.tpl.name, kind: x.kind, due: x.due, out: o.st, st: x.rep ? x.rep.st : 'new', at: o.at || '', by: o.by || '', late: o.late || 0, n: o.n, of: o.of || x.tpl.items.length, y: f.y, r: f.r, skip: f.skip.length, rep: x.rep ? x.rep.id : '' });
+          b.items.push({ tpl: x.tpl.id, name: x.tpl.name, kind: x.kind, due: x.due, out: o.st, st: x.rep ? x.rep.st : 'new', at: o.at || '', by: o.by || '', late: o.late || 0, n: o.n, of: o.of || x.tpl.items.length, y: f.y, r: f.r, skip: f.skip.length, rep: x.rep ? x.rep.id : '',
+            ed: x.rep && x.rep.sent0 ? 1 : 0, m: x.rep ? (repMod(x.rep) || {}).ok || false : false });
         });
         return { date: d, bars, prev: problems16(addDays(d, -1)) };
       }
@@ -5168,25 +5956,160 @@ const MOCK = (function () {
           let st;
           if (rep && rep.st !== 'doing') st = rep.st; else if (nowS() > due16(bid, 'gen', d)) st = 'miss'; else if (rep) st = 'doing'; else st = d <= t0 ? 'today' : 'plan';
           days.push({ bar_id: bid, date: d, st, rep: rep ? rep.id : '', tpl: 'tGen', people: [...new Set(shifts.filter(s => s.date === d && s.bar_id === bid).map(s => s.tg_id))], sent_by: rep ? rep.sent_by : '', sent_at: rep ? rep.sent_at : '', chk_by: rep ? rep.chk_by : '', chk_at: rep ? rep.chk_at : '',
-            photos: rep ? Object.values(rep.items).reduce((s, x) => s + (x.ph || []).length, 0) : 0, move: mv ? { from: mv.f, why: mv.why, by: mv.by } : null });
+            photos: rep ? Object.values(rep.items).reduce((s, x) => s + (x.ph || []).length, 0) : 0, m: rep ? (repMod(rep) || {}).ok || false : false, move: mv ? { from: mv.f, why: mv.why, by: mv.by } : null });
         }));
         return { month: m, rules: RB.map(bid => Object.assign({ bar_id: bid, dates: [] }, gen16[bid])), days: days.sort((x, y) => x.date < y.date ? -1 : 1) };
       }
       case 'gen_rule_save': { if (p.rule === 'm' && !p.days.length) err('Выберите числа месяца'); Object.assign(gen16[p.bar], { rule: p.rule, dow: p.dow, days: p.days, anchor: p.anchor }); return call16('gen_get', { month: p.month }); }
       case 'gen_move': { if (!p.why) err('Напишите причину переноса'); gen16[p.bar].moves.push({ f: p.from, t: p.to, why: p.why, by: me16, at: nowS() }); return call16('gen_get', { month: p.month }); }
-      case 'jr_list': return jr16.filter(j => j.st === 'open' || j.at.slice(0, 10) >= addDays(t0, -(p.days || 3))).sort((x, y) => x.at < y.at ? 1 : -1).map(j => Object.assign({}, j, { photos: j.photos.map(x => can16('ck') || can16('gen') ? x : { id: x.id, by: x.by }) }));
-      case 'jr_add': { const j = { id: 'j' + Date.now(), bar_id: p.bar, by: me16, at: nowS(), type: p.type, text: p.text, photos: (p.photos || []).map((x, i) => ({ id: 'demoJ' + Date.now() + i, tk: nowS() + ':00', ag: x.age, by: me16 })), st: p.type === 'info' ? '' : 'open' }; jr16.unshift(j); return j; }
-      case 'jr_done': { const j = jr16.find(x => x.id === p.id); Object.assign(j, { st: 'done', done_by: me16, done_at: nowS() }); return j; }
-      case 'alc_add': { const shm = shifts.find(s => s.tg_id === me16 && s.date === t0); const x = { id: 'a' + Date.now(), bar_id: shm ? shm.bar_id : meRec().main_bar, by: me16, date: t0, at: nowS(), photo: 'demoN' + Date.now(), tk: nowS() + ':00', ag: p.age, st: '' }; alc16.unshift(x); return { item: x, count: alc16.filter(a => a.by === me16 && a.date === t0 && !a.del).length }; }
-      case 'alc_mine': return alc16.filter(x => x.by === me16 && x.date === t0 && !x.del).map(x => ({ id: x.id, bar_id: x.bar_id, photo: x.photo, at: x.at, st: x.st }));
-      case 'alc_del': { const x = alc16.find(y => y.id === p.id); if (x.st === 'done') err('Фото уже учтено — удалить нельзя'); x.del = true; return { id: x.id }; }
-      case 'alc_list': return alc16.filter(x => !x.del).sort((x, y) => x.at < y.at ? 1 : -1);
+      case 'jr_list': return jr16.filter(j => !j.del && (j.st === 'open' || j.at.slice(0, 10) >= addDays(t0, -(p.days || 3)))).sort((x, y) => x.at < y.at ? 1 : -1).map(pubJr);
+      case 'jr_add': {
+        const dup = p.uid && jr16.find(x => x.uid === p.uid);
+        if (dup) return pubJr(dup);
+        const ty = jrClean17(p.types || p.type);
+        if (!String(p.text || '').trim() && !(p.photos || []).length) err('Напишите, что передать');
+        const j = { id: 'j' + Date.now(), uid: p.uid || '', bar_id: p.bar, by: me16, at: nowS(), types: ty, text: String(p.text || '').trim(), photos: (p.photos || []).map((x, i) => ({ id: x.uid ? 'demoU' + x.uid : 'demoJ' + Date.now() + i, tk: nowS() + ':00', ag: x.age, by: me16 })), st: ty.some(x => x !== 'info') ? 'open' : '' };
+        jr16.unshift(j); return pubJr(j);
+      }
+      case 'jr_done': {
+        const j = jr16.find(x => x.id === p.id && !x.del) || err('Запись не найдена');
+        if (p.undo) { if (!pubJr(j).um) err('Вернуть может тот, кто отметил, — в течение 12 часов'); Object.assign(j, { st: 'open', done_by: '', done_at: '' }); }
+        else if (j.st === 'open') Object.assign(j, { st: 'done', done_by: me16, done_at: nowS() });
+        return pubJr(j);
+      }
+      case 'alc_add': {
+        const dup = p.uid && alc16.find(x => x.uid === p.uid);
+        if (dup) return { item: pubAlc(dup), count: alc16.filter(a => a.by === me16 && a.date === t0 && !a.del).length };
+        const shm = shifts.find(s => s.tg_id === me16 && s.date === t0); const x = { id: 'a' + Date.now(), uid: p.uid || '', bar_id: shm ? shm.bar_id : meRec().main_bar, by: me16, date: t0, at: nowS(), photo: 'demoN' + Date.now(), tk: nowS() + ':00', ag: p.age, st: '' }; alc16.unshift(x); return { item: pubAlc(x), count: alc16.filter(a => a.by === me16 && a.date === t0 && !a.del).length };
+      }
+      case 'alc_mine': return alc16.filter(x => x.by === me16 && x.date === t0 && !x.del).map(pubAlc);
+      case 'alc_list': return alc16.filter(x => !x.del).sort((x, y) => x.at < y.at ? 1 : -1).map(pubAlc);
       case 'alc_done': { alc16.filter(x => p.ids.includes(x.id)).forEach(x => Object.assign(x, { st: 'done', done_by: me16, done_at: nowS() })); return alc16.filter(x => p.ids.includes(x.id)); }
+    }
+    return undefined;
+  }
+  /* ---------- 1.7 (демо): изменить и удалить, несколько ярлыков, прошлое закрытие, раскладка напитков ---------- */
+  const MOD_M = 12 * 60;
+  const modMgr17 = () => adm() || (S.demoRole === 'senior' && (rights16.del || 0) >= 2);
+  const okWithin = at => !!at && tsMin(nowS()) - tsMin(at) <= MOD_M;
+  /** Как ckMod_ на сервере: своё — 12 часов, бар-менеджер — всегда, старший — с правом; подписанную уборку — только бар-менеджер. */
+  const repMod = r => {
+    if (!r || r.st === 'del' || guest()) return null;
+    const me = meId(), own = !!r.sent_by && r.sent_by === me, mgr = modMgr17(), at = r.sent0 || r.sent_at;
+    const reviewed = Object.values(r.items).some(s => s.rv);
+    let ok;
+    if (r.kind === 'gen') ok = r.st === 'ok' || (r.sent0 && r.chk_by) ? adm() : mgr ? true : own && (r.st === 'sent' || !!r.sent0) && !reviewed && okWithin(at);
+    else ok = mgr || (own && okWithin(at));
+    return { own, mgr, ok: !!ok, till: own && !mgr && at ? addMin(at, MOD_M) : '' };
+  };
+  const pubJr = j => {
+    const me = meId(), types = j.types || [j.type || 'info'], mg = modMgr17();
+    const o = Object.assign({}, j, { type: types[0], types, ed_at: j.ed_at || '', photos: j.photos.map(x => can16('ck') || can16('gen') ? x : { id: x.id, by: x.by }) });
+    o.own = j.by === me;
+    o.m = !guest() && (mg || (o.own && okWithin(j.at)));
+    if (o.own && !mg) o.till = addMin(j.at, MOD_M);
+    o.um = j.st === 'done' && (mg || (j.done_by === me && okWithin(j.done_at)));
+    return o;
+  };
+  const pubAlc = a => Object.assign({}, a, { m: !guest() && (modMgr17() || (a.st !== 'done' && a.by === meId() && okWithin(a.at))) });
+  const jrClean17 = t => { const l = (Array.isArray(t) ? t : String(t || '').split(',')).filter(x => JR_T[x]); if (!l.length) err('Выберите ярлык'); return JR_ORDER.filter(x => l.includes(x)); };
+  const prevClose16 = (bid, wd) => {
+    const y = addDays(wd, -1), x = expect16(y).find(e => e.bar === bid && e.kind === 'close');
+    let r = x ? x.rep : null;
+    if (!x) { r = reps16.filter(q => q.bar_id === bid && q.kind === 'close' && q.st !== 'del' && q.date < wd && q.date >= addDays(wd, -3) && (q.sent_at || q.sent0)).sort((a, b) => a.date < b.date ? 1 : -1)[0]; if (!r) return null; }
+    const sent = r ? (r.sent_at || r.sent0) : '';
+    if (!sent) return { miss: true, date: y, rep: r ? r.id : '', people: x ? x.people : [] };
+    const f = flags16(r);
+    return { rep: r.id, date: r.date, at: sent, by: r.sent_by, late: x ? outcome16(x).st === 'late' : false, nskip: f.skip.length, skip: f.skip.slice(0, 2).map(z => ({ t: z.t, c: z.c })) };
+  };
+  /** «Сохранить изменения»: время сдачи прежнее; у подписанной уборки поменяли проверенное — подпись снимается. */
+  const finishEdit17 = r => {
+    if (!(repMod(r) || {}).ok) err('Изменить уже нельзя — прошло 12 часов');
+    r.snap.forEach(i => { const s = r.items[i.id] || {}; if (s.d) { if ((i.cam || 0) > (s.ph || []).length) err('Нужно фото: «' + i.t + '»'); } else if (!s.c) err('Не отмечено: «' + i.t + '» — отметьте или напишите, почему не сделано'); });
+    r.hist.push({ at: nowS(), by: meId(), a: 'edited' });
+    Object.assign(r, { st: 'sent', sent_at: r.sent0, sent0: '', ed_by: meId(), ed_at: nowS() });
+    if (r.kind === 'gen' && r.chk_by) {
+      if (r.snap.every(i => (r.items[i.id] || {}).rv === 'ok')) r.st = 'ok';
+      else { r.chk_by = ''; r.chk_at = ''; r.hist.push({ at: nowS(), by: meId(), a: 'unsign' }); }
+    }
+    return pubRep(r);
+  };
+  // отдача напитков: раскладка по ТК — связи и бутылки
+  const dr17 = { map: {}, btl: { 'ликер апероль': 700 } };
+  function call17(a, p) {
+    const me = meId();
+    switch (a) {
+      case 'ck_reopen': {
+        const r = reps16.find(x => x.id === p.rep && x.st !== 'del') || err('Отчёт не найден');
+        if (!r.sent0) {
+          if (!['sent', 'ok'].includes(r.st)) err('Изменить можно сданный отчёт');
+          const m = repMod(r) || {};
+          if (!m.ok) err(r.kind === 'gen' && (r.st === 'ok' || r.chk_by) ? 'Подписанную уборку меняет только бар-менеджер' : !m.own ? 'Изменить может тот, кто сдал, — в течение 12 часов' : 'Изменить уже нельзя — прошло 12 часов');
+          r.sent0 = r.sent_at; r.st = 'doing'; r.hist.push({ at: nowS(), by: me, a: 'reopen' });
+        }
+        return call16('ck_open', { id: r.id });
+      }
+      case 'ck_del': {
+        const r = reps16.find(x => x.id === p.rep && x.st !== 'del') || err('Отчёт не найден');
+        const m = repMod(r) || {};
+        if (!m.ok) err(r.kind === 'gen' && (r.st === 'ok' || r.chk_by) ? 'Подписанную уборку удаляет только бар-менеджер' : !m.own ? 'Удалить может тот, кто сдал, — в течение 12 часов' : 'Удалить уже нельзя — прошло 12 часов');
+        if (r.sent_by && r.sent_by !== me && String(p.why || '').trim().length < 3) err('Напишите причину');
+        r.st = 'del'; r.hist.push({ at: nowS(), by: me, a: 'del', t: p.why || '' });
+        return { id: r.id };
+      }
+      case 'jr_edit': {
+        const j = jr16.find(x => x.id === p.id && !x.del) || err('Запись не найдена');
+        if (!pubJr(j).m) err(j.by === me ? 'Изменить уже нельзя — прошло 12 часов' : 'Изменить может тот, кто написал, — в течение 12 часов');
+        const ty = jrClean17(p.types);
+        const keep = j.photos.filter(x => !(p.del || []).includes(x.id));
+        const add = (p.photos || []).map((x, i) => ({ id: x.uid ? 'demoU' + x.uid : 'demoJ' + Date.now() + i, tk: nowS() + ':00', ag: x.age, by: me })).filter(x => !keep.some(k => k.id === x.id));
+        const text = String(p.text || '').trim();
+        if (!text && !keep.length && !add.length) err('Напишите, что передать');
+        const open = ty.some(x => x !== 'info');
+        Object.assign(j, { types: ty, text, photos: keep.concat(add).slice(0, 6), st: j.st === 'done' ? (open ? 'done' : '') : open ? 'open' : '', ed_by: me, ed_at: nowS() });
+        return pubJr(j);
+      }
+      case 'jr_del': {
+        const j = jr16.find(x => x.id === p.id && !x.del) || err('Запись не найдена');
+        if (!pubJr(j).m) err(j.by === me ? 'Удалить уже нельзя — прошло 12 часов' : 'Удалить может тот, кто написал, — в течение 12 часов');
+        if (j.by !== me && j.st === 'open' && String(p.why || '').trim().length < 3) err('Напишите причину');
+        j.del = true; return { id: j.id };
+      }
+      case 'alc_del': {
+        const ids = p.ids || (p.id ? [p.id] : []), rows = alc16.filter(x => ids.includes(x.id) && !x.del);
+        if (!rows.length) err('Фото не найдено');
+        rows.forEach(x => { if (!pubAlc(x).m) err(x.st === 'done' ? 'Фото уже учтено — удалить может бар-менеджер' : x.by !== me ? 'Удалить может тот, кто снимал' : 'Удалить уже нельзя — прошло 12 часов'); });
+        if (rows.some(x => x.by !== me && x.st !== 'done') && String(p.why || '').trim().length < 3) err('Напишите причину');
+        rows.forEach(x => { x.del = true; });
+        return { ids: rows.map(x => x.id) };
+      }
+      case 'alc_del_done': {
+        if (!modMgr17()) err('Нет прав на это действие');
+        const rows = alc16.filter(x => !x.del && x.st === 'done');
+        if (!rows.length) err('Учтённых фото нет');
+        rows.forEach(x => { x.del = true; });
+        return { n: rows.length };
+      }
+      case 'dr_get': return JSON.parse(JSON.stringify(dr17));
+      case 'dr_map_save': {
+        if (!can16('drinks', 2)) err('Нет прав на это действие');
+        const k = String(p.k || '').trim().toLowerCase();
+        if (p.tk) dr17.map[k] = p.tk; else delete dr17.map[k];
+        return JSON.parse(JSON.stringify(dr17));
+      }
+      case 'dr_btl_save': {
+        const k = String(p.k || '').trim().toLowerCase(), ml = Math.round(Number(p.ml) || 0);
+        if (ml && (ml < 50 || ml > 20000)) err('Объём бутылки — от 50 мл до 20 л');
+        if (ml) dr17.btl[k] = ml; else delete dr17.btl[k];
+        return JSON.parse(JSON.stringify(dr17));
+      }
     }
     return undefined;
   }
 
   function call(a, p) {
+    const r17 = call17(a, p);
+    if (r17 !== undefined) return r17;
     const r16 = call16(a, p);
     if (r16 !== undefined) return r16;
     const r15 = call15(a, p);
